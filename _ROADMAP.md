@@ -1,37 +1,14 @@
 # ACTIVSg2000 Roadmap — Testing the Congestion-Prediction Idea
 
-> **What this file is:** the complete, ordered checklist for testing our CE-397 project idea (predicting grid congestion) on the TAMU ACTIVSg2000 synthetic Texas grid, written so a fresh session can pick up exactly where the last one stopped.
-> **How to use it:** work top to bottom; tick `[ ]` → `[x]` as you go. Each step gives the **goal**, **what to look up**, **hints**, and **how to know it worked**. Code is deliberately *not* written out — you build it from the docs.
-> Created 2026-10-14. 🔲 = not yet verified (same meaning as the rest of the course folder).
+> **What this file is:** the shared, ordered checklist for testing our CE-397 project idea (predicting grid congestion) on the TAMU ACTIVSg2000 synthetic Texas grid, so the whole team is on the same page.
+> **How to use it:** work top to bottom; tick `[ ]` → `[x]` as steps get done. Each step gives the **goal**, **what to look up**, **hints**, and **how to know it worked**.
+> Created 2026-10-14. 🔲 = not yet verified.
 
 ---
 
-## ⚠️ For the AI continuing this work — read this section first
+## Project context
 
-### Mandatory start-of-session procedure
-This file may be **out of date**: Rafael keeps working between sessions and may not have updated it. Before you answer anything, rebuild the true current state from the files on disk.
-
-1. **Read this whole file** -> it is the plan, the verified facts and the decisions made so far
-2. **Scan the project folder** `Project/grid-model/` (recursively, skipping `.DS_Store` and `.ipynb_checkpoints`)
-   - List every file and folder; compare with the layout in Section 1 → note anything **new, renamed or missing**
-3. **Read every notebook** in `notebooks/` — cell **source and saved outputs**, including error tracebacks
-   - Notebooks are JSON; parse them (e.g. Python `json.load`) rather than dumping raw text
-   - Use each cell's `execution_count` and its outputs to see how far each notebook actually ran
-4. **Check `results/`** (if it exists) -> which CSVs exist, their row counts and date ranges
-5. **Reconcile** -> compare what you found with Section 2 ("Where you left off") and the `[ ]`/`[x]` checkboxes
-   - Work out the real current phase and step from the code, not from this file
-6. **Tell Rafael what changed** in 2–4 bullets before continuing (e.g. "Cell 2 now loads the grid; Step 1.3 started")
-   - If code contradicts a fact in Section 1, say so: either the fact or the code is wrong; don't silently pick one
-7. **Update this file** before the session ends (see "Keeping this file current" below)
-
-### Who you're working with
-- **Rafael** -> senior civil engineering student at UT Austin (energy systems focus)
-- **Job** -> part-time Commercial Analyst at an ERCOT IPP (solar-only portfolio); knows ERCOT markets (LMPs, CRRs, DART, congestion) from the trading side
-- **Coding background** -> **none**; learning Python through this project, a little at a time
 - **Course** -> CE-397 Energy System Operation & Optimization, Prof. Javad Mohammadi, Fall 2026
-- **Course folder** -> parent of `Project/`; its own `_OVERVIEW.md` (course facts) and `_CONVENTIONS.md` (folder rules) exist. Files starting with `_` are Claude-maintained
-
-### Project context
 - **Team** -> 3 students; ISO = **ERCOT**
 - **Topic** -> **predicting ERCOT grid congestion** (prediction only — the professor narrowed it from a trading/hedging optimization idea)
 - **Why ACTIVSg2000** -> synthetic Texas grid with real line ratings + full-year 2016 hourly load and wind/solar → generate congestion with known cause, test a predictor, then transfer the method to real ERCOT data
@@ -41,29 +18,9 @@ This file may be **out of date**: Rafael keeps working between sessions and may 
 - **Deadlines** -> mid-semester presentation **Oct 19 & 21, 2026** (outline of approach only, to get the professor's feedback); final presentation **Dec 2 & 7, 2026**
 - **Decision (2026-10-13)** -> core course concept = constrained optimization + **duality** (congestion = binding line constraint, $\mu_\ell > 0$). MPC kept only as an extension slide, because MPC is a controller, not a predictor
 
-### How Rafael wants to be helped
-- **Guide, don't write the code** -> point to the docs (`help(...)`, readthedocs), give hints, give expected outputs and checks; write full code only if he explicitly asks
-- **One cell at a time** -> explain what each line does and **why** — how it fits the phase and the project
-- **Explain the meaning** -> always connect the step to the big picture (Section 0)
-- **Push back** -> be direct; give judgment calls, not "it depends"; correct him when he's wrong
-- **Own mistakes** -> earlier advice had a wrong import path; verify against pandapower's **source code / installed docstrings**, not memory
-- **Don't remind him** about AI-use permission or citation — he handles that himself
-- **Response format (how he reads — always apply)**:
-  - `###` heading per topic, each opening with a one-sentence plain summary
-  - Bullets as `**key phrase** -> 8–10 word elaboration`; sub-bullets for structure
-  - Tables for comparisons; equations in `$$…$$` with every symbol defined right after
-  - Lead with the answer; short paragraphs; at most one specific follow-up offer at the end
-  - Diagrams (Mermaid/SVG) when something is spatial or a flow
-
-### Environment and tool notes
-- **Machine** -> macOS; project path `~/Desktop/Fall 2026/CE-397 — Energy System Operation and Optimization/Project/grid-model/`
-- **Python** -> conda env `ce397`, Python 3.13; libraries installed with pip inside it; VS Code + Jupyter; kernel `ce397`
-- **pandapower** -> 3.5.x (3.5.6 released 2026-10-07)
-- **If your sandbox can't `pip install`** (it couldn't on 2026-10-13) -> you can't run his code; read pandapower's source on GitHub (`e2nIEE/pandapower`) to verify function names and behavior, and say clearly what is unverified
-
 ### Keeping this file current
-At the end of every session (or after any meaningful progress):
-- **Rewrite Section 2** ("Where you left off") -> exact notebook, cell, and the last error or result
+After any meaningful progress:
+- **Update Section 2** ("Current status") -> notebook, step, and the latest result or blocker
 - **Tick checkboxes** that are done; add new steps if the plan changed
 - **Resolve 🔲 items** that got confirmed (replace with the fact + date)
 - **Append to the Changelog** (bottom of file) -> date + one line per change or decision
@@ -134,8 +91,10 @@ MPC is a **controller** (optimize over a forecast horizon, apply step 1, roll fo
 
 Checked directly against the files on disk and pandapower's current source code (Oct 2026). Trust these over generic web answers.
 
-### Environment
+### Environment (recommended setup for everyone)
 - **Env name** -> `ce397`, Python 3.13, created with conda; libraries installed with pip *inside* it
+- **Editor** -> VS Code + Jupyter, kernel `ce397`
+- **pandapower** -> 3.5.x (3.5.6 released 2026-10-07)
 - **Installed** -> `pandapower matpowercaseframes matplotlib ipykernel`
 - **Still to install later** -> `scikit-learn` (Phase 5), `gridstatus` (Phase 7)
 - **Before any `pip install`** -> prompt must show `(ce397)`; check with `which pip` → path contains `/envs/ce397/`
@@ -207,27 +166,13 @@ grid-model/
 
 ---
 
-## 2. Where you left off (last checked 2026-10-14, 09:25)
+## 2. Current status (as of 2026-10-14)
 
-**Phase 1, Step 1.2** in `01_load_case.ipynb`. Cell 1 (imports, including `from pathlib import Path`) runs fine. Cell 2 currently is:
+**Phase 1, Step 1.2** in `01_load_case.ipynb`: imports work; loading the case with `from_mpc(..., f_hz=60)` is in progress.
 
-```python
-case_grid = Path("grid-model/data/ACTIVSg2000/case_ACTIVSg2000.m")
-net = from_mpc(case_grid, f_hz=60)
-```
-
-and raises:
-
-```
-FileNotFoundError: Can't find data at …/grid-model/notebooks/grid-model/data/ACTIVSg2000/case_ACTIVSg2000.m
-```
-
-- **What's right** -> `from_mpc`, the file, and `f_hz=60` are all correct
-- **What's wrong** -> a relative path is read **starting from the folder the notebook runs in** (`notebooks/`), so Python looked for a `grid-model` folder *inside* `notebooks/`
-  - Hint: compare the "Can't find data at" path with the real location, segment by segment
-  - Hint: from `notebooks/`, which symbol goes **up** one folder? After going up, you're already *in* `grid-model/`, so don't name it again
-- **If it then errors on the `Path` type** -> wrap it as `str(case_grid)` 🔲 (`from_mpc` accepts paths; `matpowercaseframes` might want text)
-- **History** -> earlier attempts failed on (1) a wrong import path (my error, fixed), (2) a bare filename, (3) `'parent_path'/…` (text instead of the variable)
+- **Known gotcha** -> relative paths are read **from the folder the notebook runs in** (`notebooks/`), not from `grid-model/`
+  - A `FileNotFoundError` showing `…/notebooks/grid-model/data/…` means the path needs to go up one level first
+- **If `from_mpc` complains about the `Path` type** -> wrap it as `str(...)` 🔲
 - **Data cleanup done** -> unused TAMU files deleted 2026-10-14 (see Section 1)
 
 ---
@@ -242,7 +187,7 @@ FileNotFoundError: Can't find data at …/grid-model/notebooks/grid-model/data/A
 - [x] `from_mpc` imported from `pandapower.converter.matpower`
 
 ### Step 1.2 — Load the case into `net`
-- [ ] Build the path to `case_ACTIVSg2000.m` (fix both problems in Section 2)
+- [ ] Build the path to `case_ACTIVSg2000.m` (see the path gotcha in Section 2)
 - [ ] Call `from_mpc` with that path and the right frequency; store the result in `net`
 - [ ] Last line of the cell: `net` (to display it)
 
@@ -532,7 +477,7 @@ FileNotFoundError: Can't find data at …/grid-model/notebooks/grid-model/data/A
 - **Bottom line first** -> error type + message
 - **Then the first arrow** -> your line that started it
 - **Middle arrows** -> library internals; usually skip
-- **Paste the full error** to Claude if stuck — include the cell code
+- **If stuck** -> share the full error and the cell code with the team
 
 ---
 
@@ -552,9 +497,3 @@ FileNotFoundError: Can't find data at …/grid-model/notebooks/grid-model/data/A
 | Kernel | Live Python session behind a notebook |
 | DataFrame | pandas table |
 | Leakage | Using information in features that wouldn't be known at prediction time |
-
----
-
-## Prompt to start the next session
-
-> CE-397 term project, ACTIVSg2000 congestion lab. Read `Project/grid-model/_ROADMAP.md` first — it holds the plan, verified facts, and where I left off. I'm on Phase __, Step __. I'm learning to code: guide me to the docs and give hints and checks, don't write the full code unless I ask. Here's my current cell and its output: …
