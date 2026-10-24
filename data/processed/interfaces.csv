@@ -1,0 +1,17 @@
+interface_id,name,from_area_id,from_area,to_area_id,to_area,limit_mw
+1,Far West-North,1,Far West,2,North,561.0
+2,Far West-West,1,Far West,3,West,3599.0
+3,North-West,2,North,3,West,1371.0
+4,North-North Central,2,North,5,North Central,13576.0
+5,South-West,4,South,3,West,1190.0
+6,South-South Central,4,South,6,South Central,4760.0
+7,North Central-West,5,North Central,3,West,9260.0
+8,North Central-South,5,North Central,4,South,2289.0
+9,North Central-South Central,5,North Central,6,South Central,5460.0
+10,South Central-West,6,South Central,3,West,1781.0
+11,Coast-South,7,Coast,4,South,2684.0
+12,Coast-South Central,7,Coast,6,South Central,11333.0
+13,Coast-East,7,Coast,8,East,3781.0
+14,East-North,8,East,2,North,2768.0
+15,East-North Central,8,East,5,North Central,18450.0
+16,East-South Central,8,East,6,South Central,3212.0
