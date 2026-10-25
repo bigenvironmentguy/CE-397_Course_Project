@@ -1,6 +1,6 @@
 """Solve the DC-OPF for every hour of 2016 and save compact summaries.
 
-Run from the grid-model folder:  python src/run_year.py [area|bus]
+Run from the grid-model folder:  python _attempt_1/src/run_year.py [area|bus]
 
 Writes output/year_<mode>_hours.csv    one row per hour (load, LMP stats, binding count, ...)
        output/year_<mode>_branches.csv one row per branch (hours binding, mean shadow price, ...)

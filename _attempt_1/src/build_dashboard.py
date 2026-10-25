@@ -1,8 +1,8 @@
 """Solve selected hours and build a standalone HTML dashboard.
 
 Run from the grid-model folder:
-    python src/build_dashboard.py                       # default hours (picked from the year run if present)
-    python src/build_dashboard.py "2016-08-11 15:00"    # specific hours
+    python _attempt_1/src/build_dashboard.py                       # default hours (picked from the year run if present)
+    python _attempt_1/src/build_dashboard.py "2016-08-11 15:00"    # specific hours
 
 Python does every calculation; web/template.html + dashboard.js + styles.css only draw.
 The build step copies the template and splices the CSS, JS and results JSON into it,

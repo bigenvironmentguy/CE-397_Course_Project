@@ -1,6 +1,6 @@
 """Check our DC-OPF against pandapower's rundcopp on TAMU's snapshot (the answer key).
 
-Run from the grid-model folder:  python src/validate_snapshot.py
+Run from the grid-model folder:  python _attempt_1/src/validate_snapshot.py
 """
 import warnings
 
@@ -16,7 +16,7 @@ def pandapower_answer():
     import pandapower as pp
     from pandapower.converter.matpower import from_mpc
 
-    net = from_mpc(str(dcopf.ROOT / "data" / "ACTIVSg2000" / "case_ACTIVSg2000.m"), f_hz=60)
+    net = from_mpc(str(dcopf.ROOT.parent / "data" / "ACTIVSg2000" / "case_ACTIVSg2000.m"), f_hz=60)
     pp.rundcopp(net)
     # .m branch row -> pandapower (element_type, element), so flows line up with our branch_id
     lookup = net._from_ppc_lookups["branch"].sort_index()

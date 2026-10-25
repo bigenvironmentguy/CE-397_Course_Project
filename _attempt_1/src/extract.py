@@ -1,6 +1,6 @@
 """Turn the raw TAMU ACTIVSg2000 files into the clean tables in data/processed/.
 
-Run from the grid-model folder:  python src/extract.py
+Run from the grid-model folder:  python _attempt_1/src/extract.py
 
 Sources (never edited):
   data/ACTIVSg2000/case_ACTIVSg2000.m      network, limits, costs (Aug 2018 release, canonical)
@@ -20,9 +20,10 @@ import pandas as pd
 warnings.filterwarnings("ignore", module="matpowercaseframes")
 from matpowercaseframes import CaseFrames  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "ACTIVSg2000"
-TS = ROOT / "data" / "Time_Series"
+ROOT = Path(__file__).resolve().parents[1]  # _attempt_1/
+REPO = ROOT.parent  # grid-model/, where the raw TAMU data lives
+RAW = REPO / "data" / "ACTIVSg2000"
+TS = REPO / "data" / "Time_Series"
 OUT = ROOT / "data" / "processed"
 
 CASE_M = RAW / "case_ACTIVSg2000.m"
