@@ -1,7 +1,9 @@
 # _REBUILD — Grid map from the ground up
 
+> **Superseded on 2026-10-25 by `PLAN.md`**, which carries over everything still valid. Kept only as a record; don't follow it.
+
 Handoff for rebuilding the grid model one step at a time, starting with a map of the bare TAMU synthetic grid.
-Last updated 2026-10-25. Current position: **Stage 2, finishing step 2.3.**
+Last updated 2026-10-25. **Superseded by `PLAN.md`.** Final position: notebook phase done through step 2.5a.
 
 ---
 
@@ -40,7 +42,8 @@ Last updated 2026-10-25. Current position: **Stage 2, finishing step 2.3.**
 
 ## 3. Working method
 
-- **Stages 1–3: the person rebuilding types every line**, in notebooks first. Claude explains, gives hints, method names, expected outputs and checks, but doesn't write the code unless explicitly asked.
+- **Stages 1–3, up to step 2.4: the person rebuilding typed every line**, with Claude giving hints, method names, expected outputs and checks.
+- **From step 2.5 on (changed 2026-10-25): Claude provides the code**, one cell at a time. For each cell: which file and where to put it, the snippet, an explanation of its syntax and meaning, expected outputs and checks. The person rebuilding pastes it, reads it, may rename things for readability (5.1), runs it and saves. Claude then verifies the saved notebook, as before. Claude tests each snippet against the data before giving it.
 - **Stage 4 (frontend): Claude writes it**, one piece at a time, and the person rebuilding reviews each piece before the next.
 - **One step at a time.** After each step: run, save the notebook, and check the outputs against the expected values in this file. Only then start the next step. Never batch several steps.
 - **Claude verifies by reading the saved notebook** (`.ipynb` as JSON: source, execution counts, outputs) rather than trusting a summary. Unsaved notebooks show `exec=None` and no outputs, so save first (Cmd+S).
@@ -93,8 +96,9 @@ An earlier session built the whole pipeline at once. All of it was moved into `_
 | Transformers | Not drawn as lines (both ends are in one substation); the substation gets a **square** marker instead of a circle |
 | Line color / width | **Color = voltage** (from `BASE_KV` of the end buses); **width = rating** (`RATE_A`) |
 | TAMU snapshot hour | Not displayed in the MVP |
-| IDs | `bus_num`, `substation_id`, `area_id`, `zone_id`, `interface_id` = TAMU's own numbers; `branch_id`, `gen_id` = **0-based row position in the `.m`** |
+| IDs | `bus_number`, `substation_id`, `area_id`, `zone_id`, `interface_id` = TAMU's own numbers; `branch_id`, `gen_id` = **0-based row position in the `.m`** |
 | Fuel names | `ng` is renamed `gas`; the others keep their names (`coal`, `nuclear`, `hydro`, `wind`, `solar`) |
+| **Naming convention** (decided 2026-10-25) | **Readable full words; abbreviate only where it's really needed.** Raw `.aux` tables end in `_aux` (`buses_aux`, `gen_aux`, `xfrms_aux`, …). Output columns use full words: `bus_number`, `bus_name`, `voltage_kv`, `latitude`, `longitude`. Units stay as suffixes (`_kv`, `_mw`), and established IDs keep `_id`. **The rebuild's names take precedence over `_attempt_1`'s**: where they differ, rename the answer key's columns before comparing (see 6.6). For steps 2.5+, choose the full-word names at the start of each step and record the mapping in that step's "Target columns" |
 
 ### 5.2 Stage 1: read the `.m` (`notebooks/01_load_case.ipynb`), ✅ done
 | Step | Done | Result |
@@ -111,10 +115,16 @@ Notes on the notebook: cells 0–1 also load the case with pandapower (the futur
 | 2.1 Read the layout by eye | ✅ | Each section: `DATA (Name, [col, …])` header (may wrap) → `{` → one record per line → `}`. Values separated by spaces, text in `"double quotes"`, `""` = empty. A plain `.split()` breaks 795 of 1,250 substation lines (spaces inside names) |
 | 2.2 `Substation` → table | ✅ | `substations`: (1250, 8). Latitude 25.9131–35.830763, longitude −104.624514 to −94.367277. All values arrive as text |
 | 2.3 `read_aux_section(text, name, which=1)` | ✅ function written | `read_aux_section(text, "Substation").equals(substations)` → `True` |
-| 2.3 finish: read the other sections | ⬜ **next** | See 6.1 |
-| 2.4 Buses | ⬜ | |
-| 2.5 Branches, generators, flowgates | ⬜ | |
-| 2.6 Save CSVs, write `src/network.py` | ⬜ | |
+| 2.3 finish: read the other sections | ✅ | Cell 7: all 9 tables stored with the `_aux` names of 6.1; every shape matches |
+| 2.4a Load `.m`, fix dtypes | ✅ | Cell 8 loads `cf`. Cell 9 converts the keys to `int` and `BusNomVolt`, `Latitude`, `Longitude` to `float`. **`BASE_KV` stays `float`**: `astype(int)` turned 13.8/13.2 kV into 13 on 299 buses (caught and fixed) |
+| 2.4b Two merges | ✅ | Cell 10: trim to `new_buses_aux` (6 cols) / `new_subs_aux` (3 cols), then `result_1` (2000, 23) → `result_2` (2000, 25), with `validate=` one_to_one / many_to_one. Trimming first avoids `Latitude_x`/`_y` clashes |
+| 2.4c Merge + agreement checks | ✅ | Cell 11: no missing `BusNum`/`Latitude`, `BUS_I == BusNum`, 1,250 substations; area, zone, kV mismatches all 0 |
+| 2.4d Build `buses` | ✅ | Cells 12–14: `AreaNum`/`ZoneNum` → `int` **before** `set_index` (text keys make `.map` return all `NaN`), `area_lookup`/`zone_lookup`, rename to the full-word names (5.1), add `area`, `zone`, `is_slack`, round, keep 12 columns. Output (2000, 12), 0 missing, slack `[7098]`. **Notebook 02 is final for step 2.4** |
+| 2.4e Remaining checks | ✅ (verified outside the notebook) | Claude ran the identical code: 984 one-bus substations, max 16; voltage counts as in 6.2; equals `_attempt_1/data/processed/buses.csv` once its columns are renamed (6.6). The notebook runs this comparison in step 2.6 |
+| 2.5a Branches | ✅ | Cells 15–19: stack `.aux` lines + transformers (`LineR:1`/`LineX:1` renamed), number pair repeats, merge on (from, to, repeat), build `branches` (3206, 13). All match checks 0; 124 rating differences as expected. Equals the answer key (verified outside the notebook) |
+| 2.5b Generators, 2.5c flowgates | ➡️ moved to the scripts | Not done in the notebook; the recipes are in `PLAN.md` 5.3 |
+| 2.5d Substations table | ➡️ moved to the scripts | Missing from the original plan: `substations.csv` (answer-key columns `substation_id, name, lat, lon`) is one of the five CSVs. Built from `subs_aux` in one small cell |
+| 2.6 Save CSVs, write `src/network.py` | ➡️ | Redesigned as four scripts: see `PLAN.md` section 5 |
 
 ### 5.4 Stages 3–5 ⬜ not started
 
@@ -128,41 +138,45 @@ Notes on the notebook: cells 0–1 also load the case with pandapower (the futur
 **Goal:** call the function once per section and keep each result.
 **Input → output:** `text` (the `.aux` as one string) → 8 DataFrames, all values still text.
 
+**Naming convention:** every raw `.aux` table ends in `_aux`. The combined tables built from them (`buses`, `branches`, `generators`, `interfaces`) don't. Column names use full words (see 5.1).
+
 | Call | Store as | Expected `.shape` | What it holds |
 |---|---|---|---|
+| `read_aux_section(text, "Substation")` | `subs_aux` | (1250, 8) | Same as `substations` from step 2.2 |
 | `read_aux_section(text, "Bus")` | `buses_aux` | (2000, 36) | `BusNum`, `BusName`, `SubNum`, … Coordinates are in `Latitude:1`/`Longitude:1`; plain `Latitude`/`Longitude` are **empty** in this section |
-| `read_aux_section(text, "Gen")` | `gens_aux` | (544, 62) | `BusNum`, `GenID` (unit number at the bus), `GenFuelType`, … |
+| `read_aux_section(text, "Gen")` | `gen_aux` | (544, 62) | `BusNum`, `GenID` (unit number at the bus), `GenFuelType`, … |
 | `read_aux_section(text, "Branch")` | `lines_aux` | (2345, 55) | `BusNum`, `BusNum:1`, `LineCircuit`, `BranchDeviceType` = `Line` |
-| `read_aux_section(text, "Branch", which=2)` | `xfmrs_aux` | (861, 76) | Same first columns; `BranchDeviceType` = `Transformer` |
-| `read_aux_section(text, "Area")` | `areas` | (8, 21) | `AreaNum`, `AreaName` |
-| `read_aux_section(text, "Zone")` | `zones` | (28, 6) | `ZoneNum`, `ZoneName` |
+| `read_aux_section(text, "Branch", which=2)` | `xfrms_aux` | (861, 76) | Same first columns; `BranchDeviceType` = `Transformer` |
+| `read_aux_section(text, "Area")` | `area_aux` | (8, 21) | `AreaNum`, `AreaName` |
+| `read_aux_section(text, "Zone")` | `zone_aux` | (28, 6) | `ZoneNum`, `ZoneName` |
 | `read_aux_section(text, "Interface")` | `interfaces_aux` | (16, 23) | `IntNum`, `FGName`, `FGLimA` (MW limit) |
-| `read_aux_section(text, "InterfaceElement")` | `interface_elems` | (16, 4) | `FGName`, `IntElementDesc:1` like `"AREA 7 8"` |
+| `read_aux_section(text, "InterfaceElement")` | `interf_elems_aux` | (16, 4) | `FGName`, `IntElementDesc:1` like `"AREA 7 8"` |
 
 **Concepts:** reusing a function; `which` for a section name that appears twice.
 **Why the marker ends with a comma:** `"DATA (Interface,"` matches only `Interface`; without the comma it also matches `InterfaceElement`.
 
 #### 6.2 Step 2.4: one bus table with coordinates
 **Goal:** every bus with its voltage, area, zone **and** substation coordinates.
-**Input → output:** `cf.bus` (stage 1) + `buses_aux` + `substations` → `buses`.
+**Input → output:** `cf.bus` (stage 1) + `buses_aux` + `subs_aux` → `buses`.
 
 How to proceed:
 1. Load the `.m` in this notebook too: copy the `CaseFrames` cell from stage 1.
 2. Convert key columns from text to numbers: `BusNum` and `SubNum` → `int`; `Latitude`/`Longitude` → `float`. In `cf.bus`, `BUS_I` is a decimal (`1001.0`) → `int`.
-3. Join `cf.bus` to `buses_aux` on bus number (`BUS_I` ↔ `BusNum`), then to `substations` on `SubNum`, using `pd.merge(left, right, left_on=…, right_on=…, how="left")`.
-4. Keep and rename only the needed columns. Map `area_id` → area name and `zone_id` → zone name with `.map()` on a lookup built from `areas`/`zones`.
+3. Join `cf.bus` to `buses_aux` on bus number (`BUS_I` ↔ `BusNum`), then to `subs_aux` on `SubNum`, using `pd.merge(left, right, left_on=…, right_on=…, how="left")`.
+4. Keep and rename only the needed columns. Map `area_id` → area name and `zone_id` → zone name with `.map()` on a lookup built from `area_aux`/`zone_aux`.
 
-**Target columns** (same as `_attempt_1/data/processed/buses.csv`):
-`bus_num, name, kv, area_id, area, zone_id, zone, substation_id, is_slack, load_snapshot_mw, lat, lon`
-- `name` = `.aux` `BusName`; `kv` = `BASE_KV`; `area_id` = `BUS_AREA`; `zone_id` = `ZONE`
+**Target columns** (full-word names per 5.1; same content and order as `_attempt_1/data/processed/buses.csv`):
+`bus_number, bus_name, voltage_kv, area_id, area, zone_id, zone, substation_id, is_slack, load_snapshot_mw, latitude, longitude`
+- `bus_number` = `BUS_I`; `bus_name` = `.aux` `BusName`; `voltage_kv` = `BASE_KV`; `area_id` = `BUS_AREA`; `zone_id` = `ZONE`; `substation_id` = `SubNum`
 - `is_slack` = `BUS_TYPE == 3`; `load_snapshot_mw` = `PD`
-- `lat`/`lon` = the substation's, rounded to 6 decimals
+- `latitude`/`longitude` = the substation's, rounded to 6 decimals
+- Rename map to the answer key's names: `bus_num`→`bus_number`, `name`→`bus_name`, `kv`→`voltage_kv`, `lat`→`latitude`, `lon`→`longitude`
 
 **Checks**
 | Check | Expected |
 |---|---|
 | Rows | 2,000 (a join must not add or drop rows) |
-| Missing `lat`/`lon` | 0 |
+| Missing `latitude`/`longitude` | 0 |
 | `.aux` `AreaNum` ≠ `.m` `BUS_AREA` | 0 rows |
 | `.aux` `ZoneNum` ≠ `.m` `ZONE` | 0 rows |
 | `.aux` `BusNomVolt` vs `.m` `BASE_KV` differ by > 0.01 | 0 rows |
@@ -175,17 +189,17 @@ How to proceed:
 
 #### 6.3 Step 2.5a: one branch table
 **Goal:** every line and transformer with reactance, rating, circuit number and type.
-**Input → output:** `cf.branch` + `lines_aux` + `xfmrs_aux` → `branches`.
+**Input → output:** `cf.branch` + `lines_aux` + `xfrms_aux` → `branches`.
 
 **The hard part:** 957 rows share a bus pair with another row (parallel circuits; 419 groups). The bus pair alone doesn't identify a circuit, so match by "the nth time this pair appears":
-1. Stack `lines_aux` and `xfmrs_aux` (`pd.concat`), keeping `BusNum`, `BusNum:1`, `LineCircuit`, `BranchDeviceType`.
+1. Stack `lines_aux` and `xfrms_aux` (`pd.concat`), keeping `BusNum`, `BusNum:1`, `LineCircuit`, `BranchDeviceType`.
 2. In the `.aux` table, sort by (from, to, circuit) and number repeats within each pair with `groupby([...]).cumcount()` (0, 1, 2, …).
 3. Number repeats in the `.m` table the same way, keeping its row order.
 4. Merge on (from, to, nth).
 
-`.m` and `.aux` list every pair in the **same orientation** (same from/to), so no flipping is needed. This matching was verified: all 3,206 rows match, and reactance agrees on every one. Only 3 parallel groups have circuits that differ in reactance or rating, but those 3 need the right match.
+`.m` and `.aux` list every pair in the **same orientation** (same from/to), so no flipping is needed. This matching was verified: all 3,206 rows match, and resistance and reactance agree on every one. Parallel circuits never differ in reactance; 6 groups differ in resistance, rating or type, and all 6 match in the right order (3019–3018, 4010–4009, 7188–7187 by resistance; 7161–7292 is 1 transformer + 3 lines; 7188–7255 and 4030–4028 by rating). **Column-name quirk:** the line section calls resistance/reactance `LineR`/`LineX`, and the transformer section calls them `LineR:1`/`LineX:1`; rename before stacking. `RATE_A` vs `.aux` `LineAMVA` differ on 124 branches (the two releases), as expected.
 
-**Target columns** (same as `_attempt_1/data/processed/branches.csv`):
+**Target columns** (the answer key `_attempt_1/data/processed/branches.csv` uses these names. Choose full-word versions at the start of the step, per 5.1, and record the rename map here):
 `branch_id, name, from_bus, to_bus, circuit, type, r_pu, x_pu, b_pu, tap, rate_mw, in_service, pf_snapshot_mw`
 - `branch_id` = 0-based `.m` row; `name` = `"{from}-{to} ckt {circuit}"`, e.g. `1001-1064 ckt 2`
 - `type` = `"line"` / `"transformer"` (lower case)
@@ -198,7 +212,7 @@ How to proceed:
 | Every row matched to a circuit | yes (no missing `circuit`) |
 | `type` counts | line 2,345 · transformer 861 |
 | `type == "transformer"` ⇔ `tap != 0` | true for every row |
-| Circuit numbers | 1: 2,667 · 2: 420 · 3: 83 · 4: 23 · 5: 5 · 6: 3 · 7: 2 · 8: 2 |
+| Circuit numbers | 1: 2,667 · 2: 420 · 3: 83 · 4: 23 · 5: 5 · 6: 3 · 7: 2 · 8: 2 · 9: 1 (total 3,206) |
 | Line voltages | 115 kV: 1,308 · 161: 669 · 230: 210 · 500: 158 |
 | Ratings by voltage (lines, median) | 115: 221 · 161: 251 · 230: 548 · 500: 2,020 MW |
 | Same-voltage transformers | 14 (regulating transformers, e.g. 115/115 kV) |
@@ -207,12 +221,12 @@ How to proceed:
 
 #### 6.4 Step 2.5b: one generator table
 **Goal:** every unit with location, fuel, capacity and unit number.
-**Input → output:** `cf.gen` + fuel (stage 1) + `cf.gencost` + `gens_aux` → `generators`.
+**Input → output:** `cf.gen` + fuel (stage 1) + `cf.gencost` + `gen_aux` → `generators`.
 
 - **Same row order** in `.m` and `.aux` (verified), so `GenID` attaches by position.
 - **Gotcha:** for wind and solar, the `.m` pins `PMAX = PMIN = PG` (the snapshot output). Their **nameplate is in the `APF` column**. So for wind/solar: `p_min_mw = 0`, `p_max_mw = APF`; for all others: `PMIN`, `PMAX`.
 
-**Target columns** (same as `_attempt_1/data/processed/generators.csv`):
+**Target columns** (the answer key `_attempt_1/data/processed/generators.csv` uses these names. Choose full-word versions at the start of the step, per 5.1, and record the rename map here):
 `gen_id, bus_num, unit_id, fuel, in_service, p_min_mw, p_max_mw, p_snapshot_mw, c2, c1, c0`
 - `unit_id` = `GenID`; `in_service` = `GEN_STATUS == 1`; `p_snapshot_mw` = `PG`; `c2, c1, c0` from `cf.gencost`
 
@@ -229,11 +243,11 @@ How to proceed:
 
 #### 6.5 Step 2.5c: flowgates, and area/zone names
 **Goal:** the 16 TAMU flowgates with their two areas and MW limit.
-**Input → output:** `interfaces_aux` + `interface_elems` + `areas` → `interfaces`.
+**Input → output:** `interfaces_aux` + `interf_elems_aux` + `area_aux` → `interfaces`.
 
 - `IntElementDesc:1` reads like `"AREA 7 8"`: split it to get `from_area_id = 7`, `to_area_id = 8`.
 
-**Target columns** (same as `_attempt_1/data/processed/interfaces.csv`), sorted by `interface_id`:
+**Target columns** (the answer key `_attempt_1/data/processed/interfaces.csv` uses these names. Choose full-word versions at the start of the step, per 5.1, and record the rename map here), sorted by `interface_id`:
 `interface_id, name, from_area_id, from_area, to_area_id, to_area, limit_mw`
 
 **Checks**
@@ -246,7 +260,7 @@ How to proceed:
 #### 6.6 Step 2.6: save the tables and promote the code to a script
 **Goal:** the five CSVs on disk, produced by one command.
 
-1. **Compare in the notebook first.** For each table, compare it to the `_attempt_1` file: `pd.testing.assert_frame_equal(mine, pd.read_csv("../_attempt_1/data/processed/buses.csv"), check_dtype=False)`. Silence means equal; an error lists the differences.
+1. **Compare in the notebook first.** For each table, rename the answer key's columns to the rebuild's names (the rename map in each step's "Target columns"), then compare: `key = pd.read_csv("../_attempt_1/data/processed/buses.csv").rename(columns={"bus_num": "bus_number", …})`, then `pd.testing.assert_frame_equal(buses, key, check_dtype=False)`. Silence means equal; an error lists the differences.
 2. **Then write `src/network.py`.** It holds the functions from notebooks 01–02 (`read_aux_section`, the fuel reader, the table builders) and a `main()` that writes `data/processed/{substations,buses,branches,generators,interfaces}.csv`. Run with `python src/network.py` from the `grid-model` folder (paths relative to the script, e.g. `Path(__file__).resolve().parents[1]`).
 3. **Checks the script itself should run** before writing: the counts and the zero-mismatch checks above, stopping with an error if any fails.
 
@@ -302,7 +316,7 @@ Design notes carried over from the `_attempt_1` dashboard: draw substations, not
 ## 7. MVP acceptance checklist
 
 - [ ] `python src/network.py && python src/grid_map.py` rebuilds everything from the two raw files
-- [ ] `src/network.py`'s five CSVs equal the ones in `_attempt_1/data/processed/`
+- [ ] `src/network.py`'s five CSVs equal the ones in `_attempt_1/data/processed/` (after renaming columns to the rebuild's names)
 - [ ] All 1,250 substations sit inside Texas, at their `.aux` coordinates
 - [ ] The 500 kV backbone is visibly distinct from the 230 / 161 / 115 kV networks
 - [ ] Generators toggle on and off; fuel is readable by both color and shape
