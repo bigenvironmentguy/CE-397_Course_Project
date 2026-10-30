@@ -12,7 +12,7 @@ import warnings
 import numpy as np
 import pandas as pd
 
-import dcopf
+import _legacy._attempt_1.src.dcopf as dcopf
 
 warnings.filterwarnings("ignore")
 OUTPUT = dcopf.ROOT / "output"
