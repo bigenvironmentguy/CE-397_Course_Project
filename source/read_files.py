@@ -6,8 +6,8 @@ Where it sits in the pipeline (PLAN.md section 5):
     network.py calls read_all_raw_files() from this file as its Step 1.
 
 Reads:
-    data/ACTIVSg2000/case_ACTIVSg2000.m      MATPOWER case: the electrical data (wins when the two disagree)
-    data/ACTIVSg2000/Misc/ACTIVSg2000.aux    PowerWorld export: names, coordinates, circuits, areas, flowgates
+    data/raw/ACTIVSg2000/case_ACTIVSg2000.m  MATPOWER case: the electrical data (wins when the two disagree)
+    data/raw/ACTIVSg2000/ACTIVSg2000.aux     PowerWorld export: names, coordinates, circuits, areas, flowgates
 
 Writes:
     nothing to disk. It returns one dictionary, `raw`, holding 13 tables and the fuel list,

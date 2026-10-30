@@ -2,7 +2,7 @@
 
 The single source of truth for the grid-map work, written 2026-10-25. It replaces `_legacy/_REBUILD.md`, which stays only as a record (see section 10). Read this file in full at the start of every session.
 
-**Where things stand (end of 2026-10-29):** `source/read_files.py` (9 sections), `source/checks.py` (9 sections, 54 table checks) and `source/build_tables.py` (6 sections, 13 agreement checks) are written, reviewed and tested: one build-and-check run gives **67 ✓, 0 ✗**. **Next: `network.py`** (sections 5.5, 7), then the map (section 6). The overall goal stays: open `output/grid_map.html` and see the grid.
+**Where things stand (end of 2026-10-30):** stage 2 is finished. `source/read_files.py` (9 sections), `source/checks.py` (9 sections, 54 table checks), `source/build_tables.py` (6 sections, 13 agreement checks) and `source/network.py` (3 sections) are written, reviewed and tested: `python source/network.py` gives **67 ✓, 0 ✗** and saves the five CSVs to `data/processed/` (1,250 · 2,000 · 3,206 · 544 · 16 rows). The raw files now live in `data/raw/` (5.5). **Next: `grid_map.py`** (sections 6, 7 step 5), then the page. The overall goal stays: open `output/grid_map.html` and see the grid.
 
 ---
 
@@ -22,12 +22,12 @@ A standalone HTML map of the TAMU ACTIVSg2000 synthetic Texas grid, built only f
 ## 2. Ground rules
 
 - **No git commits** in these sessions; the repo is shared and commits are made by hand.
-- **Never edit or delete raw TAMU files** (`data/ACTIVSg2000/`, `data/Time_Series/`).
+- **Never edit or delete raw TAMU files** (`data/raw/ACTIVSg2000/`, `data/raw/Time_Series/`; moved there from `data/` on 2026-10-30, byte-identical).
 - **The scripts never depend on or mention `_attempt_1/`** (decided 2026-10-25). It stays in the repo, read-only, as an archive; looking at its code for ideas is allowed, but nothing reads, imports, compares with, writes into or names it. The checks test against the expected values in section 8, which were verified against the raw data.
 - **`_legacy/_ROADMAP.md` is paused**; don't follow or edit it (section 10).
 - **No personal details in repo files**; the repo is team-facing.
 - **Verify against the files and installed packages, not memory.** Test every snippet against the real data before handing it over.
-- **Environment:** conda env `ce397` (Python 3.13), `~/miniconda3/envs/ce397/bin/python`. Installed: `pandas`, `numpy`, `matpowercaseframes 2.1.1`, `pandapower 3.5.6`, `cvxpy 1.9.3`. Node.js is not installed and isn't needed. `openpyxl` is not in `ce397` (the miniconda base Python has it; it was used once for `data/raw_as_excel/`, section 10). Install packages only after asking.
+- **Environment:** conda env `ce397` (Python 3.13), `~/miniconda3/envs/ce397/bin/python`. Installed: `pandas`, `numpy`, `matpowercaseframes 2.1.1`, `pandapower 3.5.6`, `cvxpy 1.9.3`. Node.js is not installed and isn't needed. `openpyxl` is not in `ce397` (the miniconda base Python has it; it was used once for `data/raw/ACTIVSg2000/raw_as_excel/`, section 10). Install packages only after asking.
 
 ---
 
@@ -344,25 +344,19 @@ Sections 1–5 are one builder per output table; Section 6 is `build_all_tables(
 
 Once written, **`checks.py` is where the expected numbers live**; section 8 is the list it was written from. Sections 2–5 were tested with right and deliberately wrong inputs. Sections 6–9 were tested by Claude on stand-in tables built from `read_files.py` output (54 ✓, and the expected ✗ for a deleted branch, an undone wind/solar fix and a same-area flowgate); the reviewer's own test of each comes with its builder (5.3).
 
-### 5.5 `network.py`: the table of contents
-```python
-def main():
-    print("Step 1 of 4: reading the raw files")
-    raw = read_all_raw_files()
-    print("Step 2 of 4: building the five tables (agreement checks run as they are built)")
-    tables = build_all_tables(raw)
-    print("Step 3 of 4: checking the finished tables")
-    check_final_tables(tables)
-    stop_if_any_failed()
-    print("Step 4 of 4: saving")
-    save_tables(tables)          # data/processed/<name>.csv, index=False; creates the folder
+### 5.5 `network.py`: the table of contents ✅ written 2026-10-30
+| Section | Content |
+|---|---|
+| Opening | header, call map; imports `GRID_MODEL_FOLDER`, `read_all_raw_files` (read_files), `build_all_tables` (build_tables), `check_final_tables`, `stop_if_any_failed` (checks). No `pandas` import: `.to_csv` is a method of each table |
+| 1 `OUTPUT_FOLDER` | `GRID_MODEL_FOLDER / "data" / "processed"`, built from the script's location like `CASE_FILE` / `AUX_FILE`. Importing the file creates nothing |
+| 2 `save_tables(tables, output_folder)` | `mkdir(parents=True, exist_ok=True)`, then one `<name>.csv` per dictionary key with `index=False`; prints `  buses.csv        2,000 rows` per file (plain lines, not checks). Every CSV reads back identical to its table (values and types, tested) |
+| 3 `main(output_folder=OUTPUT_FOLDER)` + `if __name__ == "__main__": main()` | Step 1 read → Step 2 build → Step 3 `check_final_tables` + `stop_if_any_failed()` → Step 4 `save_tables`. The gate is the last line before saving |
 
-if __name__ == "__main__":       # run main() only when this file is run, not when it's imported
-    main()
-```
-Expected console output: `Step 1 of 4 …`; `Step 2 of 4 …` followed by the 13 agreement-check lines under the four headings printed by `build_all_tables` (buses 5, branches 6 including the 124 rating differences, generators 1, interfaces 1); `Step 3 of 4 …` followed by the 54 table-check lines under five headings (`Substations`, `Buses`, …) and `All checks passed.`; then `Step 4 of 4: saving` and five file names with their row counts. 67 ✓ in all (verified on Steps 2–3 on 2026-10-29). Any ✗ → the stop gate lists it and exits with code 1 before Step 4, so nothing is saved.
+**The two open points, settled in the outline:** the output folder is `OUTPUT_FOLDER` (Section 1). Tests stay out of `data/processed/` because both `save_tables` and `main` take the folder as an argument: `main`'s default is `OUTPUT_FOLDER`, used only by `python source/network.py`; quick tests pass `Path(tempfile.mkdtemp())`. **Wrong-case test for the gate:** `import checks; checks.FAILED_CHECKS.append('pretend failure')` before `main(temporary folder)` → the run stops after Step 3 with `1 check(s) failed, so nothing will be saved:` and exit code 1.
 
-Still to settle in the `network.py` outline: where the output folder comes from (`GRID_MODEL_FOLDER` from `read_files.py` + `data/processed`, so it's built from the script's location like the input paths), and how its quick tests avoid touching `data/processed/` until the final run (e.g. `save_tables` takes the folder as an argument, tested on a temporary folder).
+Console output of `python source/network.py | grep -v "✓"` (19 lines; checked 2026-10-30): `Step 1 of 4: reading the raw files`; `Step 2 of 4: building the five tables`, then the headings `Buses (.m vs .aux)`, `Branches (.m vs .aux)`, `Generators (.m vs .aux)`, `Interfaces (.aux)` (13 agreement checks: 5 + 6 incl. the 124 rating differences + 1 + 1); `Step 3 of 4: checking the finished tables`, then `Substations`, `Buses`, `Branches`, `Generators`, `Interfaces` (54 table checks) and `All checks passed.`; `Step 4 of 4: saving` and the five file lines (1,250 · 2,000 · 3,206 · 544 · 16 rows). `| grep -c "✓"` gives **67**. Runs in about 1 s; a second run overwrites the CSVs without error. Run it in the `ce397` env: the base miniconda `python` has no `matpowercaseframes`.
+
+**Data folder layout (since 2026-10-30):** `data/raw/ACTIVSg2000/` (`case_ACTIVSg2000.m`, `ACTIVSg2000.aux` — no longer in `Misc/` —, `contab_…`, `scenarios_…`, `raw_as_excel/`), `data/raw/Time_Series/`, and `data/processed/` (the five CSVs, about 0.5 MB). There is no `.gitignore`, so whether `data/processed/` is committed or ignored is a team call.
 
 ---
 
@@ -425,12 +419,12 @@ Leaflet `1.9.4` from `unpkg.com`, the canvas renderer, and keyless Esri tiles: `
 1. ~~**`read_files.py`**~~ ✅ 2026-10-25
 2. ~~**`checks.py`**~~ ✅ 2026-10-25
 3. ~~**`build_tables.py`**~~ ✅ 2026-10-29 (6 sections; 13 agreement + 54 table checks = 67 ✓)
-4. **`network.py`** (outline first, format 3.1 A) → run. **Done when** every check is ✓ and the five CSVs are in `data/processed/`.
+4. ~~**`network.py`**~~ ✅ 2026-10-30 (3 sections; `python source/network.py` → 67 ✓, five CSVs in `data/processed/`)
 5. **`grid_map.py`** → run its check report → JSON written.
 6. **Page P1** → `python source/grid_map.py` → open `output/grid_map.html`.
 7. P2, then P3, as time allows.
 
-**Next session done when:** step 4 is finished (`python source/network.py` runs clean and saves the five CSVs). **Map done when:** `python source/network.py && python source/grid_map.py` runs clean, and `output/grid_map.html` shows the 1,250 substations and 1,890 corridors colored by voltage, with working popups. If time runs short, cut P3, then P2, never P1.
+**Next session done when:** step 5 is finished (`grid_map.py` outline in format 3.1 A, then section by section; its check report matches 6.2 and 8.2, and `output/grid_map.json` is written). **Map done when:** `python source/network.py && python source/grid_map.py` runs clean, and `output/grid_map.html` shows the 1,250 substations and 1,890 corridors colored by voltage, with working popups. If time runs short, cut P3, then P2, never P1.
 
 ---
 
@@ -458,7 +452,7 @@ Leaflet `1.9.4` from `unpkg.com`, the canvas renderer, and keyless Esri tiles: `
 | Coordinates | latitude 25.9131–35.830763, longitude −104.624514 to −94.367277 (all inside Texas) |
 
 ### 8.3 Data facts
-- **Raw inputs.** `data/ACTIVSg2000/case_ACTIVSg2000.m` (MATPOWER, Aug 2018, canonical): electrical data. `data/ACTIVSg2000/Misc/ACTIVSg2000.aux` (PowerWorld text export, Feb 2018, older): coordinates, names, bus → substation, circuit numbers, line vs transformer, unit numbers, area/zone names, flowgates. **When they disagree, the `.m` wins**; take from the `.aux` only what the `.m` lacks, and check the fields both have.
+- **Raw inputs.** `data/raw/ACTIVSg2000/case_ACTIVSg2000.m` (MATPOWER, Aug 2018, canonical): electrical data. `data/raw/ACTIVSg2000/ACTIVSg2000.aux` (PowerWorld text export, Feb 2018, older): coordinates, names, bus → substation, circuit numbers, line vs transformer, unit numbers, area/zone names, flowgates. **When they disagree, the `.m` wins**; take from the `.aux` only what the `.m` lacks, and check the fields both have.
 - **`.aux` layout.** Each section is `DATA (Name, [col, …])` (the header can wrap) → `{` → one record per line → `}`. Values are separated by spaces, text is in double quotes, and `""` = empty. Spaces inside names need `shlex.split` (a plain `.split()` breaks 795 of 1,250 substation lines). `Branch` appears twice (lines, then transformers). The file has 24 `DATA` sections (we read 9); `<SUBDATA …>` blocks inside records occur only in `PWCaseInformation` and `Contingency`, which we don't read. `#` and apostrophes appear inside quoted text (e.g. `O'DONNELL`), so only double quotes group text. Bus coordinates in the `Bus` section are in `Latitude:1`/`Longitude:1`; plain `Latitude`/`Longitude` there are empty (we use the substation's).
 - **IDs.** `bus_number`, `substation_id`, `area_id`, `zone_id`, `interface_id` = TAMU's numbers (buses 1001–8160, not consecutive). `branch_id`, `generator_id` = 0-based row position in the `.m`.
 - **Branches.** Ratings (`RATE_A`) 19–4,352 MW, never 0; `RATE_B`/`RATE_C` are 0 on every branch (unused), as are the `.aux` rating sets `LineAMVA:1` … `:14`. Taps are 1 on all 861 transformers, 0 on all lines. No phase shifters (`SHIFT` 0 everywhere). 55 `.aux` line circuits are written with a leading space (`" 1"`); `int` conversion handles them. The `.m` and `.aux` list every pair in the same orientation. Parallel circuits never differ in reactance; 6 groups differ in resistance, rating or type, and all match in the right order. **Never deduplicate parallel circuits.**
@@ -477,9 +471,10 @@ Leaflet `1.9.4` from `unpkg.com`, the canvas renderer, and keyless Esri tiles: `
 | 2. Script `read_files.py` | ✅ 2026-10-25 · self-test prints all 14 entries with the sizes in 8.1 | `source/read_files.py`, section 5.2 |
 | 2. Script `checks.py` | ✅ 2026-10-25 · 54 table checks, tested (right and wrong cases) | `source/checks.py`, section 5.4 |
 | 2. Script `build_tables.py` | ✅ 2026-10-29 · 13 agreement checks; with `checks.py`, 67 ✓ / 0 ✗; every builder tested with right and wrong cases | `source/build_tables.py`, section 5.3 |
-| 2. Script `network.py` | ⬜ **next** | section 5.5 |
-| Raw-file viewer (`data/raw_as_excel/`, two workbooks + `notes` sheets) | ✅ 2026-10-29 · not part of the pipeline; commit or `.gitignore` is a team call | section 10 |
-| 3–5. Map: `grid_map.py`, page, HTML | ⬜ | section 6 |
+| 2. Script `network.py` | ✅ 2026-10-30 · 3 sections; every section tested with right and wrong cases (missing table → 4 files; fake failure → stop before saving, exit code 1); final `python source/network.py`: 67 ✓, 0 ✗, five CSVs in `data/processed/` that read back identical to the built tables | `source/network.py`, section 5.5 |
+| Data folder moved to `data/raw/` (`.aux` out of `Misc/`) | ✅ 2026-10-30 · all six raw files byte-identical to the committed ones; paths updated in `read_files.py`, `network.py` and this file; 67 ✓ after the move. Committing the move and `data/processed/` (or a `.gitignore`) is a team call | section 5.5 |
+| Raw-file viewer (`data/raw/ACTIVSg2000/raw_as_excel/`, two workbooks + `notes` sheets) | ✅ 2026-10-29 · not part of the pipeline; commit or `.gitignore` is a team call | section 10 |
+| 3–5. Map: `grid_map.py`, page, HTML | ⬜ **next** | section 6 |
 | Docs: `_REBUILD.md`, `Clarifying_Questions.md`, `_ROADMAP.md` moved to `_legacy/` (2026-10-25); notebooks moved to `_notebooks/` | ✅ moved; `_ROADMAP.md`'s future is still a team decision | section 10 |
 
 The notebooks stay as a learning record; they are not part of the pipeline.
@@ -494,7 +489,7 @@ The notebooks stay as a learning record; they are not part of the pipeline.
 | `_legacy/Clarifying_Questions.md` | answers from 2026-10-24 that shaped `_attempt_1`. The long-term product vision is carried over in section 11; partly contradicts the current approach (it has JavaScript preparing data; now Python does all calculation, and scenarios go through the scenario layer). Kept as a record |
 | `_legacy/_ROADMAP.md` | the team's congestion-prediction plan, paused (status as of 2026-10-14). Team-shared, so retiring it is a team decision. Its notebook names (`01_load_case`, `02_one_hour`) mean different things than today's notebooks |
 | `_attempt_1/README.md` | describes the archived prototype; accurate |
-| `data/raw_as_excel/` | **viewer copies of the two raw files** (2026-10-29): `case_ACTIVSg2000_m.xlsx` (7 tables + scalars) and `ACTIVSg2000_aux.xlsx` (all 24 `DATA` sections), one sheet per table, every value copied as text exactly as written (only an added `(line in file)` column; `.aux` quotes removed; `SUBDATA` blocks in extra columns). A `notes` sheet in each lists the data quirks (8.3) and where to see them. Made once by a one-off export outside the codebase; no script reads them. Checked: all 461,226 non-empty cells appear verbatim in their source line |
+| `data/raw/ACTIVSg2000/raw_as_excel/` | **viewer copies of the two raw files** (2026-10-29): `case_ACTIVSg2000_m.xlsx` (7 tables + scalars) and `ACTIVSg2000_aux.xlsx` (all 24 `DATA` sections), one sheet per table, every value copied as text exactly as written (only an added `(line in file)` column; `.aux` quotes removed; `SUBDATA` blocks in extra columns). A `notes` sheet in each lists the data quirks (8.3) and where to see them. Made once by a one-off export outside the codebase; no script reads them. Checked: all 461,226 non-empty cells appear verbatim in their source line |
 
 ---
 
