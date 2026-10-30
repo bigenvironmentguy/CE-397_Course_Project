@@ -44,8 +44,8 @@ from matpowercaseframes import CaseFrames   # reads the .m file into tables
 # Building paths from here means the scripts work no matter which folder you run them from.
 GRID_MODEL_FOLDER = Path(__file__).resolve().parents[1]
 
-CASE_FILE = GRID_MODEL_FOLDER / "data" / "ACTIVSg2000" / "case_ACTIVSg2000.m"
-AUX_FILE = GRID_MODEL_FOLDER / "data" / "ACTIVSg2000" / "Misc" / "ACTIVSg2000.aux"
+CASE_FILE = GRID_MODEL_FOLDER / "data" / "raw" / "ACTIVSg2000" / "case_ACTIVSg2000.m"
+AUX_FILE = GRID_MODEL_FOLDER / "data" / "raw" / "ACTIVSg2000" / "ACTIVSg2000.aux"
 
 
 
