@@ -167,7 +167,7 @@ def check_buses_table(buses):
     check("rows in buses", len(buses), 2000)
     check("columns in buses", buses.columns.tolist(),
           ["bus_number", "bus_name", "voltage_kv", "area_id", "area", "zone_id", "zone",
-           "substation_id", "is_slack", "load_snapshot_mw", "latitude", "longitude"])
+           "substation_id", "is_slack", "load_snapshot_mw", "angle_snapshot_deg", "latitude", "longitude"])
 
 
     # Step 2: Each bus once, and nothing missing (no lost coordinates, area or zone)
@@ -181,6 +181,8 @@ def check_buses_table(buses):
     # Step 3: Exactly one slack bus (the reference bus whose angle is fixed at 0)
     slack_buses = buses.loc[buses["is_slack"], "bus_number"]
     check("slack bus", slack_buses.tolist(), [7098])
+    slack_angles = buses.loc[buses["is_slack"], "angle_snapshot_deg"]
+    check("slack bus angle (degrees)", slack_angles.tolist(), [0.0])
 
 
     # Step 4: Buses per substation
@@ -206,6 +208,8 @@ def check_buses_table(buses):
            "East": 160, "West": 147, "North": 133, "Far West": 91})
 
 
+    # Step 7: Snapshot angles (every other bus lags the slack; the furthest is bus 5062, North Central)
+    check("lowest bus angle (degrees)", buses["angle_snapshot_deg"].min(), -73.777618)
 
 
 

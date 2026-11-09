@@ -19,7 +19,7 @@ Writes:
 main(output_folder)                          Section 3: runs when you run this file
 ├── read_all_raw_files()                     Step 1, from read_files.py
 ├── build_all_tables(raw)                    Step 2, from build_tables.py   + 13 agreement checks
-├── check_final_tables(tables)               Step 3, from checks.py         + 54 table checks
+├── check_final_tables(tables)               Step 3, from checks.py         + 56 table checks
 ├── stop_if_any_failed()                     Step 3, from checks.py         stops here on any ✗
 └── save_tables(tables, output_folder)       Step 4, Section 2              into OUTPUT_FOLDER (Section 1)
 """
@@ -72,7 +72,7 @@ def main(output_folder=OUTPUT_FOLDER):
     """
     What:   Reads the raw files, builds the five tables, checks them, and saves them only if every check passed.
     Input:  output_folder  where the CSVs go: data/processed/, unless a test passes another folder
-    Output: nothing is returned. Prints the four step headings, the 67 ✓ lines and the five saved files.
+    Output: nothing is returned. Prints the four step headings, the 69 ✓ lines and the five saved files.
             On any ✗, stops the program (exit code 1) before Step 4, so nothing is saved.
     Why:    One command rebuilds everything from the raw files. The order of the calls is the pipeline,
             and the stop gate sits between checking and saving.
