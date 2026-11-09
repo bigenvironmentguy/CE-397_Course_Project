@@ -76,7 +76,6 @@ def build_buses(raw):
     Output: buses, 2,000 rows x 13 columns:
                 bus_number, bus_name, voltage_kv, area_id, area, zone_id, zone,
                 substation_id, is_slack, load_snapshot_mw, angle_snapshot_deg, latitude, longitude
-
             Prints 5 agreement-check lines (all expected 0).
     Why:    The .m has the electrical data (voltage, load, slack); the .aux has the names,
             the bus -> substation link and, through the substation, the location.
@@ -137,7 +136,7 @@ def build_buses(raw):
     buses["latitude"] = buses["latitude"].round(6)
     buses["longitude"] = buses["longitude"].round(6)
 
-    # Step 8: Keep the 12 columns, in the order of PLAN.md 4.2
+    # Step 8: Keep the 13 columns, in the order of PLAN.md 4.2
     buses = buses[["bus_number", "bus_name", "voltage_kv", "area_id", "area", "zone_id", "zone",
                    "substation_id", "is_slack", "load_snapshot_mw", "angle_snapshot_deg",
                    "latitude", "longitude"]]
