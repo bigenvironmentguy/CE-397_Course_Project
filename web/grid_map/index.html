@@ -1,0 +1,26 @@
+<!doctype html>
+<!--
+index.html: the page's frame, before any code or data is in it.
+
+Where it sits in the pipeline (PLAN.md section 6):
+    npm run build turns this file and src/ into dist/index.html. grid_map.py's build_page then
+    puts output/grid_map.json inside the map-data tag (Section 2) and writes output/grid_map.html.
+    Keep the Section 2 tag exactly as it is: build_page looks for it letter by letter.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ACTIVSg2000 grid map</title>
+</head>
+<body>
+    <!-- SECTION 1 - WHERE REACT DRAWS THE PAGE -->
+    <div id="root"></div>
+
+    <!-- SECTION 2 - THE DATA (null until build_page puts grid_map.json here) -->
+    <script id="map-data" type="application/json">null</script>
+
+    <!-- SECTION 3 - THE CODE (npm run build copies all of it into this file) -->
+    <script type="module" src="/source/main.jsx"></script>
+</body>
+</html>
