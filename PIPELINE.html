@@ -1,0 +1,205 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Market Simulator Pipeline</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a power-system single-line drawing, where shared tables are bus bars and scripts hang off them. */
+:root{--bg:#f3f6f7;--panel:#ffffff;--ink:#17262e;--muted:#566872;--wire:#6b7d87;--bus:#20343f;--bus-fg:#f3f6f7;
+--done:#2f7a58;--done-bg:#e3efe9;--a:#b5481f;--a-bg:#fbeee8;--b:#17709a;--b-bg:#e6f1f7;--c:#6d479f;--c-bg:#f0ebf7;--on:#ffffff;
+--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12191e;--panel:#1b252c;--ink:#e6edf0;--muted:#a0b0b9;--wire:#8496a0;--bus:#c9d6dc;--bus-fg:#12191e;
+--done:#62c096;--done-bg:#1b3129;--a:#ef8a60;--a-bg:#38231a;--b:#62b5de;--b-bg:#17303d;--c:#b593e3;--c-bg:#2b2439;--on:#12191e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12191e;--panel:#1b252c;--ink:#e6edf0;--muted:#a0b0b9;--wire:#8496a0;--bus:#c9d6dc;--bus-fg:#12191e;
+--done:#62c096;--done-bg:#1b3129;--a:#ef8a60;--a-bg:#38231a;--b:#62b5de;--b-bg:#17303d;--c:#b593e3;--c-bg:#2b2439;--on:#12191e;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:1180px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:24px}
+h1{font-family:var(--display);font-weight:600;font-size:2.6rem;line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:1.45rem;margin:0 0 4px}
+p{margin:0;max-width:65ch}
+.legend{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0;padding:0;list-style:none;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:8px}
+.key{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-weight:600;font-size:.76rem;color:var(--on)}
+.bar{width:30px;height:11px;background:var(--bus)}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:880px;height:auto}
+.wire{fill:none;stroke:var(--wire);stroke-width:1.6}
+.arrowhead{fill:var(--wire)}
+.b-done{fill:var(--done-bg);stroke:var(--done);stroke-width:1.2}
+.b-file{fill:var(--panel);stroke:var(--wire);stroke-width:1.2;stroke-dasharray:3 3}
+.b-final{fill:var(--ink);stroke:var(--ink)}
+.b-a{fill:var(--a-bg);stroke:var(--a);stroke-width:1.6}.b-b{fill:var(--b-bg);stroke:var(--b);stroke-width:1.6}.b-c{fill:var(--c-bg);stroke:var(--c);stroke-width:1.6}
+.c-done{fill:var(--done)}.c-a{fill:var(--a)}.c-b{fill:var(--b)}.c-c{fill:var(--c)}
+.tick{fill:none;stroke:var(--on);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge{fill:var(--on);font:600 12px var(--body)}
+.n-mono{fill:var(--ink);font:500 13px var(--mono)}.n-sans{fill:var(--ink);font:600 13.5px var(--body)}
+.d{fill:var(--muted);font:400 12px var(--body)}
+.g-t{fill:var(--ink);font:600 21px var(--display)}.g-t.small{font-size:15px;fill:var(--muted)}
+.bus{fill:var(--bus)}.bus-t{fill:var(--bus-fg);font:500 13.5px var(--body)}
+g:has(.b-final) .n-sans{fill:var(--bg)}g:has(.b-final) .d{fill:var(--bg)}
+</style>
+<main>
+<header>
+<h1>Market Simulator Pipeline</h1>
+<p>Pick any day of 2016. Our platform simulates how a fictional Texas electricity market behaves hour by hour, and a map replays the result. Read the drawing from top to bottom.</p>
+</header>
+<ul class="legend" aria-label="Legend">
+<li><span class="key" style="background:var(--done)">✓</span>Already done</li>
+<li><span class="key" style="background:var(--a)">A</span>To build: market engine</li>
+<li><span class="key" style="background:var(--b)">B</span>To build: grid and data</li>
+<li><span class="key" style="background:var(--c)">C</span>To build: proof and display</li>
+<li><span class="bar"></span>Tables that scripts share</li>
+</ul>
+<div class="scroll">
+<svg viewBox="0 0 1140 905" role="img" aria-label="Pipeline from TAMU's files through cleaning, inputs, the market solver and results to the map replay and the December 2 presentation">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0 0L8 4L0 8z"/></marker></defs>
+<path class="wire" marker-end="url(#a)" d="M340 105H368"/>
+<path class="wire" marker-end="url(#a)" d="M535 105H563"/>
+<path class="wire" marker-end="url(#a)" d="M730 105H758"/>
+<path class="wire" marker-end="url(#a)" d="M925 105H953"/>
+<path class="wire" marker-end="url(#a)" d="M1037 140V183"/>
+<path class="wire" marker-end="url(#a)" d="M260 215V318"/>
+<path class="wire" marker-end="url(#a)" d="M680 215V318"/>
+<path class="wire" marker-end="url(#a)" d="M875 215V243"/>
+<path class="wire" marker-end="url(#a)" d="M470 295V318"/>
+<path class="wire" marker-end="url(#a)" d="M385 355H347"/>
+<path class="wire" marker-end="url(#a)" d="M555 355H593"/>
+<path class="wire" marker-end="url(#a)" d="M975 272H952"/>
+<path class="wire" marker-end="url(#a)" d="M875 300V333"/>
+<path class="wire" marker-end="url(#a)" d="M260 390V433"/>
+<path class="wire" marker-end="url(#a)" d="M680 390V433"/>
+<path class="wire" marker-end="url(#a)" d="M390 465V508"/>
+<path class="wire" marker-end="url(#a)" d="M480 545H528"/>
+<path class="wire" marker-end="url(#a)" d="M620 580V623"/>
+<path class="wire" marker-end="url(#a)" d="M480 655V703"/>
+<path class="wire" marker-end="url(#a)" d="M345 740H393"/>
+<path class="wire" marker-end="url(#a)" d="M900 655V703"/>
+<path class="wire" marker-end="url(#a)" d="M480 775V800H600V823"/>
+<path class="wire" marker-end="url(#a)" d="M900 775V800H700V823"/>
+<text class="g-t" x="0" y="90">1  Clean the data</text>
+<text class="d" x="0" y="109">Turns TAMU's files into</text>
+<text class="d" x="0" y="124">tables we can trust.</text>
+<text class="g-t" x="0" y="335">2  Prepare the inputs</text>
+<text class="d" x="0" y="354">Sets up the grid and</text>
+<text class="d" x="0" y="369">the chosen day's demand,</text>
+<text class="d" x="0" y="384">wind and solar.</text>
+<text class="g-t" x="0" y="535">3  Run the market</text>
+<text class="d" x="0" y="554">Finds the cheapest way</text>
+<text class="d" x="0" y="569">to serve demand, and</text>
+<text class="d" x="0" y="584">the price at each point.</text>
+<text class="g-t" x="0" y="730">4  Prove and show</text>
+<text class="d" x="0" y="749">Checks the answers,</text>
+<text class="d" x="0" y="764">then plays the day</text>
+<text class="d" x="0" y="779">on the map.</text>
+<text class="g-t" x="0" y="850">5  Present</text>
+<text class="d" x="0" y="869">December 2.</text>
+<g><rect class="b-file" x="175" y="70" width="165" height="70" rx="3"/>
+<text class="n-sans" x="186" y="92">TAMU's grid files</text>
+<text class="d" x="186" y="111">Every line, plant and</text>
+<text class="d" x="186" y="126">substation</text>
+</g>
+<g><rect class="b-done" x="370" y="70" width="165" height="70" rx="3"/>
+<text class="n-mono" x="381" y="92">read_files.py</text>
+<text class="d" x="381" y="111">Opens TAMU's two files</text>
+<circle class="c-done" cx="520" cy="86" r="9"/><path class="tick" d="M515 86l3.5 3.5 6-7"/>
+</g>
+<g><rect class="b-done" x="565" y="70" width="165" height="70" rx="3"/>
+<text class="n-mono" x="576" y="92">build_tables.py</text>
+<text class="d" x="576" y="111">Combines them into</text>
+<text class="d" x="576" y="126">five tables</text>
+<circle class="c-done" cx="715" cy="86" r="9"/><path class="tick" d="M710 86l3.5 3.5 6-7"/>
+</g>
+<g><rect class="b-done" x="760" y="70" width="165" height="70" rx="3"/>
+<text class="n-mono" x="771" y="92">checks.py</text>
+<text class="d" x="771" y="111">Confirms the tables</text>
+<text class="d" x="771" y="126">are right</text>
+<circle class="c-done" cx="910" cy="86" r="9"/><path class="tick" d="M905 86l3.5 3.5 6-7"/>
+</g>
+<g><rect class="b-done" x="955" y="70" width="165" height="70" rx="3"/>
+<text class="n-mono" x="966" y="92">network.py</text>
+<text class="d" x="966" y="111">Runs these steps and</text>
+<text class="d" x="966" y="126">saves the tables</text>
+<circle class="c-done" cx="1105" cy="86" r="9"/><path class="tick" d="M1100 86l3.5 3.5 6-7"/>
+</g>
+<rect class="bus" x="175" y="185" width="950" height="30"/><text class="bus-t" x="189" y="205">Five clean tables  ·  data/processed/</text>
+<text class="g-t small" x="975" y="237">Today's map</text>
+<g><rect class="b-b" x="175" y="320" width="170" height="70" rx="3"/>
+<text class="n-mono" x="186" y="342">area_model.py</text>
+<text class="d" x="186" y="361">Shrinks the grid to</text>
+<text class="d" x="186" y="376">8 regions</text>
+<circle class="c-b" cx="330" cy="336" r="10"/><text class="badge" x="330" y="340.5" text-anchor="middle">B</text>
+</g>
+<g><rect class="b-file" x="385" y="245" width="170" height="50" rx="3"/>
+<text class="n-sans" x="396" y="267">TAMU's hourly files</text>
+<text class="d" x="396" y="286">All of 2016</text>
+</g>
+<g><rect class="b-b" x="385" y="320" width="170" height="70" rx="3"/>
+<text class="n-mono" x="396" y="342">time_series.py</text>
+<text class="d" x="396" y="361">Pulls out one day,</text>
+<text class="d" x="396" y="376">hour by hour</text>
+<circle class="c-b" cx="540" cy="336" r="10"/><text class="badge" x="540" y="340.5" text-anchor="middle">B</text>
+</g>
+<g><rect class="b-b" x="595" y="320" width="170" height="70" rx="3"/>
+<text class="n-mono" x="606" y="342">full_model.py</text>
+<text class="d" x="606" y="361">Prepares all 2,000</text>
+<text class="d" x="606" y="376">grid points</text>
+<circle class="c-b" cx="750" cy="336" r="10"/><text class="badge" x="750" y="340.5" text-anchor="middle">B</text>
+</g>
+<g><rect class="b-done" x="800" y="245" width="150" height="55" rx="3"/>
+<text class="n-mono" x="811" y="267">grid_map.py</text>
+<text class="d" x="811" y="286">Builds the map</text>
+<circle class="c-done" cx="935" cy="261" r="9"/><path class="tick" d="M930 261l3.5 3.5 6-7"/>
+</g>
+<g><rect class="b-done" x="975" y="245" width="150" height="55" rx="3"/>
+<text class="n-mono" x="986" y="267">web/grid_map/</text>
+<text class="d" x="986" y="286">The page's code</text>
+<circle class="c-done" cx="1110" cy="261" r="9"/><path class="tick" d="M1105 261l3.5 3.5 6-7"/>
+</g>
+<g><rect class="b-done" x="800" y="335" width="150" height="55" rx="3"/>
+<text class="n-mono" x="811" y="357">grid_map.html</text>
+<text class="d" x="811" y="376">The finished map</text>
+<circle class="c-done" cx="935" cy="351" r="9"/><path class="tick" d="M930 351l3.5 3.5 6-7"/>
+</g>
+<rect class="bus" x="175" y="435" width="590" height="30"/><text class="bus-t" x="189" y="455">Model tables for one hour  ·  shared format</text>
+<g><rect class="b-a" x="300" y="510" width="180" height="70" rx="3"/>
+<text class="n-mono" x="311" y="532">dc_opf.py</text>
+<text class="d" x="311" y="551">Cheapest dispatch and</text>
+<text class="d" x="311" y="566">prices for one hour</text>
+<circle class="c-a" cx="465" cy="526" r="10"/><text class="badge" x="465" y="530.5" text-anchor="middle">A</text>
+</g>
+<g><rect class="b-a" x="530" y="510" width="180" height="70" rx="3"/>
+<text class="n-mono" x="541" y="532">run_market.py</text>
+<text class="d" x="541" y="551">Repeats for 24 hours</text>
+<text class="d" x="541" y="566">and saves the results</text>
+<circle class="c-a" cx="695" cy="526" r="10"/><text class="badge" x="695" y="530.5" text-anchor="middle">A</text>
+</g>
+<rect class="bus" x="175" y="625" width="950" height="30"/><text class="bus-t" x="189" y="645">Results for each hour: prices, flows, curtailment  ·  shared format</text>
+<g><rect class="b-c" x="175" y="705" width="170" height="70" rx="3"/>
+<text class="n-mono" x="186" y="727">answer_key.py</text>
+<text class="d" x="186" y="746">Independent answer</text>
+<text class="d" x="186" y="761">from a trusted tool</text>
+<circle class="c-c" cx="330" cy="721" r="10"/><text class="badge" x="330" y="725.5" text-anchor="middle">C</text>
+</g>
+<g><rect class="b-c" x="395" y="705" width="170" height="70" rx="3"/>
+<text class="n-mono" x="406" y="727">compare_results.py</text>
+<text class="d" x="406" y="746">Measures how close</text>
+<text class="d" x="406" y="761">our results are</text>
+<circle class="c-c" cx="550" cy="721" r="10"/><text class="badge" x="550" y="725.5" text-anchor="middle">C</text>
+</g>
+<g><rect class="b-c" x="800" y="705" width="200" height="70" rx="3"/>
+<text class="n-sans" x="811" y="727">Map replay</text>
+<text class="d" x="811" y="746">The day plays on the map;</text>
+<text class="d" x="811" y="761">adds to today's map code</text>
+<circle class="c-c" cx="985" cy="721" r="10"/><text class="badge" x="985" y="725.5" text-anchor="middle">C</text>
+</g>
+<g><rect class="b-final" x="540" y="825" width="220" height="65" rx="3"/>
+<text class="n-sans" x="551" y="847">December 2 presentation</text>
+<text class="d" x="551" y="866">Live demo and proof slides</text>
+</g>
+</svg>
+</div>
+<section>
+<h2>Why the shared table bars matter</h2>
+<p>Each long horizontal bar in the drawing is a table layout the team agrees on. Scripts above a bar write that layout and scripts below it read that layout. Everyone can start now, using small made-up tables until the real ones exist.</p>
+</section>
+</main>
+</body></html>
