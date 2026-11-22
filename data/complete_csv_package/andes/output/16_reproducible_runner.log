@@ -1,0 +1,235 @@
+ESAC1A: 4 device(s) had non_negative param <TA> corrected to 0.04. idx=['ESAC1A_359', 'ESAC1A_360', 'ESAC1A_361', 'ESAC1A_362']
+ESAC1A: 4 device(s) had non_negative param <TF> corrected to 1. idx=['ESAC1A_359', 'ESAC1A_360', 'ESAC1A_361', 'ESAC1A_362']
+GENROU (vf range) out of typical lower limit.
+
+    idx     | values | limit
+------------+--------+------
+ GENROU_41  | -8.570 | 1    
+ GENROU_98  | 0.665  | 1    
+ GENROU_99  | 0.707  | 1    
+ GENROU_100 | 0.886  | 1    
+ GENROU_144 | 0.902  | 1    
+ GENROU_160 | -1.416 | 1    
+ GENROU_178 | -3.275 | 1    
+ GENROU_207 | 0.891  | 1    
+ GENROU_241 | -1.992 | 1    
+ GENROU_268 | -1.296 | 1    
+ GENROU_269 | -2.066 | 1    
+ GENROU_270 | -1.752 | 1    
+ GENROU_271 | -1.665 | 1    
+ GENROU_272 | -1.879 | 1    
+ GENROU_273 | -2.731 | 1    
+ GENROU_291 | -3.430 | 1    
+ GENROU_299 | -2.501 | 1    
+ GENROU_370 | -6.437 | 1    
+ GENROU_371 | -6.896 | 1    
+ GENROU_372 | -3.755 | 1    
+ GENROU_373 | -5.202 | 1    
+ GENROU_374 | -2.799 | 1    
+ GENROU_407 | 0.951  | 1    
+ GENROU_410 | 0.703  | 1    
+ GENROU_433 | -7.167 | 1    
+
+
+GENROU (vf range) out of typical upper limit.
+
+    idx     | values | limit
+------------+--------+------
+ GENROU_19  | 7.794  | 5    
+ GENROU_129 | 18.453 | 5    
+ GENROU_137 | 45.298 | 5    
+ GENROU_146 | 23.873 | 5    
+ GENROU_248 | 5.768  | 5    
+ GENROU_311 | 6.368  | 5    
+ GENROU_315 | 8.039  | 5    
+ GENROU_376 | 17.453 | 5    
+ GENROU_381 | 10.317 | 5    
+
+
+GENROU (xl <= xd2) out of typical upper limit.
+
+   idx     | values | limit
+-----------+--------+------
+ GENROU_15 | 0.035  | 0.035
+
+
+/Users/lucasruda/.andes/pycode/EXAC1.py:103: RuntimeWarning: invalid value encountered in sqrt
+  return array([[FEX_y*INT_y - vf0], [-FEX_y + select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),greater(IN, 1),__trues], [__ones,1 - 0.577*IN,sqrt(0.75 - IN**2),1.732 - 1.732*IN,__zeros,__zeros], default=nan)], [-IN*INT_y + KC*XadIfd]])
+/Users/lucasruda/.andes/pycode/EXAC1.py:107: RuntimeWarning: invalid value encountered in sqrt
+  return array([[FEX_y, INT_y, 0], [0, -1, select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__zeros,-0.577*__ones,-IN/sqrt(0.75 - IN**2),-1.732*__ones,__zeros], default=nan)], [-IN, 0, -INT_y]])
+/Users/lucasruda/.andes/pycode/EXAC2.py:129: RuntimeWarning: invalid value encountered in sqrt
+  return array([[FEX_y*INT_y - vf0], [-FEX_y + select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__ones,1 - 0.577*IN,sqrt(0.75 - IN**2),1.732 - 1.732*IN,__zeros], default=nan)], [-IN*INT_y + KC*XadIfd]])
+/Users/lucasruda/.andes/pycode/EXAC2.py:133: RuntimeWarning: invalid value encountered in sqrt
+  return array([[FEX_y, INT_y, 0], [0, -1, select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__zeros,-0.577*__ones,-IN/sqrt(0.75 - IN**2),-1.732*__ones,__zeros], default=nan)], [-IN, 0, -INT_y]])
+/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/scipy/_lib/_util.py:1181: LinAlgWarning: Diagonal number 3 is exactly zero. Singular matrix.
+  return f(*arrays, *other_args, **kwargs)
+EXAC2: iterative initialization failed for EXAC2_45.
+EXAC2: iterative initialization failed for EXAC2_66.
+EXAC2: iterative initialization failed for EXAC2_67.
+/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/scipy/_lib/_util.py:1181: LinAlgWarning: Diagonal number 1 is exactly zero. Singular matrix.
+  return f(*arrays, *other_args, **kwargs)
+GENROU (vf range) out of typical lower limit.
+
+    idx     | values | limit
+------------+--------+------
+ GENROU_41  | -8.570 | 1    
+ GENROU_98  | 0.665  | 1    
+ GENROU_99  | 0.707  | 1    
+ GENROU_100 | 0.886  | 1    
+ GENROU_144 | 0.902  | 1    
+ GENROU_160 | -1.416 | 1    
+ GENROU_178 | -3.275 | 1    
+ GENROU_207 | 0.891  | 1    
+ GENROU_241 | -1.992 | 1    
+ GENROU_268 | -1.296 | 1    
+ GENROU_269 | -2.066 | 1    
+ GENROU_270 | -1.752 | 1    
+ GENROU_271 | -1.665 | 1    
+ GENROU_272 | -1.879 | 1    
+ GENROU_273 | -2.731 | 1    
+ GENROU_291 | -3.430 | 1    
+ GENROU_299 | -2.501 | 1    
+ GENROU_370 | -6.437 | 1    
+ GENROU_371 | -6.896 | 1    
+ GENROU_372 | -3.755 | 1    
+ GENROU_373 | -5.202 | 1    
+ GENROU_374 | -2.799 | 1    
+ GENROU_407 | 0.951  | 1    
+ GENROU_410 | 0.703  | 1    
+ GENROU_433 | -7.167 | 1    
+
+
+GENROU (vf range) out of typical upper limit.
+
+    idx     | values | limit
+------------+--------+------
+ GENROU_19  | 7.794  | 5    
+ GENROU_129 | 18.453 | 5    
+ GENROU_137 | 45.298 | 5    
+ GENROU_146 | 23.873 | 5    
+ GENROU_248 | 5.768  | 5    
+ GENROU_311 | 6.368  | 5    
+ GENROU_315 | 8.039  | 5    
+ GENROU_376 | 17.453 | 5    
+ GENROU_381 | 10.317 | 5    
+
+
+GENROU (xl <= xd2) out of typical upper limit.
+
+   idx     | values | limit
+-----------+--------+------
+ GENROU_15 | 0.035  | 0.035
+
+
+GENROU (vf range) out of typical lower limit.
+
+    idx     | values | limit
+------------+--------+------
+ GENROU_41  | -8.570 | 1    
+ GENROU_98  | 0.665  | 1    
+ GENROU_99  | 0.707  | 1    
+ GENROU_100 | 0.886  | 1    
+ GENROU_144 | 0.902  | 1    
+ GENROU_160 | -1.416 | 1    
+ GENROU_178 | -3.275 | 1    
+ GENROU_207 | 0.891  | 1    
+ GENROU_241 | -1.992 | 1    
+ GENROU_268 | -1.296 | 1    
+ GENROU_269 | -2.066 | 1    
+ GENROU_270 | -1.752 | 1    
+ GENROU_271 | -1.665 | 1    
+ GENROU_272 | -1.879 | 1    
+ GENROU_273 | -2.731 | 1    
+ GENROU_291 | -3.430 | 1    
+ GENROU_299 | -2.501 | 1    
+ GENROU_370 | -6.437 | 1    
+ GENROU_371 | -6.896 | 1    
+ GENROU_372 | -3.755 | 1    
+ GENROU_373 | -5.202 | 1    
+ GENROU_374 | -2.799 | 1    
+ GENROU_407 | 0.951  | 1    
+ GENROU_410 | 0.703  | 1    
+ GENROU_433 | -7.167 | 1    
+
+
+GENROU (vf range) out of typical upper limit.
+
+    idx     | values | limit
+------------+--------+------
+ GENROU_19  | 7.794  | 5    
+ GENROU_129 | 18.453 | 5    
+ GENROU_137 | 45.298 | 5    
+ GENROU_146 | 23.873 | 5    
+ GENROU_248 | 5.768  | 5    
+ GENROU_311 | 6.368  | 5    
+ GENROU_315 | 8.039  | 5    
+ GENROU_376 | 17.453 | 5    
+ GENROU_381 | 10.317 | 5    
+
+
+GENROU (xl <= xd2) out of typical upper limit.
+
+   idx     | values | limit
+-----------+--------+------
+ GENROU_15 | 0.035  | 0.035
+
+
+{
+  "andes_version": "2.0.0",
+  "input_policy": "Static and dynamic model inputs reconstructed from package CSVs",
+  "full_model": {
+    "dynamic_records_requested": 1739,
+    "dynamic_initialization_success": false,
+    "controller_data_modified": false,
+    "import_success": true,
+    "buses": 2000,
+    "static_generators": 544,
+    "synchronous_machines": 435,
+    "exciters": 435,
+    "governors": 435,
+    "stabilizers": 434,
+    "power_flow_success": true,
+    "power_flow_iterations": 3,
+    "bus_voltage_pu_min": 0.9705592543776573,
+    "bus_voltage_pu_max": 1.0400000000004264,
+    "andes_esdc1a_adjustment_disabled": true,
+    "failure_type": "ValueError",
+    "failure": "array must not contain infs or NaNs"
+  },
+  "diagnostic_reduction": {
+    "full_dynamic_records": 1739,
+    "machine_records_kept": 435,
+    "controller_records_omitted": 1304
+  },
+  "machine_only_no_disturbance": {
+    "success": true,
+    "elapsed_s": 2.094622850418091,
+    "samples": 302,
+    "final_time_s": 5.0,
+    "coi_frequency_hz_min": 60.00000000000006,
+    "coi_frequency_hz_max": 60.00000000000006,
+    "online_machine_frequency_deviation_hz_max": 0.0,
+    "bus_voltage_pu_min": 0.9705592543776573,
+    "bus_voltage_pu_max": 1.0400000000004264
+  },
+  "machine_only_wadsworth_trip": {
+    "success": true,
+    "elapsed_s": 27.955880880355835,
+    "samples": 1215,
+    "final_time_s": 10.0,
+    "trip_time_s": 1.0,
+    "trip_bus": 7099,
+    "trip_unit": 1,
+    "trip_dynamic_idx": "GENROU_279",
+    "trip_static_idx": 380,
+    "trip_initial_mw": 1354.3,
+    "post_trip_coi_frequency_hz_min": 57.72928026760643,
+    "post_trip_coi_frequency_hz_max": 60.00000000000006,
+    "final_coi_frequency_hz": 57.72928026760643,
+    "post_trip_bus_voltage_pu_min": 0.9242827528468583,
+    "post_trip_bus_voltage_pu_max": 1.113136192813512,
+    "final_bus_voltage_pu_min": 0.9730144847266652,
+    "final_bus_voltage_pu_max": 1.1115718689346903
+  },
+  "validation_status": "Diagnostic only: full controller set did not initialize; machine-only results are not a validated full dynamic study."
+}

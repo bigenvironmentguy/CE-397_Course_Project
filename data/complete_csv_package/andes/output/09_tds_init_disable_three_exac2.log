@@ -1,0 +1,108 @@
+ESAC1A: 4 device(s) had non_negative param <TA> corrected to 0.04. idx=['ESAC1A_359', 'ESAC1A_360', 'ESAC1A_361', 'ESAC1A_362']
+ESAC1A: 4 device(s) had non_negative param <TF> corrected to 1. idx=['ESAC1A_359', 'ESAC1A_360', 'ESAC1A_361', 'ESAC1A_362']
+<stdin>:8: FutureWarning: Use set_status() to change device online status:
+  ss.EXAC2.set_status('EXAC2_45', 0)
+<stdin>:8: FutureWarning: Use set_status() to change device online status:
+  ss.EXAC2.set_status('EXAC2_66', 0)
+<stdin>:8: FutureWarning: Use set_status() to change device online status:
+  ss.EXAC2.set_status('EXAC2_67', 0)
+GENROU (vf range) out of typical lower limit.
+
+    idx     | values | limit
+------------+--------+------
+ GENROU_41  | -8.570 | 1    
+ GENROU_98  | 0.665  | 1    
+ GENROU_99  | 0.707  | 1    
+ GENROU_100 | 0.886  | 1    
+ GENROU_144 | 0.902  | 1    
+ GENROU_160 | -1.416 | 1    
+ GENROU_178 | -3.275 | 1    
+ GENROU_207 | 0.891  | 1    
+ GENROU_241 | -1.992 | 1    
+ GENROU_268 | -1.296 | 1    
+ GENROU_269 | -2.066 | 1    
+ GENROU_270 | -1.752 | 1    
+ GENROU_271 | -1.665 | 1    
+ GENROU_272 | -1.879 | 1    
+ GENROU_273 | -2.731 | 1    
+ GENROU_291 | -3.430 | 1    
+ GENROU_299 | -2.501 | 1    
+ GENROU_370 | -6.437 | 1    
+ GENROU_371 | -6.896 | 1    
+ GENROU_372 | -3.755 | 1    
+ GENROU_373 | -5.202 | 1    
+ GENROU_374 | -2.799 | 1    
+ GENROU_407 | 0.951  | 1    
+ GENROU_410 | 0.703  | 1    
+ GENROU_433 | -7.167 | 1    
+
+
+GENROU (vf range) out of typical upper limit.
+
+    idx     | values | limit
+------------+--------+------
+ GENROU_19  | 7.794  | 5    
+ GENROU_129 | 18.453 | 5    
+ GENROU_137 | 45.298 | 5    
+ GENROU_146 | 23.873 | 5    
+ GENROU_248 | 5.768  | 5    
+ GENROU_311 | 6.368  | 5    
+ GENROU_315 | 8.039  | 5    
+ GENROU_376 | 17.453 | 5    
+ GENROU_381 | 10.317 | 5    
+
+
+GENROU (xl <= xd2) out of typical upper limit.
+
+   idx     | values | limit
+-----------+--------+------
+ GENROU_15 | 0.035  | 0.035
+
+
+/Users/lucasruda/.andes/pycode/EXAC1.py:103: RuntimeWarning: invalid value encountered in sqrt
+  return array([[FEX_y*INT_y - vf0], [-FEX_y + select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),greater(IN, 1),__trues], [__ones,1 - 0.577*IN,sqrt(0.75 - IN**2),1.732 - 1.732*IN,__zeros,__zeros], default=nan)], [-IN*INT_y + KC*XadIfd]])
+/Users/lucasruda/.andes/pycode/EXAC1.py:107: RuntimeWarning: invalid value encountered in sqrt
+  return array([[FEX_y, INT_y, 0], [0, -1, select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__zeros,-0.577*__ones,-IN/sqrt(0.75 - IN**2),-1.732*__ones,__zeros], default=nan)], [-IN, 0, -INT_y]])
+/Users/lucasruda/.andes/pycode/EXAC2.py:129: RuntimeWarning: invalid value encountered in sqrt
+  return array([[FEX_y*INT_y - vf0], [-FEX_y + select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__ones,1 - 0.577*IN,sqrt(0.75 - IN**2),1.732 - 1.732*IN,__zeros], default=nan)], [-IN*INT_y + KC*XadIfd]])
+/Users/lucasruda/.andes/pycode/EXAC2.py:133: RuntimeWarning: invalid value encountered in sqrt
+  return array([[FEX_y, INT_y, 0], [0, -1, select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__zeros,-0.577*__ones,-IN/sqrt(0.75 - IN**2),-1.732*__ones,__zeros], default=nan)], [-IN, 0, -INT_y]])
+/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/scipy/_lib/_util.py:1181: LinAlgWarning: Diagonal number 3 is exactly zero. Singular matrix.
+  return f(*arrays, *other_args, **kwargs)
+EXAC2: nan error detected in iterations for device pos = 2
+EXAC2: iterative initialization failed for EXAC2_45.
+EXAC2: nan error detected in iterations for device pos = 23
+EXAC2: iterative initialization failed for EXAC2_66.
+EXAC2: nan error detected in iterations for device pos = 24
+EXAC2: iterative initialization failed for EXAC2_67.
+/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/scipy/_lib/_util.py:1181: LinAlgWarning: Diagonal number 1 is exactly zero. Singular matrix.
+  return f(*arrays, *other_args, **kwargs)
+disable EXAC2_45 syn GENROU_41
+disable EXAC2_66 syn GENROU_268
+disable EXAC2_67 syn GENROU_271
+pflow True True 3
+tds_init_exception ValueError array must not contain infs or NaNs
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/andes/routines/tds.py", line 239, in init
+    system.init(system.exist.tds, routine='tds')
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/andes/system/facade.py", line 643, in init
+    mdl.init(routine=routine)
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/andes/core/model/model.py", line 1306, in init
+    self._run_init_pass(kwargs, sys_debug, eval_discrete=False)
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/andes/core/model/model.py", line 1453, in _run_init_pass
+    self.solve_iter(name, kwargs)
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/andes/core/model/model.py", line 1467, in solve_iter
+    self.solve_iter_single(name, kwargs, pos)
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/andes/core/model/model.py", line 1509, in solve_iter_single
+    inc = - sp.linalg.lu_solve(sp.linalg.lu_factor(A), b)
+                               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/scipy/_lib/_util.py", line 1181, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/scipy/linalg/_decomp_lu.py", line 107, in lu_factor
+    a1 = asarray_chkfinite(a)
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py", line 673, in asarray_chkfinite
+    raise ValueError(
+ValueError: array must not contain infs or NaNs

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/andes/main.py", line 331, in load
+    if not andes.io.parse(system):
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/andes/io/__init__.py", line 133, in parse
+    if not guess(system):
+           ^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/andes/io/__init__.py", line 94, in guess
+    if testlines(files.case):
+       ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/ercot-andes/lib/python3.11/site-packages/andes/io/psse.py", line 88, in testlines
+    version = int(first[2])
+              ^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'REV'

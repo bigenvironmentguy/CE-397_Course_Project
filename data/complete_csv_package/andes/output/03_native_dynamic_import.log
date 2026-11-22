@@ -1,0 +1,10 @@
+ESAC1A: 4 device(s) had non_negative param <TA> corrected to 0.04. idx=['ESAC1A_359', 'ESAC1A_360', 'ESAC1A_361', 'ESAC1A_362']
+ESAC1A: 4 device(s) had non_negative param <TF> corrected to 1. idx=['ESAC1A_359', 'ESAC1A_360', 'ESAC1A_361', 'ESAC1A_362']
+subidx_probe [1, 1] [103]
+system_none False
+setup True
+GENROU 435
+ESAC1A 4
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+AttributeError: 'System' object has no attribute 'ESAC6A'. Did you mean: 'ESAC1A'?

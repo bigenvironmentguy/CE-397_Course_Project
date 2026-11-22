@@ -1,0 +1,17 @@
+source_model,source_record_count,recognized_by_andes,andes_destination_model,is_model_mapping
+ESAC1A,4,True,ESAC1A,False
+ESAC6A,7,True,SEXS,True
+ESDC1A,12,True,ESDC1A,False
+ESDC2A,1,True,ESDC2A,False
+ESST4B,278,True,ESST4B,False
+EXAC1,6,True,EXAC1,False
+EXAC2,38,True,EXAC2,False
+EXPIC1,61,True,SEXS,True
+GENROU,410,True,GENROU,False
+GENSAL,25,True,GENROU,True
+GGOV1,367,True,TGOV1,True
+HYGOV,25,True,HYGOV,False
+IEEEG1,43,True,IEEEG1,False
+IEEEST,434,True,IEEEST,False
+IEEET1,23,True,IEEET1,False
+SCRX,5,True,SEXS,True

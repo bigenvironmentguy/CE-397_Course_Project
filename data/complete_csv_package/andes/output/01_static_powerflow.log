@@ -1,0 +1,7 @@
+ANDES 2.0.0
+loading /Users/lucasruda/Desktop/ERCOT PROJECT!/complete_csv_package/andes/input/activsg2000_from_complete_csv.m
+counts 2000 544 3220 1125 149
+pflow_return True converged True
+iterations 3
+v_min 0.9705592543776573 v_max 1.0400000000004264
+a_min -1.2976954166344998 a_max 0.0017589432613923886
