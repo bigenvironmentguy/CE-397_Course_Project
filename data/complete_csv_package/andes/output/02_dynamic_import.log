@@ -1,8 +1,0 @@
-Data file likely contains references to unsupported models.
-No StaticGen device found matching ['bus', 'subidx'] = [[np.int64(3105), np.int64(1)], [np.int64(3106), np.int64(1)], [np.int64(4045), np.int64(1)], [np.int64(4046), np.int64(1)], [np.int64(4047), np.int64(1)], [np.int64(5089), np.int64(1)], [np.int64(5342), np.int64(1)], [np.int64(5343), np.int64(1)], [np.int64(6041), np.int64(1)], [np.int64(6042), np.int64(1)], [np.int64(6082), np.int64(1)], [np.int64(6083), np.int64(1)], [np.int64(6213), np.int64(1)], [np.int64(6214), np.int64(1)], [np.int64(6215), np.int64(1)], [np.int64(6216), np.int64(1)], [np.int64(6266), np.int64(1)], [np.int64(6267), np.int64(1)], [np.int64(6268), np.int64(1)], [np.int64(6269), np.int64(1)], [np.int64(6270), np.int64(1)], [np.int64(6271), np.int64(1)], [np.int64(6272), np.int64(1)], [np.int64(6273), np.int64(1)], [np.int64(6274), np.int64(1)]]
-Error parsing addfile "/Users/lucasruda/Desktop/ERCOT PROJECT!/complete_csv_package/andes/input/activsg2000_from_dynamic_csv.dyr" with <psse> parser.
-ANDES 2.0.0
-loading /Users/lucasruda/Desktop/ERCOT PROJECT!/complete_csv_package/andes/input/activsg2000_from_complete_csv.m addfile /Users/lucasruda/Desktop/ERCOT PROJECT!/complete_csv_package/andes/input/activsg2000_from_dynamic_csv.dyr
-Traceback (most recent call last):
-  File "<stdin>", line 9, in <module>
-AttributeError: 'NoneType' object has no attribute 'is_setup'
