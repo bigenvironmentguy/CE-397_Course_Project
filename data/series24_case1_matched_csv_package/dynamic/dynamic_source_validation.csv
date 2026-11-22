@@ -1,0 +1,17 @@
+model_type,dyr_count,matched_dyd_count,matched_aux_count,all_dyr_records_join_static_generators,dyr_dyd_counts_match,dyr_aux_counts_match
+esst1a,28,0,28,True,False,True
+esst4b,265,265,265,True,True,True
+exst1,126,0,126,True,False,True
+genrou,410,410,410,True,True,True
+gensal,25,25,25,True,True,True
+ggov1,367,367,367,True,True,True
+hygov,25,25,25,True,True,True
+ieeeg1,43,43,43,True,True,True
+ieeet1,16,16,16,True,True,True
+pss2a,435,435,435,True,True,True
+reeca1,107,107,107,True,True,True
+regca1,107,107,107,True,True,True
+repca1,107,107,107,True,True,True
+wtara1,54,54,54,True,True,True
+wtpta1,54,54,54,True,True,True
+wttqa1,54,54,54,True,True,True

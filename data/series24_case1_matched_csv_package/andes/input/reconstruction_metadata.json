@@ -1,0 +1,42 @@
+{
+  "provenance": "Reconstructed exclusively from complete_csv_package CSV files",
+  "base_mva": 100.0,
+  "static_counts": {
+    "buses": 2000,
+    "generators": 544,
+    "branches": 3220,
+    "gencost": 544
+  },
+  "dynamic_counts": {
+    "records": 2223,
+    "parameters": 49149,
+    "model_ESST1A": 28,
+    "model_ESST4B": 265,
+    "model_EXST1": 126,
+    "model_GENROU": 410,
+    "model_GENSAL": 25,
+    "model_GGOV1": 367,
+    "model_HYGOV": 25,
+    "model_IEEEG1": 43,
+    "model_IEEET1": 16,
+    "model_PSS2A": 435,
+    "model_REECA1": 107,
+    "model_REGCA1": 107,
+    "model_REPCA1": 107,
+    "model_WTARA1": 54,
+    "model_WTPTA1": 54,
+    "model_WTTQA1": 54
+  },
+  "source_sha256": {
+    "static/buses.csv": "b3155ed98a2a75b876c0d1c14f5c4049dc9a60d28ed6fa6ab2b5bce9183b8aca",
+    "static/generators.csv": "ba6db8dd6875358f07068b1238420d5e8427a37ec267cd888f24732ccdf94c2a",
+    "static/branches.csv": "f62b0936bcbd3f57c821f2f145d0642b3e6fd9479b4008fa42b5090c9746c201",
+    "dynamic/dynamic_models.csv": "3b4d14319d904823f65740bba08e4839ced0416d11d0cc32260dbc7e89f35fae",
+    "dynamic/dynamic_parameters.csv": "76fc65e4badcd433e87c83126ada05335d61dbf0daa81fc6c8a00ff62b85061d"
+  },
+  "output_sha256": {
+    "andes/input/activsg2000_from_complete_csv.m": "ae3c7adc71e2c5b677015b09cf65cb398be9e49cebb358ea622d09936036c812",
+    "andes/input/activsg2000_from_complete_csv.xlsx": "276a1f35f9b2c64963ada783449e5731e69ff4a721dc255c396598d854226ee5",
+    "andes/input/activsg2000_from_dynamic_csv.dyr": "4d0e7a92f4fecfabbc1eaa6ebc74e74349c4fef26c5b0f54c65f950555d66896"
+  }
+}

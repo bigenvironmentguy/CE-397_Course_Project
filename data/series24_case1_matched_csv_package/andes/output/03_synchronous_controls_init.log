@@ -1,0 +1,254 @@
+GENROU (vf range) out of typical lower limit.
+
+    idx     | values | limit
+------------+--------+------
+ GENROU_98  | 0.666  | 1    
+ GENROU_99  | 0.615  | 1    
+ GENROU_100 | 0.796  | 1    
+ GENROU_143 | 0.957  | 1    
+ GENROU_144 | 0.829  | 1    
+ GENROU_160 | -2.908 | 1    
+ GENROU_178 | -3.627 | 1    
+ GENROU_207 | 0.886  | 1    
+ GENROU_241 | -1.743 | 1    
+ GENROU_269 | -1.701 | 1    
+ GENROU_270 | -1.346 | 1    
+ GENROU_271 | -2.772 | 1    
+ GENROU_272 | -2.231 | 1    
+ GENROU_273 | -1.737 | 1    
+ GENROU_291 | -3.180 | 1    
+ GENROU_299 | -1.716 | 1    
+ GENROU_370 | -3.785 | 1    
+ GENROU_371 | -5.582 | 1    
+ GENROU_372 | -3.720 | 1    
+ GENROU_373 | -5.255 | 1    
+ GENROU_407 | 0.909  | 1    
+ GENROU_410 | 0.739  | 1    
+ GENROU_416 | 0.931  | 1    
+
+
+GENROU (vf range) out of typical upper limit.
+
+    idx     | values  | limit
+------------+---------+------
+ GENROU_7   | 5.058   | 5    
+ GENROU_9   | 5.123   | 5    
+ GENROU_19  | 6.415   | 5    
+ GENROU_41  | 11.906  | 5    
+ GENROU_129 | 29.738  | 5    
+ GENROU_137 | 85.952  | 5    
+ GENROU_146 | 112.702 | 5    
+ GENROU_211 | 6.006   | 5    
+ GENROU_248 | 5.058   | 5    
+ GENROU_311 | 6.694   | 5    
+ GENROU_315 | 14.001  | 5    
+ GENROU_362 | 6.376   | 5    
+ GENROU_369 | 5.532   | 5    
+ GENROU_376 | 21.625  | 5    
+ GENROU_377 | 6.199   | 5    
+ GENROU_381 | 7.982   | 5    
+ GENROU_433 | 6.938   | 5    
+
+
+/Users/lucasruda/.andes/pycode/ESST4B.py:89: RuntimeWarning: invalid value encountered in sqrt
+  return select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__ones,1 - 0.577*IN,sqrt(0.75 - IN**2),1.732 - 1.732*IN,__zeros], default=nan)
+ESST1A.LA_lim: *not adjusted* limit <VAMIN>
+
+    Idx     | Input  | Old Limit
+------------+--------+----------
+ ESST1A_428 | -0.661 | 0        
+
+
+ESST1A.LR_lim: *not adjusted* limit <zero>
+
+    Idx     | Input  | Old Limit
+------------+--------+----------
+ ESST1A_417 | -0.289 | 0        
+ ESST1A_420 | -0.615 | 0        
+ ESST1A_428 | -7.077 | 0        
+
+
+ESST1A.vol_lim: *not adjusted* limit <efdl>
+
+    Idx     |  Input  | Old Limit
+------------+---------+----------
+ ESST1A_408 | -14.515 | 0        
+ ESST1A_409 | -10.796 | 0        
+ ESST1A_410 | -13.100 | 0        
+ ESST1A_412 | -14.052 | 0        
+ ESST1A_413 | -13.614 | 0        
+ ESST1A_415 | -12.638 | 0        
+ ESST1A_416 | -13.361 | 0        
+ ESST1A_418 | -8.922  | 0        
+ ESST1A_419 | -18.585 | 0        
+ ESST1A_421 | -12.596 | 0        
+ ESST1A_422 | -17.965 | 0        
+ ESST1A_423 | -9.860  | 0        
+ ESST1A_424 | -12.856 | 0        
+ ESST1A_425 | -13.447 | 0        
+ ESST1A_426 | -13.848 | 0        
+ ESST1A_427 | -0.504  | 0        
+ ESST1A_428 | -0.500  | 0        
+ ESST1A_431 | -13.068 | 0        
+ ESST1A_432 | -13.567 | 0        
+ ESST1A_434 | -9.432  | 0        
+ ESST1A_435 | -15.222 | 0        
+
+
+/Users/lucasruda/.andes/pycode/ESST4B.py:21: RuntimeWarning: invalid value encountered in sqrt
+  return (-v + vbus, PI2_y*ue*(VBMAX*VB_lim_zu + VB_lim_zi*VB_x) - vout, -UEL, ue*(-IN*VE + KC*XadIfd), -FEX_y + select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__ones,1 - 0.577*IN,sqrt(0.75 - IN**2),1.732 - 1.732*IN,__zeros], default=nan), FEX_y*VE - VB_x, KG*vout - VG_x, -vref + vref0, -LG_y - vi + vref, KPR*vi + PI1_xi - PI1_ys, PI1_lim_zi*PI1_ys + PI1_lim_zl*VRMIN + PI1_lim_zu*VRMAX - PI1_y, KPM*(LA_y - VGMAX*VG_lim_zu - VG_lim_zi*VG_x) + PI2_xi - PI2_ys, PI2_lim_zi*PI2_ys + PI2_lim_zl*VMMIN + PI2_lim_zu*VMMAX - PI2_y, ue*(-vf0 + vout), 0, 0, 0, 0, 0, 0, 0,)
+/Users/lucasruda/.andes/pycode/ESST4B.py:37: RuntimeWarning: invalid value encountered in sqrt
+  return (-1, 1, -1, PI2_y*VB_lim_zi*ue, ue*(VBMAX*VB_lim_zu + VB_lim_zi*VB_x), -1, -VE*ue, KC*ue, select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__zeros,-0.577*__ones,-IN/sqrt(0.75 - IN**2),-1.732*__ones,__zeros], default=nan), -1, VE, -1, KG, -1, -1, 1, -1, KPR, -1, PI1_lim_zi, -1, -KPM*VG_lim_zi, -1, PI2_lim_zi, -1, ue)
+Variables clamped at limits during initialization
+
+ Model  |    Idx     | Variable | Limit (param) | Limit Value |   Unconstr.   
+        |            |          |               |             |     Value     
+--------+------------+----------+---------------+-------------+---------------
+ HYGOV  | HYGOV_392  | gtpos    | GMAX          | 0.088       | 0.089         
+ EXST1  | EXST1_4    | vi       | VIMAX         | 0.100       | 0.145         
+ EXST1  | EXST1_104  | vi       | VIMAX         | 0.100       | 0.111         
+ ESST1A | ESST1A_417 | LR_x     | zero          | 0           | -0.289        
+ ESST1A | ESST1A_420 | LR_x     | zero          | 0           | -0.615        
+ ESST1A | ESST1A_428 | LR_x     | zero          | 0           | -7.077        
+ ESST1A | ESST1A_417 | vil_x    | VIMAX         | 1.012       | 0.954         
+ ESST1A | ESST1A_420 | vil_x    | VIMAX         | 1.025       | 0.902         
+ ESST1A | ESST1A_428 | vil_x    | VIMAX         | 1.283       | -0.132        
+ ESST1A | ESST1A_428 | LA_y     | VAMIN         | 0           | -0.661        
+ ESST1A | ESST1A_408 | vol_x    | efdl          | 0           | 1.997         
+ ESST1A | ESST1A_409 | vol_x    | efdl          | 0           | 2.741         
+ ESST1A | ESST1A_410 | vol_x    | efdl          | 0           | 2.280         
+ ESST1A | ESST1A_412 | vol_x    | efdl          | 0           | 2.090         
+ ESST1A | ESST1A_413 | vol_x    | efdl          | 0           | 2.177         
+ ESST1A | ESST1A_415 | vol_x    | efdl          | 0           | 2.372         
+ ESST1A | ESST1A_416 | vol_x    | efdl          | 0           | 2.228         
+ ESST1A | ESST1A_418 | vol_x    | efdl          | 0           | 3.116         
+ ESST1A | ESST1A_419 | vol_x    | efdl          | 0           | 1.183         
+ ESST1A | ESST1A_421 | vol_x    | efdl          | 0           | 2.381         
+ ESST1A | ESST1A_422 | vol_x    | efdl          | 0           | 1.307         
+ ESST1A | ESST1A_423 | vol_x    | efdl          | 0           | 2.928         
+ ESST1A | ESST1A_424 | vol_x    | efdl          | 0           | 2.329         
+ ESST1A | ESST1A_425 | vol_x    | efdl          | 0           | 2.211         
+ ESST1A | ESST1A_426 | vol_x    | efdl          | 0           | 2.130         
+ ESST1A | ESST1A_427 | vol_x    | efdl          | 0           | 4.799         
+ ESST1A | ESST1A_428 | vol_x    | efdl          | 0           | 6.415         
+ ESST1A | ESST1A_431 | vol_x    | efdl          | 0           | 2.286         
+ ESST1A | ESST1A_432 | vol_x    | efdl          | 0           | 2.187         
+ ESST1A | ESST1A_434 | vol_x    | efdl          | 0           | 3.014         
+ ESST1A | ESST1A_435 | vol_x    | efdl          | 0           | 1.856         
+ ESST1A | ESST1A_417 | vol_x    | efdu          | 0.052       | 5.058         
+ ESST1A | ESST1A_420 | vol_x    | efdu          | 0.073       | 5.123         
+
+
+Clamped variables may cause the equation mismatches below.
+** Equations with nonzero residuals **
+
+      Name       | Eqn. Mismatch |                Equation (0=)               
+-----------------+---------------+--------------------------------------------
+ LL_x ESST1A 408 | 3.302         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 409 | 2.707         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 410 | 3.076         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 412 | 3.228         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 413 | 3.158         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 415 | 3.002         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 416 | 3.118         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 417 | 0.912         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 418 | 2.407         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 419 | 3.954         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 420 | 0.925         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 421 | 2.995         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 422 | 3.854         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 423 | 2.558         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 424 | 3.037         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 425 | 3.132         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 426 | 3.196         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 427 | 1.061         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 428 | 1.383         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 431 | 3.071         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 432 | 3.151         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 434 | 2.489         | (HVG1_y - LL_x)                            
+ LL_x ESST1A 435 | 3.415         | (HVG1_y - LL_x)                            
+ dg HYGOV 392    | -0.001        | gtpos + gr * LG_y - dg                     
+ vl EXST1 4      | -0.045        | HLI_zi*vi + HLI_zu*VIMAX + HLI_zl*VIMIN -  
+                 |               | vl                                         
+ vl EXST1 104    | -0.011        | HLI_zi*vi + HLI_zu*VIMAX + HLI_zl*VIMIN -  
+                 |               | vl                                         
+ vout ESST4B 206 | -85.952       | ue * VB_y * PI2_y - vout                   
+ vout ESST4B 209 | -112.702      | ue * VB_y * PI2_y - vout                   
+ vout ESST1A 408 | -1.997        | ue * vol_y  - vout                         
+ vout ESST1A 409 | -2.741        | ue * vol_y  - vout                         
+ vout ESST1A 410 | -2.280        | ue * vol_y  - vout                         
+ vout ESST1A 412 | -2.090        | ue * vol_y  - vout                         
+ vout ESST1A 413 | -2.177        | ue * vol_y  - vout                         
+ vout ESST1A 415 | -2.372        | ue * vol_y  - vout                         
+ vout ESST1A 416 | -2.228        | ue * vol_y  - vout                         
+ vout ESST1A 417 | -5.006        | ue * vol_y  - vout                         
+ vout ESST1A 418 | -3.116        | ue * vol_y  - vout                         
+ vout ESST1A 419 | -1.183        | ue * vol_y  - vout                         
+ vout ESST1A 420 | -5.050        | ue * vol_y  - vout                         
+ vout ESST1A 421 | -2.381        | ue * vol_y  - vout                         
+ vout ESST1A 422 | -1.307        | ue * vol_y  - vout                         
+ vout ESST1A 423 | -2.928        | ue * vol_y  - vout                         
+ vout ESST1A 424 | -2.329        | ue * vol_y  - vout                         
+ vout ESST1A 425 | -2.211        | ue * vol_y  - vout                         
+ vout ESST1A 426 | -2.130        | ue * vol_y  - vout                         
+ vout ESST1A 427 | -4.799        | ue * vol_y  - vout                         
+ vout ESST1A 428 | -6.415        | ue * vol_y  - vout                         
+ vout ESST1A 431 | -2.286        | ue * vol_y  - vout                         
+ vout ESST1A 432 | -2.187        | ue * vol_y  - vout                         
+ vout ESST1A 434 | -3.014        | ue * vol_y  - vout                         
+ vout ESST1A 435 | -1.856        | ue * vol_y  - vout                         
+ LL_y ESST1A 408 | 14.531        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 409 | 19.548        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 410 | 19.040        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 412 | 15.496        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 413 | 25.834        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 415 | 28.280        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 416 | 29.806        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 417 | 8.906         | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 418 | 12.808        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 419 | 35.424        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 420 | 7.378         | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 421 | 27.916        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 422 | 37.850        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 423 | 23.965        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 424 | 26.877        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 425 | 15.532        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 426 | 16.777        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 427 | 9.025         | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 428 | 8.215         | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 431 | 30.186        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 432 | 23.252        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 434 | 17.448        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ LL_y ESST1A 435 | 22.747        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB - 
+                 |               | LL_y * TB+ LL_LT_z1 * (LL_y - 1 * HVG1_y)  
+ vas ESST1A 428  | 0.500         | ue * (SWVOS_s2 * SG + LA_y - LR_y) - vas   
+
+
+** Initialization FAILED **
+For detailed debugging:
+   andes -v 10 run -r tds --init series24_case1_matched_csv_package/andes/input/activsg2000_from_complete_csv.xlsx
+loaded True groups 435 435 435 0 0
+pflow True True 3
+tds_initialized True exit_code 1 ret_type ndarray

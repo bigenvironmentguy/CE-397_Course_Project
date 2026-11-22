@@ -1,0 +1,16 @@
+file,rows,bytes,sha256,case_version
+dynamic/dynamic_auxiliary.csv,214628,19411710,3cb4791fb0d3b317c996ee4824f92ce700342b22c6a2003f3f66eea16befe038,Texas2k Series24 Case 1 2016 Summer Peak
+dynamic/dynamic_models.csv,2223,175662,3b4d14319d904823f65740bba08e4839ced0416d11d0cc32260dbc7e89f35fae,Texas2k Series24 Case 1 2016 Summer Peak
+dynamic/dynamic_parameters.csv,154266,5492528,76fc65e4badcd433e87c83126ada05335d61dbf0daa81fc6c8a00ff62b85061d,Texas2k Series24 Case 1 2016 Summer Peak
+dynamic/dynamic_source_validation.csv,16,670,4324fe685441daa842a03cc3ef206aa10564a717570b256ac307a923c83f7f7b,Texas2k Series24 Case 1 2016 Summer Peak
+dynamic/dynamic_unmatched_sources.csv,364,19490,e9379a1dd55ae99101ce317e96e091455e239e7de96de3933cb9afef9e9e878c,Texas2k Series24 Case 1 2016 Summer Peak
+metadata/source_case.csv,5,1233,53d24454930f85c1ee3353679623ef5b77fea76f203856196ae3ef70720ea198,Texas2k Series24 Case 1 2016 Summer Peak
+static/areas.csv,8,106,b9474c50d5b473605db6b0e8ec620b79b4357d72402c67e28b2d0f4e7aa0621e,Texas2k Series24 Case 1 2016 Summer Peak
+static/branches.csv,3220,449171,f62b0936bcbd3f57c821f2f145d0642b3e6fd9479b4008fa42b5090c9746c201,Texas2k Series24 Case 1 2016 Summer Peak
+static/buses.csv,2000,282737,b3155ed98a2a75b876c0d1c14f5c4049dc9a60d28ed6fa6ab2b5bce9183b8aca,Texas2k Series24 Case 1 2016 Summer Peak
+static/fixed_shunts.csv,149,4004,ea5b7c89d4d27f7ff7d9676575c17e040008dc0dde79a81327559a6a4548802d,Texas2k Series24 Case 1 2016 Summer Peak
+static/generators.csv,544,127004,ba6db8dd6875358f07068b1238420d5e8427a37ec267cd888f24732ccdf94c2a,Texas2k Series24 Case 1 2016 Summer Peak
+static/interfaces.csv,0,93,ccfc2db4e3aab7b8a04d8437f6a8fd1b291b92df6419eb0b41e9cad43733a77f,Texas2k Series24 Case 1 2016 Summer Peak
+static/loads.csv,1125,45643,cfa47d6459738bb809a44ac5977aaaba64a3801b3d41bed378f854ef8cf85071,Texas2k Series24 Case 1 2016 Summer Peak
+static/substations.csv,1250,51629,4b8a73b9a279001aedb3ab53ba9c242757c68235fd9e5b5a3da962630bd1ce17,Texas2k Series24 Case 1 2016 Summer Peak
+static/zones.csv,28,389,c51642009c7df1c40a1abd91b0dd83062ad053b6c81f72ff1608da664164d518,Texas2k Series24 Case 1 2016 Summer Peak

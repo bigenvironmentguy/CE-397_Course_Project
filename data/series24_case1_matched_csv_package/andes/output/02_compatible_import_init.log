@@ -1,0 +1,1957 @@
+REECA1: 107 device(s) had non_zero param <Vref1> corrected to 1.0. idx=['REECA1_1', 'REECA1_2', 'REECA1_3', 'REECA1_4', 'REECA1_5', 'REECA1_6', 'REECA1_7', 'REECA1_8', 'REECA1_9', 'REECA1_10', 'REECA1_11', 'REECA1_12', 'REECA1_13', 'REECA1_14', 'REECA1_15', 'REECA1_16', 'REECA1_17', 'REECA1_18', 'REECA1_19', 'REECA1_20', 'REECA1_21', 'REECA1_22', 'REECA1_23', 'REECA1_24', 'REECA1_25', 'REECA1_26', 'REECA1_27', 'REECA1_28', 'REECA1_29', 'REECA1_30', 'REECA1_31', 'REECA1_32', 'REECA1_33', 'REECA1_34', 'REECA1_35', 'REECA1_36', 'REECA1_37', 'REECA1_38', 'REECA1_39', 'REECA1_40', 'REECA1_41', 'REECA1_42', 'REECA1_43', 'REECA1_44', 'REECA1_45', 'REECA1_46', 'REECA1_47', 'REECA1_48', 'REECA1_49', 'REECA1_50', 'REECA1_51', 'REECA1_52', 'REECA1_53', 'REECA1_54', 'REECA1_55', 'REECA1_56', 'REECA1_57', 'REECA1_58', 'REECA1_59', 'REECA1_60', 'REECA1_61', 'REECA1_62', 'REECA1_63', 'REECA1_64', 'REECA1_65', 'REECA1_66', 'REECA1_67', 'REECA1_68', 'REECA1_69', 'REECA1_70', 'REECA1_71', 'REECA1_72', 'REECA1_73', 'REECA1_74', 'REECA1_75', 'REECA1_76', 'REECA1_77', 'REECA1_78', 'REECA1_79', 'REECA1_80', 'REECA1_81', 'REECA1_82', 'REECA1_83', 'REECA1_84', 'REECA1_85', 'REECA1_86', 'REECA1_87', 'REECA1_88', 'REECA1_89', 'REECA1_90', 'REECA1_91', 'REECA1_92', 'REECA1_93', 'REECA1_94', 'REECA1_95', 'REECA1_96', 'REECA1_97', 'REECA1_98', 'REECA1_99', 'REECA1_100', 'REECA1_101', 'REECA1_102', 'REECA1_103', 'REECA1_104', 'REECA1_105', 'REECA1_106', 'REECA1_107']
+GENROU (vf range) out of typical lower limit.
+
+    idx     | values | limit
+------------+--------+------
+ GENROU_98  | 0.666  | 1    
+ GENROU_99  | 0.615  | 1    
+ GENROU_100 | 0.796  | 1    
+ GENROU_143 | 0.957  | 1    
+ GENROU_144 | 0.829  | 1    
+ GENROU_160 | -2.908 | 1    
+ GENROU_178 | -3.627 | 1    
+ GENROU_207 | 0.886  | 1    
+ GENROU_241 | -1.743 | 1    
+ GENROU_269 | -1.701 | 1    
+ GENROU_270 | -1.346 | 1    
+ GENROU_271 | -2.772 | 1    
+ GENROU_272 | -2.231 | 1    
+ GENROU_273 | -1.737 | 1    
+ GENROU_291 | -3.180 | 1    
+ GENROU_299 | -1.716 | 1    
+ GENROU_370 | -3.785 | 1    
+ GENROU_371 | -5.582 | 1    
+ GENROU_372 | -3.720 | 1    
+ GENROU_373 | -5.255 | 1    
+ GENROU_407 | 0.909  | 1    
+ GENROU_410 | 0.739  | 1    
+ GENROU_416 | 0.931  | 1    
+
+
+GENROU (vf range) out of typical upper limit.
+
+    idx     | values  | limit
+------------+---------+------
+ GENROU_7   | 5.058   | 5    
+ GENROU_9   | 5.123   | 5    
+ GENROU_19  | 6.415   | 5    
+ GENROU_41  | 11.906  | 5    
+ GENROU_129 | 29.738  | 5    
+ GENROU_137 | 85.952  | 5    
+ GENROU_146 | 112.702 | 5    
+ GENROU_211 | 6.006   | 5    
+ GENROU_248 | 5.058   | 5    
+ GENROU_311 | 6.694   | 5    
+ GENROU_315 | 14.001  | 5    
+ GENROU_362 | 6.376   | 5    
+ GENROU_369 | 5.532   | 5    
+ GENROU_376 | 21.625  | 5    
+ GENROU_377 | 6.199   | 5    
+ GENROU_381 | 7.982   | 5    
+ GENROU_433 | 6.938   | 5    
+
+
+/Users/lucasruda/.andes/pycode/ESST4B.py:89: RuntimeWarning: invalid value encountered in sqrt
+  return select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__ones,1 - 0.577*IN,sqrt(0.75 - IN**2),1.732 - 1.732*IN,__zeros], default=nan)
+ESST1A.LA_lim: *not adjusted* limit <VAMIN>
+
+    Idx     | Input  | Old Limit
+------------+--------+----------
+ ESST1A_428 | -0.661 | 0        
+
+
+ESST1A.LR_lim: *not adjusted* limit <zero>
+
+    Idx     | Input  | Old Limit
+------------+--------+----------
+ ESST1A_417 | -0.289 | 0        
+ ESST1A_420 | -0.615 | 0        
+ ESST1A_428 | -7.077 | 0        
+
+
+ESST1A.vol_lim: *not adjusted* limit <efdl>
+
+    Idx     |  Input  | Old Limit
+------------+---------+----------
+ ESST1A_408 | -14.515 | 0        
+ ESST1A_409 | -10.796 | 0        
+ ESST1A_410 | -13.100 | 0        
+ ESST1A_412 | -14.052 | 0        
+ ESST1A_413 | -13.614 | 0        
+ ESST1A_415 | -12.638 | 0        
+ ESST1A_416 | -13.361 | 0        
+ ESST1A_418 | -8.922  | 0        
+ ESST1A_419 | -18.585 | 0        
+ ESST1A_421 | -12.596 | 0        
+ ESST1A_422 | -17.965 | 0        
+ ESST1A_423 | -9.860  | 0        
+ ESST1A_424 | -12.856 | 0        
+ ESST1A_425 | -13.447 | 0        
+ ESST1A_426 | -13.848 | 0        
+ ESST1A_427 | -0.504  | 0        
+ ESST1A_428 | -0.500  | 0        
+ ESST1A_431 | -13.068 | 0        
+ ESST1A_432 | -13.567 | 0        
+ ESST1A_434 | -9.432  | 0        
+ ESST1A_435 | -15.222 | 0        
+
+
+REGCA1.Iqout_lim: *not adjusted* limit <Iolim>
+
+   Idx     | Input  | Old Limit
+-----------+--------+----------
+ REGCA1_32 | -0.169 | -0.156   
+ REGCA1_83 | -2.319 | -1.435   
+
+
+/Users/lucasruda/.andes/pycode/REECA1.py:237: RuntimeWarning: invalid value encountered in divide
+  return (-Iq1 + Iq2)/(-Vq1 + Vq2)
+/Users/lucasruda/.andes/pycode/REECA1.py:241: RuntimeWarning: invalid value encountered in divide
+  return (-Iq2 + Iq3)/(-Vq2 + Vq3)
+/Users/lucasruda/.andes/pycode/REECA1.py:245: RuntimeWarning: invalid value encountered in divide
+  return (-Iq3 + Iq4)/(-Vq3 + Vq4)
+/Users/lucasruda/.andes/pycode/REECA1.py:253: RuntimeWarning: invalid value encountered in divide
+  return (-Ip1 + Ip2)/(-Vp1 + Vp2)
+/Users/lucasruda/.andes/pycode/REECA1.py:257: RuntimeWarning: invalid value encountered in divide
+  return (-Ip2 + Ip3)/(-Vp2 + Vp3)
+/Users/lucasruda/.andes/pycode/REECA1.py:261: RuntimeWarning: invalid value encountered in divide
+  return (-Ip3 + Ip4)/(-Vp3 + Vp4)
+REECA1.PIQ_lim: *not adjusted* limit <VMIN>
+
+    Idx     |  Input  | Old Limit
+------------+---------+----------
+ REECA1_1   | 0.566   | 0.900    
+ REECA1_2   | 0.122   | 0.900    
+ REECA1_3   | 0       | 0.900    
+ REECA1_4   | 0.031   | 0.900    
+ REECA1_5   | 0.354   | 0.900    
+ REECA1_6   | 0       | 0.900    
+ REECA1_7   | 0       | 0.900    
+ REECA1_8   | 0       | 0.900    
+ REECA1_9   | 0       | 0.900    
+ REECA1_10  | 0       | 0.900    
+ REECA1_12  | 0.061   | 0.900    
+ REECA1_16  | 0.067   | 0.900    
+ REECA1_17  | -0.446  | 0.900    
+ REECA1_18  | 0       | 0.900    
+ REECA1_19  | 0       | 0.900    
+ REECA1_20  | -0.044  | 0.900    
+ REECA1_23  | 0       | 0.900    
+ REECA1_24  | 0       | 0.900    
+ REECA1_25  | 0.282   | 0.900    
+ REECA1_26  | 0.081   | 0.900    
+ REECA1_27  | -0.649  | 0.900    
+ REECA1_28  | 0       | 0.900    
+ REECA1_29  | 0       | 0.900    
+ REECA1_32  | 0.122   | 0.900    
+ REECA1_33  | 0       | 0.900    
+ REECA1_34  | 0       | 0.900    
+ REECA1_35  | -1.533  | 0.900    
+ REECA1_36  | 0.002   | 0.900    
+ REECA1_37  | -0.079  | 0.900    
+ REECA1_38  | 0       | 0.900    
+ REECA1_39  | 0       | 0.900    
+ REECA1_40  | 0       | 0.900    
+ REECA1_41  | -0.559  | 0.900    
+ REECA1_42  | -19.812 | 0.900    
+ REECA1_43  | 0       | 0.900    
+ REECA1_44  | 0       | 0.900    
+ REECA1_45  | 0       | 0.900    
+ REECA1_46  | 0       | 0.900    
+ REECA1_47  | 0       | 0.900    
+ REECA1_48  | 0       | 0.900    
+ REECA1_49  | 0       | 0.900    
+ REECA1_50  | 0       | 0.900    
+ REECA1_51  | 0       | 0.900    
+ REECA1_52  | 0.151   | 0.900    
+ REECA1_53  | 0       | 0.900    
+ REECA1_54  | 0       | 0.900    
+ REECA1_55  | 0.307   | 0.900    
+ REECA1_56  | 0       | 0.900    
+ REECA1_58  | -0.194  | 0.900    
+ REECA1_59  | 0       | 0.900    
+ REECA1_60  | 0       | 0.900    
+ REECA1_61  | 0       | 0.900    
+ REECA1_62  | 0       | 0.900    
+ REECA1_63  | 0       | 0.900    
+ REECA1_64  | 0       | 0.900    
+ REECA1_65  | 0       | 0.900    
+ REECA1_66  | 0.203   | 0.900    
+ REECA1_67  | -0.041  | 0.900    
+ REECA1_68  | 0       | 0.900    
+ REECA1_69  | 0       | 0.900    
+ REECA1_70  | 0       | 0.900    
+ REECA1_71  | 0       | 0.900    
+ REECA1_72  | 0       | 0.900    
+ REECA1_73  | 0       | 0.900    
+ REECA1_74  | 0       | 0.900    
+ REECA1_75  | -0.493  | 0.900    
+ REECA1_76  | -0.783  | 0.900    
+ REECA1_77  | -0.583  | 0.900    
+ REECA1_79  | 0       | 0.900    
+ REECA1_80  | -1.560  | 0.900    
+ REECA1_81  | 0       | 0.900    
+ REECA1_82  | -3.635  | 0.900    
+ REECA1_84  | 0.672   | 0.900    
+ REECA1_85  | 0.144   | 0.900    
+ REECA1_86  | 0       | 0.900    
+ REECA1_87  | 0       | 0.900    
+ REECA1_89  | 0       | 0.900    
+ REECA1_90  | -0.191  | 0.900    
+ REECA1_91  | -0.222  | 0.900    
+ REECA1_93  | -0.320  | 0.900    
+ REECA1_94  | -0.076  | 0.900    
+ REECA1_95  | -0.198  | 0.900    
+ REECA1_96  | -0.179  | 0.900    
+ REECA1_97  | -0.170  | 0.900    
+ REECA1_98  | -0.032  | 0.900    
+ REECA1_101 | -0.614  | 0.900    
+ REECA1_102 | -0.268  | 0.900    
+ REECA1_103 | -0.184  | 0.900    
+ REECA1_104 | -0.253  | 0.900    
+ REECA1_105 | -0.322  | 0.900    
+ REECA1_106 | -0.134  | 0.900    
+ REECA1_107 | -0.473  | 0.900    
+
+
+REECA1.PIV_lim: *not adjusted* limit <Iqmin>
+
+   Idx     | Input  | Old Limit
+-----------+--------+----------
+ REECA1_3  | -0.124 | 0        
+ REECA1_7  | -0.072 | 0        
+ REECA1_8  | -0.930 | 0        
+ REECA1_9  | -0.083 | 0        
+ REECA1_10 | -0.026 | 0        
+ REECA1_18 | -0.488 | 0        
+ REECA1_23 | -0.018 | 0        
+ REECA1_24 | -0.069 | 0        
+ REECA1_28 | -0.084 | 0        
+ REECA1_29 | -0.023 | 0        
+ REECA1_33 | -0.133 | 0        
+ REECA1_34 | -0.793 | 0        
+ REECA1_50 | -0.035 | 0        
+ REECA1_62 | -0.025 | 0        
+ REECA1_63 | -0.018 | 0        
+ REECA1_64 | -0.050 | 0        
+ REECA1_65 | -0.084 | 0        
+ REECA1_68 | -0.228 | 0        
+ REECA1_69 | -0.629 | 0        
+ REECA1_72 | -0.777 | 0        
+ REECA1_74 | -0.512 | 0        
+ REECA1_86 | -0.666 | 0        
+ REECA1_87 | -1.167 | 0        
+
+
+/Users/lucasruda/.andes/pycode/ESST4B.py:21: RuntimeWarning: invalid value encountered in sqrt
+  return (-v + vbus, PI2_y*ue*(VBMAX*VB_lim_zu + VB_lim_zi*VB_x) - vout, -UEL, ue*(-IN*VE + KC*XadIfd), -FEX_y + select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__ones,1 - 0.577*IN,sqrt(0.75 - IN**2),1.732 - 1.732*IN,__zeros], default=nan), FEX_y*VE - VB_x, KG*vout - VG_x, -vref + vref0, -LG_y - vi + vref, KPR*vi + PI1_xi - PI1_ys, PI1_lim_zi*PI1_ys + PI1_lim_zl*VRMIN + PI1_lim_zu*VRMAX - PI1_y, KPM*(LA_y - VGMAX*VG_lim_zu - VG_lim_zi*VG_x) + PI2_xi - PI2_ys, PI2_lim_zi*PI2_ys + PI2_lim_zl*VMMIN + PI2_lim_zu*VMMAX - PI2_y, ue*(-vf0 + vout), 0, 0, 0, 0, 0, 0, 0,)
+/Users/lucasruda/.andes/pycode/ESST4B.py:37: RuntimeWarning: invalid value encountered in sqrt
+  return (-1, 1, -1, PI2_y*VB_lim_zi*ue, ue*(VBMAX*VB_lim_zu + VB_lim_zi*VB_x), -1, -VE*ue, KC*ue, select([less_equal(IN, 0),less_equal(IN, 0.433),less_equal(IN, 0.75),less_equal(IN, 1),__trues], [__zeros,-0.577*__ones,-IN/sqrt(0.75 - IN**2),-1.732*__ones,__zeros], default=nan), -1, VE, -1, KG, -1, -1, 1, -1, KPR, -1, PI1_lim_zi, -1, -KPM*VG_lim_zi, -1, PI2_lim_zi, -1, ue)
+Variables clamped at limits during initialization
+
+ Model  |    Idx     | Variable | Limit (param) | Limit Value |   Unconstr.   
+        |            |          |               |             |     Value     
+--------+------------+----------+---------------+-------------+---------------
+ HYGOV  | HYGOV_392  | gtpos    | GMAX          | 0.088       | 0.089         
+ EXST1  | EXST1_4    | vi       | VIMAX         | 0.100       | 0.145         
+ EXST1  | EXST1_104  | vi       | VIMAX         | 0.100       | 0.111         
+ ESST1A | ESST1A_417 | LR_x     | zero          | 0           | -0.289        
+ ESST1A | ESST1A_420 | LR_x     | zero          | 0           | -0.615        
+ ESST1A | ESST1A_428 | LR_x     | zero          | 0           | -7.077        
+ ESST1A | ESST1A_417 | vil_x    | VIMAX         | 1.012       | 0.954         
+ ESST1A | ESST1A_420 | vil_x    | VIMAX         | 1.025       | 0.902         
+ ESST1A | ESST1A_428 | vil_x    | VIMAX         | 1.283       | -0.132        
+ ESST1A | ESST1A_428 | LA_y     | VAMIN         | 0           | -0.661        
+ ESST1A | ESST1A_408 | vol_x    | efdl          | 0           | 1.997         
+ ESST1A | ESST1A_409 | vol_x    | efdl          | 0           | 2.741         
+ ESST1A | ESST1A_410 | vol_x    | efdl          | 0           | 2.280         
+ ESST1A | ESST1A_412 | vol_x    | efdl          | 0           | 2.090         
+ ESST1A | ESST1A_413 | vol_x    | efdl          | 0           | 2.177         
+ ESST1A | ESST1A_415 | vol_x    | efdl          | 0           | 2.372         
+ ESST1A | ESST1A_416 | vol_x    | efdl          | 0           | 2.228         
+ ESST1A | ESST1A_418 | vol_x    | efdl          | 0           | 3.116         
+ ESST1A | ESST1A_419 | vol_x    | efdl          | 0           | 1.183         
+ ESST1A | ESST1A_421 | vol_x    | efdl          | 0           | 2.381         
+ ESST1A | ESST1A_422 | vol_x    | efdl          | 0           | 1.307         
+ ESST1A | ESST1A_423 | vol_x    | efdl          | 0           | 2.928         
+ ESST1A | ESST1A_424 | vol_x    | efdl          | 0           | 2.329         
+ ESST1A | ESST1A_425 | vol_x    | efdl          | 0           | 2.211         
+ ESST1A | ESST1A_426 | vol_x    | efdl          | 0           | 2.130         
+ ESST1A | ESST1A_427 | vol_x    | efdl          | 0           | 4.799         
+ ESST1A | ESST1A_428 | vol_x    | efdl          | 0           | 6.415         
+ ESST1A | ESST1A_431 | vol_x    | efdl          | 0           | 2.286         
+ ESST1A | ESST1A_432 | vol_x    | efdl          | 0           | 2.187         
+ ESST1A | ESST1A_434 | vol_x    | efdl          | 0           | 3.014         
+ ESST1A | ESST1A_435 | vol_x    | efdl          | 0           | 1.856         
+ ESST1A | ESST1A_417 | vol_x    | efdu          | 0.052       | 5.058         
+ ESST1A | ESST1A_420 | vol_x    | efdu          | 0.073       | 5.123         
+ REGCA1 | REGCA1_1   | HVG_x    | 0             | 0           | -0.133        
+ REGCA1 | REGCA1_2   | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_3   | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_4   | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_5   | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_6   | HVG_x    | 0             | 0           | -0.133        
+ REGCA1 | REGCA1_7   | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_8   | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_9   | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_10  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_12  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_16  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_17  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_18  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_19  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_20  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_21  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_23  | HVG_x    | 0             | 0           | -0.133        
+ REGCA1 | REGCA1_24  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_25  | HVG_x    | 0             | 0           | -0.126        
+ REGCA1 | REGCA1_26  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_27  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_28  | HVG_x    | 0             | 0           | -0.126        
+ REGCA1 | REGCA1_29  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_32  | HVG_x    | 0             | 0           | -0.126        
+ REGCA1 | REGCA1_33  | HVG_x    | 0             | 0           | -0.126        
+ REGCA1 | REGCA1_34  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_35  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_36  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_37  | HVG_x    | 0             | 0           | -0.133        
+ REGCA1 | REGCA1_38  | HVG_x    | 0             | 0           | -0.119        
+ REGCA1 | REGCA1_39  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_40  | HVG_x    | 0             | 0           | -0.119        
+ REGCA1 | REGCA1_41  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_42  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_43  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_44  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_45  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_46  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_47  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_48  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_49  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_50  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_51  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_52  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_53  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_54  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_55  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_56  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_58  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_59  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_60  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_61  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_62  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_63  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_64  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_65  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_66  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_67  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_68  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_69  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_70  | HVG_x    | 0             | 0           | -0.126        
+ REGCA1 | REGCA1_71  | HVG_x    | 0             | 0           | -0.119        
+ REGCA1 | REGCA1_72  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_73  | HVG_x    | 0             | 0           | -0.119        
+ REGCA1 | REGCA1_74  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_75  | HVG_x    | 0             | 0           | -0.133        
+ REGCA1 | REGCA1_76  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_77  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_78  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_79  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_80  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_81  | HVG_x    | 0             | 0           | -0.119        
+ REGCA1 | REGCA1_82  | HVG_x    | 0             | 0           | -0.126        
+ REGCA1 | REGCA1_83  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_84  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_85  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_86  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_87  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_88  | HVG_x    | 0             | 0           | -0.140        
+ REGCA1 | REGCA1_89  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_90  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_91  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_93  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_94  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_95  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_96  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_97  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_98  | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_101 | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_102 | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_103 | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_104 | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_105 | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_106 | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_107 | HVG_x    | 0             | 0           | -0.112        
+ REGCA1 | REGCA1_32  | Iqout_x  | Iolim         | -0.156      | -0.043        
+ REGCA1 | REGCA1_83  | Iqout_x  | Iolim         | -1.435      | -2.179        
+ REECA1 | REECA1_90  | PFsel    | QMin          | -0.007      | -0.040        
+ REECA1 | REECA1_1   | PIQ_ys   | VMIN          | 0.900       | 0.566         
+ REECA1 | REECA1_2   | PIQ_ys   | VMIN          | 0.900       | 0.122         
+ REECA1 | REECA1_3   | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_4   | PIQ_ys   | VMIN          | 0.900       | 0.031         
+ REECA1 | REECA1_5   | PIQ_ys   | VMIN          | 0.900       | 0.354         
+ REECA1 | REECA1_6   | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_7   | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_8   | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_9   | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_10  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_11  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_12  | PIQ_ys   | VMIN          | 0.900       | 0.061         
+ REECA1 | REECA1_13  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_14  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_15  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_16  | PIQ_ys   | VMIN          | 0.900       | 0.067         
+ REECA1 | REECA1_17  | PIQ_ys   | VMIN          | 0.900       | -0.446        
+ REECA1 | REECA1_18  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_19  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_20  | PIQ_ys   | VMIN          | 0.900       | -0.044        
+ REECA1 | REECA1_22  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_23  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_24  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_25  | PIQ_ys   | VMIN          | 0.900       | 0.282         
+ REECA1 | REECA1_26  | PIQ_ys   | VMIN          | 0.900       | 0.081         
+ REECA1 | REECA1_27  | PIQ_ys   | VMIN          | 0.900       | -0.649        
+ REECA1 | REECA1_28  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_29  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_30  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_31  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_32  | PIQ_ys   | VMIN          | 0.900       | 0.122         
+ REECA1 | REECA1_33  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_34  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_35  | PIQ_ys   | VMIN          | 0.900       | -1.533        
+ REECA1 | REECA1_36  | PIQ_ys   | VMIN          | 0.900       | 0.002         
+ REECA1 | REECA1_37  | PIQ_ys   | VMIN          | 0.900       | -0.079        
+ REECA1 | REECA1_38  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_39  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_40  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_41  | PIQ_ys   | VMIN          | 0.900       | -0.559        
+ REECA1 | REECA1_42  | PIQ_ys   | VMIN          | 0.900       | -19.812       
+ REECA1 | REECA1_43  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_44  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_45  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_46  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_47  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_48  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_49  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_50  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_51  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_52  | PIQ_ys   | VMIN          | 0.900       | 0.151         
+ REECA1 | REECA1_53  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_54  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_55  | PIQ_ys   | VMIN          | 0.900       | 0.307         
+ REECA1 | REECA1_56  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_57  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_58  | PIQ_ys   | VMIN          | 0.900       | -0.194        
+ REECA1 | REECA1_59  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_60  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_61  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_62  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_63  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_64  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_65  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_66  | PIQ_ys   | VMIN          | 0.900       | 0.203         
+ REECA1 | REECA1_67  | PIQ_ys   | VMIN          | 0.900       | -0.041        
+ REECA1 | REECA1_68  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_69  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_70  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_71  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_72  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_73  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_74  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_75  | PIQ_ys   | VMIN          | 0.900       | -0.493        
+ REECA1 | REECA1_76  | PIQ_ys   | VMIN          | 0.900       | -0.783        
+ REECA1 | REECA1_77  | PIQ_ys   | VMIN          | 0.900       | -0.583        
+ REECA1 | REECA1_79  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_80  | PIQ_ys   | VMIN          | 0.900       | -1.560        
+ REECA1 | REECA1_81  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_82  | PIQ_ys   | VMIN          | 0.900       | -3.635        
+ REECA1 | REECA1_84  | PIQ_ys   | VMIN          | 0.900       | 0.672         
+ REECA1 | REECA1_85  | PIQ_ys   | VMIN          | 0.900       | 0.144         
+ REECA1 | REECA1_86  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_87  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_89  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_90  | PIQ_ys   | VMIN          | 0.900       | -0.191        
+ REECA1 | REECA1_91  | PIQ_ys   | VMIN          | 0.900       | -0.222        
+ REECA1 | REECA1_92  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_93  | PIQ_ys   | VMIN          | 0.900       | -0.320        
+ REECA1 | REECA1_94  | PIQ_ys   | VMIN          | 0.900       | -0.076        
+ REECA1 | REECA1_95  | PIQ_ys   | VMIN          | 0.900       | -0.198        
+ REECA1 | REECA1_96  | PIQ_ys   | VMIN          | 0.900       | -0.179        
+ REECA1 | REECA1_97  | PIQ_ys   | VMIN          | 0.900       | -0.170        
+ REECA1 | REECA1_98  | PIQ_ys   | VMIN          | 0.900       | -0.032        
+ REECA1 | REECA1_99  | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_100 | PIQ_ys   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_101 | PIQ_ys   | VMIN          | 0.900       | -0.614        
+ REECA1 | REECA1_102 | PIQ_ys   | VMIN          | 0.900       | -0.268        
+ REECA1 | REECA1_103 | PIQ_ys   | VMIN          | 0.900       | -0.184        
+ REECA1 | REECA1_104 | PIQ_ys   | VMIN          | 0.900       | -0.253        
+ REECA1 | REECA1_105 | PIQ_ys   | VMIN          | 0.900       | -0.322        
+ REECA1 | REECA1_106 | PIQ_ys   | VMIN          | 0.900       | -0.134        
+ REECA1 | REECA1_107 | PIQ_ys   | VMIN          | 0.900       | -0.473        
+ REECA1 | REECA1_1   | Vsel_x   | VMIN          | 0.900       | 0.566         
+ REECA1 | REECA1_2   | Vsel_x   | VMIN          | 0.900       | 0.122         
+ REECA1 | REECA1_3   | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_4   | Vsel_x   | VMIN          | 0.900       | 0.031         
+ REECA1 | REECA1_5   | Vsel_x   | VMIN          | 0.900       | 0.354         
+ REECA1 | REECA1_6   | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_7   | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_8   | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_9   | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_10  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_12  | Vsel_x   | VMIN          | 0.900       | 0.061         
+ REECA1 | REECA1_16  | Vsel_x   | VMIN          | 0.900       | 0.067         
+ REECA1 | REECA1_17  | Vsel_x   | VMIN          | 0.900       | -0.446        
+ REECA1 | REECA1_18  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_19  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_20  | Vsel_x   | VMIN          | 0.900       | -0.044        
+ REECA1 | REECA1_23  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_24  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_25  | Vsel_x   | VMIN          | 0.900       | 0.282         
+ REECA1 | REECA1_26  | Vsel_x   | VMIN          | 0.900       | 0.081         
+ REECA1 | REECA1_27  | Vsel_x   | VMIN          | 0.900       | -0.649        
+ REECA1 | REECA1_28  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_29  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_32  | Vsel_x   | VMIN          | 0.900       | 0.122         
+ REECA1 | REECA1_33  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_34  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_35  | Vsel_x   | VMIN          | 0.900       | -1.533        
+ REECA1 | REECA1_36  | Vsel_x   | VMIN          | 0.900       | 0.002         
+ REECA1 | REECA1_37  | Vsel_x   | VMIN          | 0.900       | -0.079        
+ REECA1 | REECA1_38  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_39  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_40  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_41  | Vsel_x   | VMIN          | 0.900       | -0.559        
+ REECA1 | REECA1_42  | Vsel_x   | VMIN          | 0.900       | -19.812       
+ REECA1 | REECA1_43  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_44  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_45  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_46  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_47  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_48  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_49  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_50  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_51  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_52  | Vsel_x   | VMIN          | 0.900       | 0.151         
+ REECA1 | REECA1_53  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_54  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_55  | Vsel_x   | VMIN          | 0.900       | 0.307         
+ REECA1 | REECA1_56  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_58  | Vsel_x   | VMIN          | 0.900       | -0.194        
+ REECA1 | REECA1_59  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_60  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_61  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_62  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_63  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_64  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_65  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_66  | Vsel_x   | VMIN          | 0.900       | 0.203         
+ REECA1 | REECA1_67  | Vsel_x   | VMIN          | 0.900       | -0.041        
+ REECA1 | REECA1_68  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_69  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_70  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_71  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_72  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_73  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_74  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_75  | Vsel_x   | VMIN          | 0.900       | -0.493        
+ REECA1 | REECA1_76  | Vsel_x   | VMIN          | 0.900       | -0.783        
+ REECA1 | REECA1_77  | Vsel_x   | VMIN          | 0.900       | -0.583        
+ REECA1 | REECA1_79  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_80  | Vsel_x   | VMIN          | 0.900       | -1.560        
+ REECA1 | REECA1_81  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_82  | Vsel_x   | VMIN          | 0.900       | -3.635        
+ REECA1 | REECA1_84  | Vsel_x   | VMIN          | 0.900       | 0.672         
+ REECA1 | REECA1_85  | Vsel_x   | VMIN          | 0.900       | 0.144         
+ REECA1 | REECA1_86  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_87  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_89  | Vsel_x   | VMIN          | 0.900       | 0             
+ REECA1 | REECA1_90  | Vsel_x   | VMIN          | 0.900       | -0.191        
+ REECA1 | REECA1_91  | Vsel_x   | VMIN          | 0.900       | -0.222        
+ REECA1 | REECA1_93  | Vsel_x   | VMIN          | 0.900       | -0.320        
+ REECA1 | REECA1_94  | Vsel_x   | VMIN          | 0.900       | -0.076        
+ REECA1 | REECA1_95  | Vsel_x   | VMIN          | 0.900       | -0.198        
+ REECA1 | REECA1_96  | Vsel_x   | VMIN          | 0.900       | -0.179        
+ REECA1 | REECA1_97  | Vsel_x   | VMIN          | 0.900       | -0.170        
+ REECA1 | REECA1_98  | Vsel_x   | VMIN          | 0.900       | -0.032        
+ REECA1 | REECA1_101 | Vsel_x   | VMIN          | 0.900       | -0.614        
+ REECA1 | REECA1_102 | Vsel_x   | VMIN          | 0.900       | -0.268        
+ REECA1 | REECA1_103 | Vsel_x   | VMIN          | 0.900       | -0.184        
+ REECA1 | REECA1_104 | Vsel_x   | VMIN          | 0.900       | -0.253        
+ REECA1 | REECA1_105 | Vsel_x   | VMIN          | 0.900       | -0.322        
+ REECA1 | REECA1_106 | Vsel_x   | VMIN          | 0.900       | -0.134        
+ REECA1 | REECA1_107 | Vsel_x   | VMIN          | 0.900       | -0.473        
+ REECA1 | REECA1_3   | PIV_ys   | Iqmin         | 0           | -0.124        
+ REECA1 | REECA1_7   | PIV_ys   | Iqmin         | 0           | -0.072        
+ REECA1 | REECA1_8   | PIV_ys   | Iqmin         | 0           | -0.930        
+ REECA1 | REECA1_9   | PIV_ys   | Iqmin         | 0           | -0.083        
+ REECA1 | REECA1_10  | PIV_ys   | Iqmin         | 0           | -0.026        
+ REECA1 | REECA1_18  | PIV_ys   | Iqmin         | 0           | -0.488        
+ REECA1 | REECA1_23  | PIV_ys   | Iqmin         | 0           | -0.018        
+ REECA1 | REECA1_24  | PIV_ys   | Iqmin         | 0           | -0.069        
+ REECA1 | REECA1_28  | PIV_ys   | Iqmin         | 0           | -0.084        
+ REECA1 | REECA1_29  | PIV_ys   | Iqmin         | 0           | -0.023        
+ REECA1 | REECA1_33  | PIV_ys   | Iqmin         | 0           | -0.133        
+ REECA1 | REECA1_34  | PIV_ys   | Iqmin         | 0           | -0.793        
+ REECA1 | REECA1_50  | PIV_ys   | Iqmin         | 0           | -0.035        
+ REECA1 | REECA1_62  | PIV_ys   | Iqmin         | 0           | -0.025        
+ REECA1 | REECA1_63  | PIV_ys   | Iqmin         | 0           | -0.018        
+ REECA1 | REECA1_64  | PIV_ys   | Iqmin         | 0           | -0.050        
+ REECA1 | REECA1_65  | PIV_ys   | Iqmin         | 0           | -0.084        
+ REECA1 | REECA1_68  | PIV_ys   | Iqmin         | 0           | -0.228        
+ REECA1 | REECA1_69  | PIV_ys   | Iqmin         | 0           | -0.629        
+ REECA1 | REECA1_72  | PIV_ys   | Iqmin         | 0           | -0.777        
+ REECA1 | REECA1_74  | PIV_ys   | Iqmin         | 0           | -0.512        
+ REECA1 | REECA1_86  | PIV_ys   | Iqmin         | 0           | -0.666        
+ REECA1 | REECA1_87  | PIV_ys   | Iqmin         | 0           | -1.167        
+ REECA1 | REECA1_1   | PIV_ys   | Iqmax         | 0.423       | 0.089         
+ REECA1 | REECA1_2   | PIV_ys   | Iqmax         | 1.196       | 0.107         
+ REECA1 | REECA1_4   | PIV_ys   | Iqmax         | 0.516       | -0.005        
+ REECA1 | REECA1_5   | PIV_ys   | Iqmax         | 1.896       | 0.531         
+ REECA1 | REECA1_12  | PIV_ys   | Iqmax         | 1.864       | 0.101         
+ REECA1 | REECA1_16  | PIV_ys   | Iqmax         | 0.335       | 0.002         
+ REECA1 | REECA1_17  | PIV_ys   | Iqmax         | 1.701       | -0.318        
+ REECA1 | REECA1_20  | PIV_ys   | Iqmax         | 1.848       | -0.039        
+ REECA1 | REECA1_25  | PIV_ys   | Iqmax         | 0.860       | 0.180         
+ REECA1 | REECA1_26  | PIV_ys   | Iqmax         | 0.653       | -0.003        
+ REECA1 | REECA1_27  | PIV_ys   | Iqmax         | 1.093       | -0.456        
+ REECA1 | REECA1_32  | PIV_ys   | Iqmax         | 0.281       | -0.108        
+ REECA1 | REECA1_35  | PIV_ys   | Iqmax         | 2.131       | -1.519        
+ REECA1 | REECA1_36  | PIV_ys   | Iqmax         | 1.789       | -0.006        
+ REECA1 | REECA1_37  | PIV_ys   | Iqmax         | 1.104       | -0.071        
+ REECA1 | REECA1_41  | PIV_ys   | Iqmax         | 1.246       | -0.214        
+ REECA1 | REECA1_42  | PIV_ys   | Iqmax         | 7.700       | -19.225       
+ REECA1 | REECA1_52  | PIV_ys   | Iqmax         | 1.228       | -0.045        
+ REECA1 | REECA1_55  | PIV_ys   | Iqmax         | 0.137       | -0.041        
+ REECA1 | REECA1_58  | PIV_ys   | Iqmax         | 1.095       | 0.001         
+ REECA1 | REECA1_66  | PIV_ys   | Iqmax         | 1.277       | 0.232         
+ REECA1 | REECA1_67  | PIV_ys   | Iqmax         | 2.177       | -0.082        
+ REECA1 | REECA1_75  | PIV_ys   | Iqmax         | 1.652       | -0.577        
+ REECA1 | REECA1_76  | PIV_ys   | Iqmax         | 2.588       | -1.619        
+ REECA1 | REECA1_77  | PIV_ys   | Iqmax         | 2.652       | -0.462        
+ REECA1 | REECA1_80  | PIV_ys   | Iqmax         | 2.377       | 0.901         
+ REECA1 | REECA1_82  | PIV_ys   | Iqmax         | 2.740       | -4.516        
+ REECA1 | REECA1_84  | PIV_ys   | Iqmax         | 2.004       | 1.410         
+ REECA1 | REECA1_85  | PIV_ys   | Iqmax         | 1.684       | 0.097         
+ REECA1 | REECA1_90  | PIV_ys   | Iqmax         | 1.388       | -0.248        
+ REECA1 | REECA1_91  | PIV_ys   | Iqmax         | 0.980       | -0.142        
+ REECA1 | REECA1_93  | PIV_ys   | Iqmax         | 1.801       | -0.395        
+ REECA1 | REECA1_94  | PIV_ys   | Iqmax         | 1.507       | -0.056        
+ REECA1 | REECA1_95  | PIV_ys   | Iqmax         | 1.073       | -0.025        
+ REECA1 | REECA1_96  | PIV_ys   | Iqmax         | 1.218       | -0.185        
+ REECA1 | REECA1_97  | PIV_ys   | Iqmax         | 1.746       | -0.288        
+ REECA1 | REECA1_98  | PIV_ys   | Iqmax         | 1.299       | -0.006        
+ REECA1 | REECA1_101 | PIV_ys   | Iqmax         | 1.683       | -0.739        
+ REECA1 | REECA1_102 | PIV_ys   | Iqmax         | 1.455       | -0.297        
+ REECA1 | REECA1_103 | PIV_ys   | Iqmax         | 1.382       | -0.135        
+ REECA1 | REECA1_104 | PIV_ys   | Iqmax         | 1.464       | -0.266        
+ REECA1 | REECA1_105 | PIV_ys   | Iqmax         | 1.115       | 0.016         
+ REECA1 | REECA1_106 | PIV_ys   | Iqmax         | 1.329       | -0.119        
+ REECA1 | REECA1_107 | PIV_ys   | Iqmax         | 0.658       | -0.165        
+ REECA1 | REECA1_3   | IqHL_x   | Iqmin         | 0           | -0.124        
+ REECA1 | REECA1_7   | IqHL_x   | Iqmin         | 0           | -0.072        
+ REECA1 | REECA1_8   | IqHL_x   | Iqmin         | 0           | -0.930        
+ REECA1 | REECA1_9   | IqHL_x   | Iqmin         | 0           | -0.083        
+ REECA1 | REECA1_10  | IqHL_x   | Iqmin         | 0           | -0.026        
+ REECA1 | REECA1_18  | IqHL_x   | Iqmin         | 0           | -0.488        
+ REECA1 | REECA1_23  | IqHL_x   | Iqmin         | 0           | -0.018        
+ REECA1 | REECA1_24  | IqHL_x   | Iqmin         | 0           | -0.069        
+ REECA1 | REECA1_28  | IqHL_x   | Iqmin         | 0           | -0.084        
+ REECA1 | REECA1_29  | IqHL_x   | Iqmin         | 0           | -0.023        
+ REECA1 | REECA1_33  | IqHL_x   | Iqmin         | 0           | -0.133        
+ REECA1 | REECA1_34  | IqHL_x   | Iqmin         | 0           | -0.793        
+ REECA1 | REECA1_50  | IqHL_x   | Iqmin         | 0           | -0.035        
+ REECA1 | REECA1_62  | IqHL_x   | Iqmin         | 0           | -0.025        
+ REECA1 | REECA1_63  | IqHL_x   | Iqmin         | 0           | -0.018        
+ REECA1 | REECA1_64  | IqHL_x   | Iqmin         | 0           | -0.050        
+ REECA1 | REECA1_65  | IqHL_x   | Iqmin         | 0           | -0.084        
+ REECA1 | REECA1_68  | IqHL_x   | Iqmin         | 0           | -0.228        
+ REECA1 | REECA1_69  | IqHL_x   | Iqmin         | 0           | -0.629        
+ REECA1 | REECA1_72  | IqHL_x   | Iqmin         | 0           | -0.777        
+ REECA1 | REECA1_74  | IqHL_x   | Iqmin         | 0           | -0.512        
+ REECA1 | REECA1_86  | IqHL_x   | Iqmin         | 0           | -0.666        
+ REECA1 | REECA1_87  | IqHL_x   | Iqmin         | 0           | -1.167        
+ REECA1 | REECA1_1   | IqHL_x   | Iqmax         | 0.423       | 0.089         
+ REECA1 | REECA1_2   | IqHL_x   | Iqmax         | 1.196       | 0.107         
+ REECA1 | REECA1_3   | IqHL_x   | Iqmax         | 0           | -0.124        
+ REECA1 | REECA1_4   | IqHL_x   | Iqmax         | 0.516       | -0.005        
+ REECA1 | REECA1_5   | IqHL_x   | Iqmax         | 1.896       | 0.531         
+ REECA1 | REECA1_7   | IqHL_x   | Iqmax         | 0           | -0.072        
+ REECA1 | REECA1_8   | IqHL_x   | Iqmax         | 0           | -0.930        
+ REECA1 | REECA1_9   | IqHL_x   | Iqmax         | 0           | -0.083        
+ REECA1 | REECA1_10  | IqHL_x   | Iqmax         | 0           | -0.026        
+ REECA1 | REECA1_12  | IqHL_x   | Iqmax         | 1.864       | 0.101         
+ REECA1 | REECA1_16  | IqHL_x   | Iqmax         | 0.335       | 0.002         
+ REECA1 | REECA1_17  | IqHL_x   | Iqmax         | 1.701       | -0.318        
+ REECA1 | REECA1_18  | IqHL_x   | Iqmax         | 0           | -0.488        
+ REECA1 | REECA1_20  | IqHL_x   | Iqmax         | 1.848       | -0.039        
+ REECA1 | REECA1_23  | IqHL_x   | Iqmax         | 0           | -0.018        
+ REECA1 | REECA1_24  | IqHL_x   | Iqmax         | 0           | -0.069        
+ REECA1 | REECA1_25  | IqHL_x   | Iqmax         | 0.860       | 0.180         
+ REECA1 | REECA1_26  | IqHL_x   | Iqmax         | 0.653       | -0.003        
+ REECA1 | REECA1_27  | IqHL_x   | Iqmax         | 1.093       | -0.456        
+ REECA1 | REECA1_28  | IqHL_x   | Iqmax         | 0           | -0.084        
+ REECA1 | REECA1_29  | IqHL_x   | Iqmax         | 0           | -0.023        
+ REECA1 | REECA1_32  | IqHL_x   | Iqmax         | 0.281       | -0.108        
+ REECA1 | REECA1_33  | IqHL_x   | Iqmax         | 0           | -0.133        
+ REECA1 | REECA1_34  | IqHL_x   | Iqmax         | 0           | -0.793        
+ REECA1 | REECA1_35  | IqHL_x   | Iqmax         | 2.131       | -1.519        
+ REECA1 | REECA1_36  | IqHL_x   | Iqmax         | 1.789       | -0.006        
+ REECA1 | REECA1_37  | IqHL_x   | Iqmax         | 1.104       | -0.071        
+ REECA1 | REECA1_41  | IqHL_x   | Iqmax         | 1.246       | -0.214        
+ REECA1 | REECA1_42  | IqHL_x   | Iqmax         | 7.700       | -19.225       
+ REECA1 | REECA1_50  | IqHL_x   | Iqmax         | 0           | -0.035        
+ REECA1 | REECA1_52  | IqHL_x   | Iqmax         | 1.228       | -0.045        
+ REECA1 | REECA1_55  | IqHL_x   | Iqmax         | 0.137       | -0.041        
+ REECA1 | REECA1_58  | IqHL_x   | Iqmax         | 1.095       | 0.001         
+ REECA1 | REECA1_62  | IqHL_x   | Iqmax         | 0           | -0.025        
+ REECA1 | REECA1_63  | IqHL_x   | Iqmax         | 0           | -0.018        
+ REECA1 | REECA1_64  | IqHL_x   | Iqmax         | 0           | -0.050        
+ REECA1 | REECA1_65  | IqHL_x   | Iqmax         | 0           | -0.084        
+ REECA1 | REECA1_66  | IqHL_x   | Iqmax         | 1.277       | 0.232         
+ REECA1 | REECA1_67  | IqHL_x   | Iqmax         | 2.177       | -0.082        
+ REECA1 | REECA1_68  | IqHL_x   | Iqmax         | 0           | -0.228        
+ REECA1 | REECA1_69  | IqHL_x   | Iqmax         | 0           | -0.629        
+ REECA1 | REECA1_72  | IqHL_x   | Iqmax         | 0           | -0.777        
+ REECA1 | REECA1_74  | IqHL_x   | Iqmax         | 0           | -0.512        
+ REECA1 | REECA1_75  | IqHL_x   | Iqmax         | 1.652       | -0.577        
+ REECA1 | REECA1_76  | IqHL_x   | Iqmax         | 2.588       | -1.619        
+ REECA1 | REECA1_77  | IqHL_x   | Iqmax         | 2.652       | -0.462        
+ REECA1 | REECA1_80  | IqHL_x   | Iqmax         | 2.377       | 0.901         
+ REECA1 | REECA1_82  | IqHL_x   | Iqmax         | 2.740       | -4.516        
+ REECA1 | REECA1_84  | IqHL_x   | Iqmax         | 2.004       | 1.410         
+ REECA1 | REECA1_85  | IqHL_x   | Iqmax         | 1.684       | 0.097         
+ REECA1 | REECA1_86  | IqHL_x   | Iqmax         | 0           | -0.666        
+ REECA1 | REECA1_87  | IqHL_x   | Iqmax         | 0           | -1.167        
+ REECA1 | REECA1_90  | IqHL_x   | Iqmax         | 1.388       | -0.248        
+ REECA1 | REECA1_91  | IqHL_x   | Iqmax         | 0.980       | -0.142        
+ REECA1 | REECA1_93  | IqHL_x   | Iqmax         | 1.801       | -0.395        
+ REECA1 | REECA1_94  | IqHL_x   | Iqmax         | 1.507       | -0.056        
+ REECA1 | REECA1_95  | IqHL_x   | Iqmax         | 1.073       | -0.025        
+ REECA1 | REECA1_96  | IqHL_x   | Iqmax         | 1.218       | -0.185        
+ REECA1 | REECA1_97  | IqHL_x   | Iqmax         | 1.746       | -0.288        
+ REECA1 | REECA1_98  | IqHL_x   | Iqmax         | 1.299       | -0.006        
+ REECA1 | REECA1_101 | IqHL_x   | Iqmax         | 1.683       | -0.739        
+ REECA1 | REECA1_102 | IqHL_x   | Iqmax         | 1.455       | -0.297        
+ REECA1 | REECA1_103 | IqHL_x   | Iqmax         | 1.382       | -0.135        
+ REECA1 | REECA1_104 | IqHL_x   | Iqmax         | 1.464       | -0.266        
+ REECA1 | REECA1_105 | IqHL_x   | Iqmax         | 1.115       | 0.016         
+ REECA1 | REECA1_106 | IqHL_x   | Iqmax         | 1.329       | -0.119        
+ REECA1 | REECA1_107 | IqHL_x   | Iqmax         | 0.658       | -0.165        
+
+
+Clamped variables may cause the equation mismatches below.
+** Equations with nonzero residuals **
+
+       Name        | Eqn. Mismatch |               Equation (0=)              
+-------------------+---------------+------------------------------------------
+ LL_x ESST1A 408   | 3.302         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 409   | 2.707         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 410   | 3.076         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 412   | 3.228         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 413   | 3.158         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 415   | 3.002         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 416   | 3.118         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 417   | 0.912         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 418   | 2.407         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 419   | 3.954         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 420   | 0.925         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 421   | 2.995         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 422   | 3.854         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 423   | 2.558         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 424   | 3.037         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 425   | 3.132         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 426   | 3.196         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 427   | 1.061         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 428   | 1.383         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 431   | 3.071         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 432   | 3.151         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 434   | 2.489         | (HVG1_y - LL_x)                          
+ LL_x ESST1A 435   | 3.415         | (HVG1_y - LL_x)                          
+ PIQ_xi REECA1 1   | 2.165         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 2   | 1.458         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 3   | 0.385         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 4   | 4.229         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 5   | 3.615         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 6   | 0.351         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 7   | 0.749         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 8   | 1.365         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 9   | 0.188         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 10  | 0.183         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 11  | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 12  | 0.682         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 13  | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 14  | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 15  | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 16  | 4.058         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 17  | 6.402         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 18  | 1.144         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 19  | 0.364         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 20  | 5.149         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 21  | 1.240         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 22  | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 23  | 0.904         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 24  | 0.187         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 25  | 0.270         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 26  | 1.535         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 27  | 0.572         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 28  | 0.373         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 29  | 0.182         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 30  | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 31  | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 32  | 1.196         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 33  | 0.575         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 34  | 1.037         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 35  | 6.022         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 36  | 4.516         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 37  | 5.771         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 38  | 0.173         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 39  | 0.596         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 40  | 0.477         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 41  | 3.779         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 42  | 79.561        | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 43  | 0.714         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 44  | 0.460         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 45  | 0.775         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 46  | 0.652         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 47  | 0.325         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 48  | 0.629         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 49  | 0.646         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 50  | 0.367         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 51  | 0.420         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 52  | 2.160         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 53  | 0.540         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 54  | 0.298         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 55  | 0.660         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 56  | 0.535         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 57  | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 58  | 1.556         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 59  | 0.317         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 60  | 0.306         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 61  | 0.646         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 62  | 0.730         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 63  | 0.545         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 64  | 0.555         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 65  | 0.754         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 66  | 1.173         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 67  | 5.223         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 68  | 0.406         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 69  | 0.243         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 70  | 0.452         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 71  | 0.228         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 72  | 0.258         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 73  | 0.646         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 74  | 0.462         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 75  | 1.025         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 76  | 4.461         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 77  | 2.346         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 78  | 1.255         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 79  | 0.675         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 80  | 8.614         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 81  | 0.070         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 82  | 19.310        | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 83  | 2.087         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 84  | 1.506         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 85  | 2.576         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 86  | 0.247         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 87  | 1.187         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 88  | 1.818         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 89  | 0.215         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 90  | 1.261         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 91  | 1.485         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 92  | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 93  | 2.211         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 94  | 1.659         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 95  | 4.544         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 96  | 1.448         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 97  | 3.095         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 98  | 3.211         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 99  | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 100 | 0.180         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 101 | 3.282         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 102 | 1.750         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 103 | 5.802         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 104 | 0.644         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 105 | 5.840         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 106 | 1.174         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIQ_xi REECA1 107 | 6.197         | (1-Volt_dip) * Kqi * ((SWV_s1 * Qerr +   
+                   |               | SWV_s0 * 0) - 0.0 - 2 * (PIQ_ys - PIQ_y))
+ PIV_xi REECA1 1   | 0.990         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 2   | 1.800         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 3   | 53.836        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 4   | 1.350         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 5   | 2.520         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 6   | 30.690        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 7   | 43.940        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 8   | 120.101       | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 9   | 24.314        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 10  | 24.586        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 12  | 1.710         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 16  | 0.900         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 17  | 2.430         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 18  | 80.307        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 19  | 29.700        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 20  | 1.530         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 21  | 4.960         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 23  | 33.209        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 24  | 46.068        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 25  | 1.440         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 26  | 0.270         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 27  | 1.440         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 28  | 40.243        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 29  | 37.328        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 32  | 2.160         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 33  | 28.682        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 34  | 59.399        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 35  | 2.250         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 36  | 2.070         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 37  | 0.450         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 38  | 7.020         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 39  | 29.880        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 40  | 8.280         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 41  | 2.340         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 42  | 2.430         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 43  | 29.700        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 44  | 21.240        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 45  | 27.720        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 46  | 32.490        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 47  | 22.320        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 48  | 33.300        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 49  | 39.420        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 50  | 29.468        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 51  | 34.200        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 52  | 0.720         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 53  | 43.290        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 54  | 28.260        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 55  | 1.350         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 56  | 32.580        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 58  | 0.270         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 59  | 24.030        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 60  | 39.870        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 61  | 24.930        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 62  | 11.120        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 63  | 46.644        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 64  | 48.302        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 65  | 42.834        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 66  | 2.430         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 67  | 2.610         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 68  | 38.758        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 69  | 43.165        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 70  | 32.580        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 71  | 38.880        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 72  | 71.925        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 73  | 43.650        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 74  | 37.337        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 75  | 0.450         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 76  | 0.720         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 77  | 0.270         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 78  | 2.562         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 79  | 15.120        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 80  | 0.360         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 81  | 40.950        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 82  | 1.980         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 83  | 1.391         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 84  | 1.710         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 85  | 1.800         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 86  | 89.053        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 87  | 127.394       | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 88  | 0.465         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 89  | 35.730        | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 90  | 2.160         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 91  | 1.350         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 93  | 1.620         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 94  | 1.080         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 95  | 2.610         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 96  | 0.900         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 97  | 0.810         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 98  | 0.360         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 101 | 0.900         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 102 | 2.430         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 103 | 0.360         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 104 | 1.800         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 105 | 1.620         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 106 | 0.540         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ PIV_xi REECA1 107 | 2.520         | (1-Volt_dip) * Kvi * ((SWQ_s1 * (Vsel_y -
+                   |               | s0_y * SWV_s0)) - 0.0 - 2 * (PIV_ys -    
+                   |               | PIV_y))                                  
+ dg HYGOV 392      | -0.001        | gtpos + gr * LG_y - dg                   
+ vl EXST1 4        | -0.045        | HLI_zi*vi + HLI_zu*VIMAX + HLI_zl*VIMIN -
+                   |               | vl                                       
+ vl EXST1 104      | -0.011        | HLI_zi*vi + HLI_zu*VIMAX + HLI_zl*VIMIN -
+                   |               | vl                                       
+ vout ESST4B 206   | -85.952       | ue * VB_y * PI2_y - vout                 
+ vout ESST4B 209   | -112.702      | ue * VB_y * PI2_y - vout                 
+ vout ESST1A 408   | -1.997        | ue * vol_y  - vout                       
+ vout ESST1A 409   | -2.741        | ue * vol_y  - vout                       
+ vout ESST1A 410   | -2.280        | ue * vol_y  - vout                       
+ vout ESST1A 412   | -2.090        | ue * vol_y  - vout                       
+ vout ESST1A 413   | -2.177        | ue * vol_y  - vout                       
+ vout ESST1A 415   | -2.372        | ue * vol_y  - vout                       
+ vout ESST1A 416   | -2.228        | ue * vol_y  - vout                       
+ vout ESST1A 417   | -5.006        | ue * vol_y  - vout                       
+ vout ESST1A 418   | -3.116        | ue * vol_y  - vout                       
+ vout ESST1A 419   | -1.183        | ue * vol_y  - vout                       
+ vout ESST1A 420   | -5.050        | ue * vol_y  - vout                       
+ vout ESST1A 421   | -2.381        | ue * vol_y  - vout                       
+ vout ESST1A 422   | -1.307        | ue * vol_y  - vout                       
+ vout ESST1A 423   | -2.928        | ue * vol_y  - vout                       
+ vout ESST1A 424   | -2.329        | ue * vol_y  - vout                       
+ vout ESST1A 425   | -2.211        | ue * vol_y  - vout                       
+ vout ESST1A 426   | -2.130        | ue * vol_y  - vout                       
+ vout ESST1A 427   | -4.799        | ue * vol_y  - vout                       
+ vout ESST1A 428   | -6.415        | ue * vol_y  - vout                       
+ vout ESST1A 431   | -2.286        | ue * vol_y  - vout                       
+ vout ESST1A 432   | -2.187        | ue * vol_y  - vout                       
+ vout ESST1A 434   | -3.014        | ue * vol_y  - vout                       
+ vout ESST1A 435   | -1.856        | ue * vol_y  - vout                       
+ LL_y ESST1A 408   | 14.531        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 409   | 19.548        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 410   | 19.040        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 412   | 15.496        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 413   | 25.834        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 415   | 28.280        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 416   | 29.806        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 417   | 8.906         | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 418   | 12.808        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 419   | 35.424        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 420   | 7.378         | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 421   | 27.916        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 422   | 37.850        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 423   | 23.965        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 424   | 26.877        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 425   | 15.532        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 426   | 16.777        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 427   | 9.025         | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 428   | 8.215         | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 431   | 30.186        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 432   | 23.252        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 434   | 17.448        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ LL_y ESST1A 435   | 22.747        | 1 * TC * (HVG1_y - LL_x) + 1 * LL_x * TB 
+                   |               | - LL_y * TB+ LL_LT_z1 * (LL_y - 1 *      
+                   |               | HVG1_y)                                  
+ vas ESST1A 428    | 0.500         | ue * (SWVOS_s2 * SG + LA_y - LR_y) - vas 
+ Iqcmd REGCA1 1    | -0.900        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 2    | -1.260        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 3    | -0.124        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 4    | -0.540        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 5    | -2.250        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 7    | -0.072        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 8    | -0.930        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 9    | -0.083        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 10   | -0.026        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 12   | -1.890        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 16   | -0.360        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 17   | -1.350        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 18   | -0.488        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 20   | -1.800        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 21   | -3.472        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 23   | -0.018        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 24   | -0.069        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 25   | -0.990        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 26   | -0.720        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 27   | -0.900        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 28   | -0.084        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 29   | -0.023        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 32   | -0.450        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 33   | -0.133        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 34   | -0.793        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 35   | -1.350        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 36   | -1.800        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 37   | -1.080        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 41   | -0.900        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 42   | -1.170        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 50   | -0.035        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 52   | -1.530        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 55   | -0.270        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 58   | -0.900        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 62   | -0.025        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 63   | -0.018        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 64   | -0.050        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 65   | -0.084        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 66   | -1.350        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 67   | -2.160        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 68   | -0.228        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 69   | -0.629        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 72   | -0.777        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 74   | -0.512        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 75   | -1.440        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 76   | -2.250        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 77   | -1.890        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 78   | -0.539        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 80   | -0.540        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 82   | -1.440        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 83   | -6.956        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 84   | -2.340        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 85   | -1.890        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 86   | -0.666        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 87   | -1.167        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 88   | -6.273        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 90   | -1.350        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 91   | -0.900        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 93   | -1.620        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 94   | -1.440        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 95   | -0.900        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 96   | -1.170        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 97   | -1.710        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 98   | -1.260        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 101  | -1.440        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 102  | -1.350        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 103  | -1.260        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 104  | -1.350        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 105  | -0.810        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 106  | -1.260        | Iqcmd0 - Iqcmd                           
+ Iqcmd REGCA1 107  | -0.540        | Iqcmd0 - Iqcmd                           
+ Qe REGCA1 32      | 0.014         | Iqout_y * v - Qe                         
+ Qe REGCA1 83      | 0.883         | Iqout_y * v - Qe                         
+ Qerr REECA1 90    | 0.033         | (PFsel*PFlim_zi + QMin*PFlim_zl +        
+                   |               | QMax*PFlim_zu) - Qe - Qerr               
+ Ipmax REECA1 1    | 0.007         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 2    | -0.531        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 3    | 0.006         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 4    | -0.154        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 5    | -0.624        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 7    | 0.001         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 8    | 0.101         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 9    | 0.002         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 10   | 0.000         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 12   | -0.917        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 16   | -0.025        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 17   | -0.642        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 18   | 0.051         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 20   | -1.169        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 21   | -1.123        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 23   | 0.000         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 24   | 0.002         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 25   | -0.179        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 26   | -0.092        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 27   | -0.426        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 28   | 0.002         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 29   | 0.000         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 32   | -0.074        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 33   | 0.004         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 34   | 0.113         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 35   | -0.468        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 36   | -0.585        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 37   | -0.241        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 41   | -0.229        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 42   | -1.738        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 50   | 0.000         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 52   | -0.284        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 55   | -0.000        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 58   | -0.192        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 62   | 0.000         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 63   | 0.000         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 64   | 0.001         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 65   | 0.002         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 66   | -0.613        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 67   | -0.904        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 68   | 0.012         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 69   | 0.103         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 72   | 0.230         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 74   | 0.042         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 75   | -0.529        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 76   | -1.533        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 77   | -0.818        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 78   | 0.034         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 80   | -0.500        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 82   | -1.320        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 83   | -0.690        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 84   | -1.842        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 85   | -0.913        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 86   | 0.097         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 87   | 0.200         | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 88   | -2.111        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 90   | -0.010        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 91   | -0.461        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 93   | -0.076        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 94   | -0.206        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 95   | -0.611        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 96   | -0.603        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 97   | -0.152        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 98   | -0.151        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 101  | -0.369        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 102  | -0.429        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 103  | -0.424        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 104  | -0.427        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 105  | -0.829        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 106  | -0.683        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Ipmax REECA1 107  | -0.122        | ((1-fThld2) * (SWPQ_s0*sqrt(Ipmax2sq) +  
+                   |               | SWPQ_s1*(zVDL2*(VDL2c*VDL2_y +           
+                   |               | (1-VDL2c)*Imaxr) + 1e8*(1-zVDL2)))) +    
+                   |               | (fThld2 * Ipmaxh) - Ipmax                
+ Iqmax REECA1 1    | -0.423        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 2    | -1.196        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 4    | -0.516        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 5    | -1.896        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 6    | -0.035        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 12   | -1.864        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 16   | -0.335        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 17   | -1.701        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 19   | -0.526        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 20   | -1.848        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 21   | -2.518        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 25   | -0.860        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 26   | -0.653        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 27   | -1.093        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 32   | -0.281        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 35   | -2.131        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 36   | -1.789        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 37   | -1.104        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 38   | -0.037        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 39   | -0.259        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 40   | -0.176        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 41   | -1.246        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 42   | -7.700        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 43   | -0.319        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 44   | -0.219        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 45   | -0.203        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 46   | -0.124        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 47   | -0.131        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 48   | -0.181        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 49   | -0.138        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 51   | -0.347        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 52   | -1.228        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 53   | -0.001        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 54   | -0.261        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 55   | -0.137        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 56   | -0.017        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 58   | -1.095        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 59   | -0.168        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 60   | -0.219        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 61   | -0.140        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 66   | -1.277        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 67   | -2.177        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 70   | -0.269        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 71   | -0.611        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 73   | -0.150        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 75   | -1.652        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 76   | -2.588        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 77   | -2.652        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 78   | -0.074        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 79   | -0.070        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 80   | -2.377        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 81   | -1.377        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 82   | -2.740        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 83   | -4.637        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 84   | -2.004        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 85   | -1.684        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 88   | -5.263        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 89   | -0.659        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 90   | -1.388        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 91   | -0.980        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 93   | -1.801        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 94   | -1.507        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 95   | -1.073        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 96   | -1.218        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 97   | -1.746        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 98   | -1.299        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 101  | -1.683        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 102  | -1.455        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 103  | -1.382        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 104  | -1.464        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 105  | -1.115        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 106  | -1.329        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+ Iqmax REECA1 107  | -0.658        | (SWPQ_s0*(zVDL1*(VDL1c*VDL1_y +          
+                   |               | (1-VDL1c)*Imaxr) + 1e8*(1-zVDL1)) +      
+                   |               | SWPQ_s1*sqrt(Iqmax2sq)) - Iqmax          
+
+
+** Initialization FAILED **
+For detailed debugging:
+   andes -v 10 run -r tds --init series24_case1_matched_csv_package/andes/input/activsg2000_from_complete_csv.xlsx
+loaded True
+counts 2000 544 435 107 435 435 107 107
+pflow True True 3
+tds_init True ndarray

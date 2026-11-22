@@ -1,0 +1,103 @@
+Models not yet supported: PSS2A
+Data file likely contains references to unsupported models.
+No RenGovernor device found matching ['ree'] = [['REECA1_3'], ['REECA1_6'], ['REECA1_7'], ['REECA1_8'], ['REECA1_9'], ['REECA1_10'], ['REECA1_11'], ['REECA1_13'], ['REECA1_18'], ['REECA1_19'], ['REECA1_22'], ['REECA1_23'], ['REECA1_24'], ['REECA1_28'], ['REECA1_29'], ['REECA1_30'], ['REECA1_31'], ['REECA1_33'], ['REECA1_34'], ['REECA1_38'], ['REECA1_39'], ['REECA1_40'], ['REECA1_43'], ['REECA1_44'], ['REECA1_45'], ['REECA1_46'], ['REECA1_47'], ['REECA1_48'], ['REECA1_49'], ['REECA1_50'], ['REECA1_51'], ['REECA1_53'], ['REECA1_54'], ['REECA1_56'], ['REECA1_57'], ['REECA1_59'], ['REECA1_60'], ['REECA1_61'], ['REECA1_62'], ['REECA1_63'], ['REECA1_64'], ['REECA1_65'], ['REECA1_68'], ['REECA1_69'], ['REECA1_70'], ['REECA1_71'], ['REECA1_72'], ['REECA1_73'], ['REECA1_74'], ['REECA1_79'], ['REECA1_81'], ['REECA1_86'], ['REECA1_87'], ['REECA1_89']]
+Error parsing addfile "series24_case1_matched_csv_package/andes/input/activsg2000_from_dynamic_csv.dyr" with <psse> parser.
+[
+  {
+    "source_model": "ESST1A",
+    "records": 28,
+    "recognized": true,
+    "destination": "ESST1A"
+  },
+  {
+    "source_model": "ESST4B",
+    "records": 265,
+    "recognized": true,
+    "destination": "ESST4B"
+  },
+  {
+    "source_model": "EXST1",
+    "records": 126,
+    "recognized": true,
+    "destination": "EXST1"
+  },
+  {
+    "source_model": "GENROU",
+    "records": 410,
+    "recognized": true,
+    "destination": "GENROU"
+  },
+  {
+    "source_model": "GENSAL",
+    "records": 25,
+    "recognized": true,
+    "destination": "GENROU"
+  },
+  {
+    "source_model": "GGOV1",
+    "records": 367,
+    "recognized": true,
+    "destination": "TGOV1"
+  },
+  {
+    "source_model": "HYGOV",
+    "records": 25,
+    "recognized": true,
+    "destination": "HYGOV"
+  },
+  {
+    "source_model": "IEEEG1",
+    "records": 43,
+    "recognized": true,
+    "destination": "IEEEG1"
+  },
+  {
+    "source_model": "IEEET1",
+    "records": 16,
+    "recognized": true,
+    "destination": "IEEET1"
+  },
+  {
+    "source_model": "PSS2A",
+    "records": 435,
+    "recognized": false,
+    "destination": ""
+  },
+  {
+    "source_model": "REECA1",
+    "records": 107,
+    "recognized": true,
+    "destination": "REECA1"
+  },
+  {
+    "source_model": "REGCA1",
+    "records": 107,
+    "recognized": true,
+    "destination": "REGCA1"
+  },
+  {
+    "source_model": "REPCA1",
+    "records": 107,
+    "recognized": true,
+    "destination": "REPCA1"
+  },
+  {
+    "source_model": "WTARA1",
+    "records": 54,
+    "recognized": true,
+    "destination": "WTARA1"
+  },
+  {
+    "source_model": "WTPTA1",
+    "records": 54,
+    "recognized": true,
+    "destination": "WTPTA1"
+  },
+  {
+    "source_model": "WTTQA1",
+    "records": 54,
+    "recognized": true,
+    "destination": "WTTQA1"
+  }
+]
+system_none True

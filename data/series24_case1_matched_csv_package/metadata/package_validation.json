@@ -1,0 +1,16 @@
+{
+  "manifest_files_verified": 15,
+  "manifest_errors": [],
+  "source_case_consistent": true,
+  "dynamic_model_count": 2223,
+  "dynamic_model_keys_unique": true,
+  "dynamic_models_join_static_generators": true,
+  "legacy_columns_present": false,
+  "dyr_parameter_model_coverage": true,
+  "dyr_parameter_counts_match": true,
+  "source_dyr_records": 2223,
+  "reconstructed_dyr_records": 2223,
+  "semantic_dyr_round_trip_match": true,
+  "max_numeric_round_trip_difference": 0.0,
+  "all_checks_pass": true
+}

@@ -1,0 +1,20 @@
+{
+  "static": {
+    "buses": 2000,
+    "generators": 544,
+    "branches": 3220,
+    "loads": 1125,
+    "fixed_shunts": 149,
+    "areas": 8,
+    "zones": 28,
+    "substations": 1250,
+    "interfaces": 0
+  },
+  "dynamic": {
+    "dyr_models": 2223,
+    "dynamic_parameters": 154266,
+    "dynamic_auxiliary_fields": 214628,
+    "unmatched_dyd_or_aux_records": 364,
+    "unique_dyr_model_types": 16
+  }
+}
