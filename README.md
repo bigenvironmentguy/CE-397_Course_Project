@@ -50,15 +50,17 @@ python source/inject_demo_page.py
 npm run dev
 ```
 
-## Invite two editors (this project only)
+## Live demo + auto-deploy
 
-Push lives in the private mirror `bigenvironmentguy/CE-397_Course_Project` (or
-set `DEMO_REPO`). Invite GitHub usernames:
+- **Live map:** https://lucasruda.works/ce397-demo/
+- **Editor claim page:** https://lucasruda.works/ce397-invite/
+- Push to `main` on `bigenvironmentguy/CE-397_Course_Project` triggers an automatic
+  rebuild on this server (GitHub webhook → `tools/deploy_demo.sh`).
+
+Allowed editor emails are listed in `tools/pending_editors.json`. They open the
+claim page, enter their GitHub username, accept GitHub’s invite email, then push
+to `main` to update the live demo.
 
 ```bash
-./tools/invite_editors.sh teammate1 teammate2
+./tools/invite_editors.sh githubuser1 githubuser2   # optional direct invite
 ```
-
-To invite by **email**, open
-https://github.com/bigenvironmentguy/CE-397_Course_Project/settings/access
-→ **Add people** and paste their emails. Collaborators only get this repo.

@@ -2,6 +2,8 @@ node_modules/
 .DS_Store
 __pycache__/
 data/raw/Time_Series/
+.deploy_webhook_secret
+output/deploy.log
 
 # Over GitHub 100 MB limit — download from TAMU ACTIVSg2000 page if needed
 *.tsb
