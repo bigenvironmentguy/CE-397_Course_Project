@@ -95,3 +95,29 @@ export const OUTAGE_COLORS = {
     light: { top10: "#b2182b", top50: "#ef8a00", top200: "#f6c85f", other: "#b8b8b3" },
     dark: { top10: "#ef6a67", top50: "#f3a642", top200: "#f6d47a", other: "#777773" },
 };
+
+// Line loading (% of rating) and nodal price ($/MWh) for the market-replay views.
+export const LOADING_COLORS = {
+    light: { low: "#2c7bb6", mid: "#fdae61", high: "#d7191c", offline: "#b8b8b3" },
+    dark: { low: "#abd9e9", mid: "#fdae61", high: "#d7191c", offline: "#777773" },
+};
+
+export const PRICE_COLORS = {
+    light: { low: "#1a9641", mid: "#ffffbf", high: "#d7191c", missing: "#b8b8b3" },
+    dark: { low: "#a6d96a", mid: "#ffffbf", high: "#d7191c", missing: "#777773" },
+};
+
+export function loadingColor(theme, loadingPct) {
+    if (loadingPct == null) return LOADING_COLORS[theme].offline;
+    if (loadingPct >= 100) return LOADING_COLORS[theme].high;
+    if (loadingPct >= 70) return LOADING_COLORS[theme].mid;
+    return LOADING_COLORS[theme].low;
+}
+
+export function priceColor(theme, price, minPrice, maxPrice) {
+    if (price == null || maxPrice <= minPrice) return PRICE_COLORS[theme].missing;
+    const t = Math.max(0, Math.min(1, (price - minPrice) / (maxPrice - minPrice)));
+    if (t < 0.5) return PRICE_COLORS[theme].low;
+    if (t < 0.75) return PRICE_COLORS[theme].mid;
+    return PRICE_COLORS[theme].high;
+}

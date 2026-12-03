@@ -126,7 +126,10 @@ function ZoomToOutage({ corridors, selectedOutage }) {
 
 
 // SECTION 4 - THE MAP ------------------------------------------------------------------------
-export default function GridMap({ mapData, theme, colorBy, showGenerators, selectedFlowgate, selectedOutage }) {
+export default function GridMap({
+    mapData, theme, colorBy, showGenerators, selectedFlowgate, selectedOutage,
+    hourLoading, hourLmps, priceRange, hour,
+}) {
     /*
     What:   Draws the base map and, when there is data, the grid's layers on top of it.
     Input:  as listed in the header
@@ -142,7 +145,7 @@ export default function GridMap({ mapData, theme, colorBy, showGenerators, selec
     // the flowgate; both layers then redraw everything, lines first, so the dots stay on top.
     let gridLayers = null;
     if (mapData !== null) {
-        const redrawKey = `${colorBy} ${selectedFlowgate} ${selectedOutage}`;
+        const redrawKey = `${colorBy} ${selectedFlowgate} ${selectedOutage} ${hour}`;
 
         // Generators are hidden while the map is colored by area: their colors would mix with the areas'
         let generatorLayer = null;
@@ -156,8 +159,10 @@ export default function GridMap({ mapData, theme, colorBy, showGenerators, selec
             <>
                 <CorridorLayer corridors={mapData.corridors} theme={theme} colorBy={colorBy}
                                selectedFlowgate={selectedFlowgate} selectedOutage={selectedOutage}
+                               hourLoading={hourLoading}
                                redrawKey={redrawKey} onOpenPopup={setPopup} />
                 <SubstationLayer substations={mapData.substations} theme={theme} colorBy={colorBy}
+                                 hourLmps={hourLmps} priceRange={priceRange || { min: 0, max: 1 }}
                                  redrawKey={redrawKey} onOpenPopup={setPopup} />
                 {generatorLayer}
                 <NameLabels substations={mapData.substations} />

@@ -58,6 +58,23 @@ async function loadMapData() {
     return null;
 }
 
+async function loadDemoPack() {
+    const tag = document.getElementById("demo-data");
+    if (tag && tag.textContent.trim() && tag.textContent.trim() !== "null") {
+        console.log("demo_pack: data inlined in the page");
+        return JSON.parse(tag.textContent);
+    }
+    if (import.meta.env.DEV) {
+        const response = await fetch("/demo_pack.json");
+        if (response.ok) {
+            console.log("demo_pack: data from demo_pack.json (dev mode)");
+            return await response.json();
+        }
+    }
+    console.log("demo_pack: missing; run python source/build_demo_pack.py");
+    return null;
+}
+
 
 
 
@@ -72,11 +89,11 @@ async function start() {
     */
 
     // Step 1: Wait for the data (null is fine: Page shows a "no data" note)
-    const mapData = await loadMapData();
+    const [mapData, demoPack] = await Promise.all([loadMapData(), loadDemoPack()]);
 
     // Step 2: Draw <Page> into #root (from here on React redraws whatever changes)
     const root = createRoot(document.getElementById("root"));
-    root.render(<Page mapData={mapData} />);
+    root.render(<Page mapData={mapData} demoPack={demoPack} />);
 }
 
 

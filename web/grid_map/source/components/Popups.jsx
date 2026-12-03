@@ -70,7 +70,7 @@ function PopupTable({ title, columns, rows }) {
 
 
 // SECTION 2 - A SUBSTATION --------------------------------------------------------------------
-export function SubstationPopup({ substation }) {
+export function SubstationPopup({ substation, lmp = null }) {
     /*
     What:   The popup of one substation: where it is, its voltages, and what is inside it.
     Input:  substation  one entry of MAP_DATA.substations
@@ -123,6 +123,9 @@ export function SubstationPopup({ substation }) {
             {substation.is_study_bus ? <p className="popup-line popup-tie">Study injection / data-center bus</p> : null}
             <p className="popup-line">Substation {substation.id} · {substation.area} area · {substation.zone} zone</p>
             <p className="popup-line">{formatKv(substation.voltages_kv)}</p>
+            {lmp != null ? (
+                <p className="popup-line popup-tie">Selected-hour LMP: ${formatNumber(lmp, 2)}/MWh</p>
+            ) : null}
             <PopupTable title={`Buses (${busRows.length})`} columns={["Bus", "Name", "kV"]} rows={busRows} />
             {transformerTable}
             {unitTable}
@@ -135,7 +138,7 @@ export function SubstationPopup({ substation }) {
 
 
 // SECTION 3 - A CORRIDOR ----------------------------------------------------------------------
-export function CorridorPopup({ corridor }) {
+export function CorridorPopup({ corridor, loadingPct = null }) {
     /*
     What:   The popup of one corridor: its two ends, its total rating, and one row per circuit.
     Input:  corridor  one entry of MAP_DATA.corridors
@@ -179,6 +182,9 @@ export function CorridorPopup({ corridor }) {
             <p className="popup-line">
                 {corridor.circuit_count} {circuitWord} · {formatKv(corridor.voltages_kv)} · {formatNumber(corridor.total_rating_mw)} MW in total
             </p>
+            {loadingPct != null ? (
+                <p className="popup-line popup-tie">Selected-hour loading: {formatNumber(loadingPct, 1)}%</p>
+            ) : null}
             {tieLine}
             <PopupTable title="Circuits" columns={["Name", "kV", "Type", "Rating MW", "Reactance pu"]} rows={circuitRows} />
             <PopupTable title="Peak-hour simulation" columns={["ID", "Flow MW", "Loading", "PTDF", "Outage rank", "Post-outage max"]} rows={simulationRows} />

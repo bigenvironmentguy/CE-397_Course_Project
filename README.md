@@ -32,3 +32,33 @@ python source/grid_map.py
 The rebuilt map has Voltage, Area, Shift factor (PTDF), and Outage consequence
 (LODF rank) views. Its reference-hub panel lists the top screened outages and
 distinguishes an optimal reoptimization from an infeasible OPF.
+
+## Interactive market-replay demo
+
+The map can replay precomputed 24-hour OPF runs: pick a scenario/contingency,
+scrub the hour (or press Play), and color lines by **loading** or substations by
+**LMP**.
+
+```bash
+# After simulation CSVs exist under ERCOT-24h-Optimization/
+python source/build_demo_pack.py
+npm ci
+npm run build
+python source/inject_demo_page.py
+# Open output/grid_map.html
+# Or live-reload while editing the UI:
+npm run dev
+```
+
+## Invite two editors (this project only)
+
+Push lives in the private mirror `bigenvironmentguy/CE-397_Course_Project` (or
+set `DEMO_REPO`). Invite GitHub usernames:
+
+```bash
+./tools/invite_editors.sh teammate1 teammate2
+```
+
+To invite by **email**, open
+https://github.com/bigenvironmentguy/CE-397_Course_Project/settings/access
+→ **Add people** and paste their emails. Collaborators only get this repo.

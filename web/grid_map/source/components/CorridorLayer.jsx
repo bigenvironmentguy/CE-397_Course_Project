@@ -27,7 +27,7 @@ CorridorLayer(...)                    Section 3: drawn by GridMap.jsx
 
 import { useMemo } from "react";                                    // remember the lines between redraws
 import { Polyline } from "react-leaflet";                           // one line on the map
-import { VOLTAGE_CLASSES, VOLTAGE_COLORS, MAP_COLORS, SHIFT_COLORS, OUTAGE_COLORS } from "../colors.js";
+import { VOLTAGE_CLASSES, VOLTAGE_COLORS, MAP_COLORS, SHIFT_COLORS, OUTAGE_COLORS, loadingColor } from "../colors.js";
 import { lineWidth, largestValue } from "../sizes.js";
 import { CorridorPopup } from "./Popups.jsx";
 
@@ -36,7 +36,7 @@ import { CorridorPopup } from "./Popups.jsx";
 
 
 // SECTION 1 - THE LOOK OF ONE CORRIDOR --------------------------------------------------------
-function corridorStyle(corridor, largestRatingMw, theme, colorBy, selectedFlowgate, selectedOutage) {
+function corridorStyle(corridor, largestRatingMw, theme, colorBy, selectedFlowgate, selectedOutage, loadingPct) {
     /*
     What:   Decides the color, width and see-through level of one corridor.
     Input:  corridor          one entry of MAP_DATA.corridors
@@ -81,6 +81,15 @@ function corridorStyle(corridor, largestRatingMw, theme, colorBy, selectedFlowga
         weight = rank !== null && rank <= 10 ? weight + 2 : weight;
     }
 
+    if (colorBy === "loading") {
+        color = loadingColor(theme, loadingPct);
+        weight = 1.5 + 4 * Math.min((loadingPct || 0) / 100, 1.25);
+        if ((loadingPct || 0) >= 100) {
+            weight = weight + 1.5;
+            isHighlighted = true;
+        }
+    }
+
     // Step 3: A flowgate is selected: its ties stand out, every other line fades
     if (selectedFlowgate !== null) {
         if (corridor.flowgate_name === selectedFlowgate) {
@@ -114,7 +123,7 @@ function corridorStyle(corridor, largestRatingMw, theme, colorBy, selectedFlowga
 
 
 // SECTION 2 - ALL THE LINES -------------------------------------------------------------------
-function buildCorridorLines(corridors, theme, colorBy, selectedFlowgate, selectedOutage, redrawKey, onOpenPopup) {
+function buildCorridorLines(corridors, theme, colorBy, selectedFlowgate, selectedOutage, hourLoading, redrawKey, onOpenPopup) {
     /*
     What:   Builds the 1,890 map lines, in drawing order, and prints how many were drawn.
     Input:  as received by CorridorLayer (see the header)
@@ -126,8 +135,13 @@ function buildCorridorLines(corridors, theme, colorBy, selectedFlowgate, selecte
 
     // Step 1: What a click does: find the clicked corridor by its number, open its popup
     function handleCorridorClick(event) {
-        const corridor = corridors[event.target.options.corridorNumber];
-        onOpenPopup({ position: event.latlng, content: <CorridorPopup corridor={corridor} /> });
+        const corridorNumber = event.target.options.corridorNumber;
+        const corridor = corridors[corridorNumber];
+        const loadingPct = hourLoading ? hourLoading[corridorNumber] : null;
+        onOpenPopup({
+            position: event.latlng,
+            content: <CorridorPopup corridor={corridor} loadingPct={loadingPct} />,
+        });
     }
 
     // Step 2: The largest rating, so the widest line is 6 px
@@ -149,7 +163,10 @@ function buildCorridorLines(corridors, theme, colorBy, selectedFlowgate, selecte
             // The key names the line for React. It ends with redrawKey (see GridMap.jsx), so when the
             // view changes every line is removed and added again, and Leaflet paints them in this
             // list's order (an existing line would otherwise keep its old place in the stack)
-            const style = corridorStyle(corridor, largestRatingMw, theme, colorBy, selectedFlowgate, selectedOutage);
+            const loadingPct = hourLoading ? hourLoading[corridorNumber] : null;
+            const style = corridorStyle(
+                corridor, largestRatingMw, theme, colorBy, selectedFlowgate, selectedOutage, loadingPct
+            );
             const key = `${corridor.from_substation}-${corridor.to_substation} ${redrawKey}`;
 
             const line = (
@@ -188,7 +205,9 @@ function buildCorridorLines(corridors, theme, colorBy, selectedFlowgate, selecte
 
 
 // SECTION 3 - THE LAYER -----------------------------------------------------------------------
-export default function CorridorLayer({ corridors, theme, colorBy, selectedFlowgate, selectedOutage, redrawKey, onOpenPopup }) {
+export default function CorridorLayer({
+    corridors, theme, colorBy, selectedFlowgate, selectedOutage, hourLoading, redrawKey, onOpenPopup,
+}) {
     /*
     What:   Draws the corridors on the map.
     Input:  as listed in the header
@@ -199,9 +218,11 @@ export default function CorridorLayer({ corridors, theme, colorBy, selectedFlowg
 
     const lines = useMemo(
         function buildLines() {
-            return buildCorridorLines(corridors, theme, colorBy, selectedFlowgate, selectedOutage, redrawKey, onOpenPopup);
+            return buildCorridorLines(
+                corridors, theme, colorBy, selectedFlowgate, selectedOutage, hourLoading, redrawKey, onOpenPopup
+            );
         },
-        [corridors, theme, colorBy, selectedFlowgate, selectedOutage, redrawKey, onOpenPopup]
+        [corridors, theme, colorBy, selectedFlowgate, selectedOutage, hourLoading, redrawKey, onOpenPopup]
     );
 
     return <>{lines}</>;

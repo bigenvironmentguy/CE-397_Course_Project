@@ -33,6 +33,7 @@ import { barPercent, largestValue } from "../sizes.js";
 import { formatNumber } from "../format.js";
 import Legend from "./Legend.jsx";
 import FlowgateTable from "./FlowgateTable.jsx";
+import DemoControls from "./DemoControls.jsx";
 
 
 
@@ -70,6 +71,14 @@ function ViewSwitches({ colorBy, onChangeColorBy, showGenerators, onToggleGenera
             <label>
                 <input type="radio" name="color-by" value="outage" checked={colorBy === "outage"}
                        onChange={handleColorChange} /> Outage consequence (LODF rank)
+            </label>
+            <label>
+                <input type="radio" name="color-by" value="loading" checked={colorBy === "loading"}
+                       onChange={handleColorChange} /> Line loading (selected hour)
+            </label>
+            <label>
+                <input type="radio" name="color-by" value="price" checked={colorBy === "price"}
+                       onChange={handleColorChange} /> Nodal price / LMP (selected hour)
             </label>
             <label className="view-switches-generators">
                 <input type="checkbox" checked={showGenerators} onChange={onToggleGenerators}
@@ -197,8 +206,11 @@ function CapacityBars({ capacities, labels, colors }) {
 
 
 // SECTION 4 - THE PANEL -----------------------------------------------------------------------
-export default function SidePanel({ mapData, theme, colorBy, onChangeColorBy, showGenerators, onToggleGenerators,
-                                    selectedFlowgate, onSelectFlowgate, selectedOutage, onSelectOutage }) {
+export default function SidePanel({
+    mapData, demoPack, theme, colorBy, onChangeColorBy, showGenerators, onToggleGenerators,
+    selectedFlowgate, onSelectFlowgate, selectedOutage, onSelectOutage,
+    scenarioId, onChangeScenario, hour, onChangeHour, playing, onTogglePlaying,
+}) {
     /*
     What:   Puts the panel's parts together, top to bottom.
     Input:  as listed in the header
@@ -237,6 +249,16 @@ export default function SidePanel({ mapData, theme, colorBy, onChangeColorBy, sh
     // Step 4: The panel, top to bottom
     return (
         <>
+            <DemoControls
+                demoPack={demoPack}
+                scenarioId={scenarioId}
+                onChangeScenario={onChangeScenario}
+                hour={hour}
+                onChangeHour={onChangeHour}
+                playing={playing}
+                onTogglePlaying={onTogglePlaying}
+            />
+
             <section className="panel-section">
                 <ViewSwitches colorBy={colorBy} onChangeColorBy={onChangeColorBy}
                               showGenerators={showGenerators} onToggleGenerators={onToggleGenerators} />

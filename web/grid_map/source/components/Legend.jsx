@@ -23,7 +23,7 @@ Legend(...)                           Section 3: drawn by SidePanel.jsx
 └── FuelSymbol({ fuel, theme })       Section 2
 */
 
-import { VOLTAGE_CLASSES, VOLTAGE_COLORS, AREA_COLORS, FUELS, FUEL_FAMILY_COLORS, MAP_COLORS, SHIFT_COLORS, OUTAGE_COLORS } from "../colors.js";
+import { VOLTAGE_CLASSES, VOLTAGE_COLORS, AREA_COLORS, FUELS, FUEL_FAMILY_COLORS, MAP_COLORS, SHIFT_COLORS, OUTAGE_COLORS, LOADING_COLORS, PRICE_COLORS } from "../colors.js";
 import { SHAPE_PATHS, OUTLINE_WIDTH_PX } from "../shapes.js";
 import { lineWidth } from "../sizes.js";
 import { formatNumber } from "../format.js";
@@ -166,6 +166,30 @@ export default function Legend({ theme, colorBy, showGenerators, largestRatingMw
         }
     }
 
+    if (colorBy === "loading") {
+        const entries = [
+            [LOADING_COLORS[theme].low, "Loading under 70%"],
+            [LOADING_COLORS[theme].mid, "Loading 70–100%"],
+            [LOADING_COLORS[theme].high, "At or over rating (≥ 100%)"],
+            [LOADING_COLORS[theme].offline, "No flow in selected hour"],
+        ];
+        for (const [color, label] of entries) {
+            colorRows.push(<LegendRow key={label} label={label} symbol={<span className="legend-line" style={{ background: color, height: "4px" }} />} />);
+        }
+    }
+
+    if (colorBy === "price") {
+        const entries = [
+            [PRICE_COLORS[theme].low, "Lower LMP"],
+            [PRICE_COLORS[theme].mid, "Mid LMP"],
+            [PRICE_COLORS[theme].high, "Higher LMP"],
+            [PRICE_COLORS[theme].missing, "No price for this substation"],
+        ];
+        for (const [color, label] of entries) {
+            colorRows.push(<LegendRow key={label} label={label} symbol={<span className="legend-dot" style={{ background: color }} />} />);
+        }
+    }
+
     // Step 3: Generators (only drawn with voltage coloring)
     let generatorPart = null;
     if (showGenerators && colorBy === "voltage") {
@@ -195,6 +219,8 @@ export default function Legend({ theme, colorBy, showGenerators, largestRatingMw
     }
     if (colorBy === "shift") colorTitle = "Line shift factors (PTDF)";
     if (colorBy === "outage") colorTitle = "Line-outage consequence screen";
+    if (colorBy === "loading") colorTitle = "Line loading in selected hour";
+    if (colorBy === "price") colorTitle = "Nodal prices (LMP) in selected hour";
 
     return (
         <>
