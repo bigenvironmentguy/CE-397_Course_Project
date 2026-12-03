@@ -1,0 +1,54 @@
+{
+  "scenario": "peak_pickup_150",
+  "description": "150 MW facility connects at system-peak hour 17 and remains online",
+  "model_resolution": "24 independent hourly lossless DC-OPF snapshots",
+  "dynamic_simulation": false,
+  "connection_bus": {
+    "bus_number": 5385,
+    "bus_name": "DALLAS 3 1",
+    "base_voltage_kv": 161.0,
+    "area": "North Centra",
+    "latitude": 32.710306,
+    "longitude": -96.678549,
+    "unscaled_base_load_mw": 240.97
+  },
+  "data_center": {
+    "mode": "pickup",
+    "capacity_mw": 150.0,
+    "pickup_hour": 17,
+    "hourly_load_mw": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      150.0,
+      150.0,
+      150.0,
+      150.0,
+      150.0,
+      150.0,
+      150.0,
+      150.0
+    ]
+  },
+  "generator_outages": [],
+  "profile_source": {
+    "dataset": "Frontier HPC & Facility Data",
+    "source_day": "2023-07-12",
+    "aggregation": "mean of six measured 10-minute total-facility-power readings per hour",
+    "doi": "https://doi.org/10.6084/m9.figshare.24391240.v4",
+    "license": "CC BY 4.0"
+  }
+}

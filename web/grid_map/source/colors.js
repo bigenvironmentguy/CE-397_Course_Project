@@ -85,3 +85,13 @@ export const MAP_COLORS = {
     light: { ink: "#1f2328", quietLine: "#a3a29d", markerRing: "#ffffff" },
     dark: { ink: "#f0efec", quietLine: "#7d7c78", markerRing: "#1f1f1f" },
 };
+
+export const SHIFT_COLORS = {
+    light: { strongNegative: "#2166ac", negative: "#67a9cf", neutral: "#b8b8b3", positive: "#ef8a62", strongPositive: "#b2182b" },
+    dark: { strongNegative: "#4393c3", negative: "#92c5de", neutral: "#777773", positive: "#f4a582", strongPositive: "#d6604d" },
+};
+
+export const OUTAGE_COLORS = {
+    light: { top10: "#b2182b", top50: "#ef8a00", top200: "#f6c85f", other: "#b8b8b3" },
+    dark: { top10: "#ef6a67", top50: "#f3a642", top200: "#f6d47a", other: "#777773" },
+};

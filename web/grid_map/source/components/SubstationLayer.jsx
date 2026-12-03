@@ -62,6 +62,9 @@ function buildSubstationDots(substations, theme, colorBy, redrawKey, onOpenPopup
         if (colorBy === "area") {
             fillColor = AREA_COLORS[theme][substation.area];
         }
+        if (colorBy === "shift" || colorBy === "outage") {
+            fillColor = MAP_COLORS[theme].quietLine;
+        }
 
         // The ring: dark and thicker when a transformer is inside
         let ringColor = MAP_COLORS[theme].markerRing;
@@ -71,12 +74,24 @@ function buildSubstationDots(substations, theme, colorBy, redrawKey, onOpenPopup
             ringWidth = 1.5;
             ringedCount = ringedCount + 1;
         }
+        let radius = DOT_RADIUS_PX;
+        if (substation.is_reference_hub) {
+            fillColor = "#7b3294";
+            ringColor = MAP_COLORS[theme].ink;
+            ringWidth = 3;
+            radius = 8;
+        } else if (substation.is_study_bus) {
+            fillColor = "#008837";
+            ringColor = MAP_COLORS[theme].ink;
+            ringWidth = 2.5;
+            radius = 7;
+        }
 
         dots.push(
             <CircleMarker
                 key={`${substation.id} ${redrawKey}`}
                 center={[substation.latitude, substation.longitude]}
-                radius={DOT_RADIUS_PX}
+                radius={radius}
                 pathOptions={{ color: ringColor, weight: ringWidth, fillColor: fillColor, fillOpacity: 1 }}
                 substationNumber={substationNumber}
                 eventHandlers={{ click: handleSubstationClick }}

@@ -1,0 +1,12 @@
+{
+  "source": "/Users/lucasruda/Desktop/ERCOT PROJECT!/CE-397_Course_Project/ERCOT-24h-Optimization/Optimization.zip",
+  "ranking": "/Users/lucasruda/Desktop/ERCOT PROJECT!/CE-397_Course_Project/ERCOT-24h-Optimization/reference_hub_results/outage_ranking.csv",
+  "baseline_summary": "/Users/lucasruda/Desktop/ERCOT PROJECT!/CE-397_Course_Project/ERCOT-24h-Optimization/verify_normal/summary.csv",
+  "selection": "top non-islanding LODF screen ranks",
+  "outages_run": [
+    611,
+    2768,
+    467
+  ],
+  "interpretation": "Each outage is a separate 24-hour hourly DC-OPF compared with the same normal baseline."
+}

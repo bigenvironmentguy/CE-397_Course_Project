@@ -1,0 +1,26 @@
+{
+  "case_source": "/Users/lucasruda/Desktop/ERCOT PROJECT!/CE-397_Course_Project/ERCOT-24h-Optimization/Optimization.zip",
+  "baseline_branch_flows": "/Users/lucasruda/Desktop/ERCOT PROJECT!/CE-397_Course_Project/ERCOT-24h-Optimization/verify_normal/branch_flows_24h.csv",
+  "baseline_hour": 17,
+  "model": "lossless DC shift factors on the intact optimization topology",
+  "reference_hub": {
+    "bus_number": 7389,
+    "bus_name": "WILLIS 1 0",
+    "base_voltage_kv": 500.0,
+    "area": "Coast",
+    "selection": "BUS_TYPE 3 from the simulation CSV package"
+  },
+  "study_injection": {
+    "bus_number": 5385,
+    "bus_name": "DALLAS 3 1",
+    "base_voltage_kv": 161.0,
+    "area": "North Centra"
+  },
+  "transfer_definition": "+1 MW at bus 5385; -1 MW at reference hub 7389",
+  "ptdf_balance_error_mw": 2.4424906541753444e-14,
+  "lodf_direct_validation_branch_id": 611,
+  "lodf_direct_validation_max_error_mw": 1.4779288903810084e-11,
+  "active_branch_count": 3220,
+  "screened_line_count": 2359,
+  "islanding_line_count": 0
+}

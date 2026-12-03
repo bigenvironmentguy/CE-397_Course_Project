@@ -63,11 +63,54 @@ function ViewSwitches({ colorBy, onChangeColorBy, showGenerators, onToggleGenera
                 <input type="radio" name="color-by" value="area" checked={colorBy === "area"}
                        onChange={handleColorChange} /> Area (ties between areas in dark)
             </label>
+            <label>
+                <input type="radio" name="color-by" value="shift" checked={colorBy === "shift"}
+                       onChange={handleColorChange} /> Shift factor (PTDF)
+            </label>
+            <label>
+                <input type="radio" name="color-by" value="outage" checked={colorBy === "outage"}
+                       onChange={handleColorChange} /> Outage consequence (LODF rank)
+            </label>
             <label className="view-switches-generators">
                 <input type="checkbox" checked={showGenerators} onChange={onToggleGenerators}
-                       disabled={colorBy === "area"} /> Show generators
+                       disabled={colorBy !== "voltage"} /> Show generators
             </label>
         </fieldset>
+    );
+}
+
+
+function ReferenceHub({ data, selectedOutage, onSelectOutage }) {
+    const hub = data.reference_hub;
+    const study = data.study_injection;
+    const rows = data.top_outages.map((outage) => {
+        let validation = "not run";
+        if (outage.status === "optimal") {
+            validation = `optimal, +${formatNumber(outage.daily_cost_change_usd, 0)} USD/day`;
+        } else if (outage.status === "failed") {
+            validation = "infeasible in OPF";
+        }
+        return (
+            <tr key={outage.branch_id} className={selectedOutage === outage.branch_id ? "is-selected" : ""}>
+                <td className="number-cell">{outage.screen_rank}</td>
+                <td><button className="flowgate-button" onClick={() => onSelectOutage(outage.branch_id)}>
+                    {outage.branch_name}
+                </button></td>
+                <td className="number-cell">{formatNumber(outage.predicted_max_loading_pct, 1)}%</td>
+                <td>{validation}</td>
+            </tr>
+        );
+    });
+    return (
+        <>
+            <p className="panel-note"><strong>Hub:</strong> bus {hub.bus_number}, {hub.bus_name}, {hub.base_voltage_kv} kV ({hub.area}).</p>
+            <p className="panel-note"><strong>Study injection:</strong> bus {study.bus_number}, {study.bus_name}. PTDF is for +1 MW here and −1 MW at the hub.</p>
+            <p className="panel-note">LODF screening uses normal peak hour {data.baseline_hour}. Click an outage to locate its line.</p>
+            <table className="panel-table outage-table">
+                <thead><tr><th>Rank</th><th>Line</th><th>Pred. max</th><th>24h OPF</th></tr></thead>
+                <tbody>{rows}</tbody>
+            </table>
+        </>
     );
 }
 
@@ -155,7 +198,7 @@ function CapacityBars({ capacities, labels, colors }) {
 
 // SECTION 4 - THE PANEL -----------------------------------------------------------------------
 export default function SidePanel({ mapData, theme, colorBy, onChangeColorBy, showGenerators, onToggleGenerators,
-                                    selectedFlowgate, onSelectFlowgate }) {
+                                    selectedFlowgate, onSelectFlowgate, selectedOutage, onSelectOutage }) {
     /*
     What:   Puts the panel's parts together, top to bottom.
     Input:  as listed in the header
@@ -205,6 +248,14 @@ export default function SidePanel({ mapData, theme, colorBy, onChangeColorBy, sh
                         largestRatingMw={largestValue(mapData.corridors, "total_rating_mw")} />
             </section>
 
+            {mapData.reference_hub ? (
+                <section className="panel-section">
+                    <h2>Reference hub and contingency screen</h2>
+                    <ReferenceHub data={mapData.reference_hub} selectedOutage={selectedOutage}
+                                  onSelectOutage={onSelectOutage} />
+                </section>
+            ) : null}
+
             <section className="panel-section">
                 <h2>The grid in numbers</h2>
                 <CountTable counts={summary.counts} />
@@ -230,8 +281,8 @@ export default function SidePanel({ mapData, theme, colorBy, onChangeColorBy, sh
                 <h2>Sources</h2>
                 <p>Grid: ACTIVSg2000, a synthetic grid of Texas from the Texas A&M University Electric Grid Test
                    Case Repository. It is fictional but realistic; no real utility data.</p>
-                <p>Built from its MATPOWER (.m) and PowerWorld (.aux) files by this project's Python scripts.
-                   Base map: Esri. Map library: Leaflet.</p>
+                <p>Geography comes from the MATPOWER/PowerWorld case. Shift factors and outage ranks use the complete
+                   simulation CSV topology and the normal 24-hour DC-OPF baseline. Base map: Esri. Map library: Leaflet.</p>
             </section>
         </>
     );

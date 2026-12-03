@@ -51,6 +51,7 @@ export default function Page({ mapData }) {
     const [colorBy, setColorBy] = useState("voltage");
     const [showGenerators, setShowGenerators] = useState(true);
     const [selectedFlowgate, setSelectedFlowgate] = useState(null);
+    const [selectedOutage, setSelectedOutage] = useState(null);
 
     // Step 2: What the switches do
     function toggleTheme() {
@@ -75,6 +76,12 @@ export default function Page({ mapData }) {
         } else {
             setSelectedFlowgate(flowgateName);
         }
+        setSelectedOutage(null);
+    }
+
+    function selectOutage(branchId) {
+        setSelectedOutage(branchId === selectedOutage ? null : branchId);
+        setSelectedFlowgate(null);
     }
 
     // Step 3: The three parts (each className names the rule in styles.css that places and styles it)
@@ -83,13 +90,14 @@ export default function Page({ mapData }) {
             <Header theme={theme} onToggleTheme={toggleTheme} />
             <main className="map-area">
                 <GridMap mapData={mapData} theme={theme} colorBy={colorBy} showGenerators={showGenerators}
-                         selectedFlowgate={selectedFlowgate} />
+                         selectedFlowgate={selectedFlowgate} selectedOutage={selectedOutage} />
             </main>
             <aside className="side-panel">
                 <SidePanel mapData={mapData} theme={theme}
                            colorBy={colorBy} onChangeColorBy={setColorBy}
                            showGenerators={showGenerators} onToggleGenerators={toggleGenerators}
-                           selectedFlowgate={selectedFlowgate} onSelectFlowgate={selectFlowgate} />
+                           selectedFlowgate={selectedFlowgate} onSelectFlowgate={selectFlowgate}
+                           selectedOutage={selectedOutage} onSelectOutage={selectOutage} />
             </aside>
         </div>
     );

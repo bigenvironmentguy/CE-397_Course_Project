@@ -266,6 +266,15 @@ body {
     background: var(--selected);
 }
 
+.outage-table {
+    font-size: 11px;
+}
+
+.outage-table th,
+.outage-table td {
+    vertical-align: top;
+}
+
 /* A flowgate name is a button (clickable, also with the keyboard) that looks like plain text */
 .flowgate-button {
     padding: 0;

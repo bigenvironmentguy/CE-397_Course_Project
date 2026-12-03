@@ -111,12 +111,22 @@ function ZoomToFlowgate({ corridors, selectedFlowgate }) {
     return null;
 }
 
+function ZoomToOutage({ corridors, selectedOutage }) {
+    const map = useMap();
+    useEffect(function zoomToSelectedOutage() {
+        if (selectedOutage === null) return;
+        const corridor = corridors.find((item) => item.circuits.some((circuit) => circuit.branch_id === selectedOutage));
+        if (corridor) map.fitBounds(corridor.coordinates, { padding: [100, 100], maxZoom: 10 });
+    }, [map, corridors, selectedOutage]);
+    return null;
+}
+
 
 
 
 
 // SECTION 4 - THE MAP ------------------------------------------------------------------------
-export default function GridMap({ mapData, theme, colorBy, showGenerators, selectedFlowgate }) {
+export default function GridMap({ mapData, theme, colorBy, showGenerators, selectedFlowgate, selectedOutage }) {
     /*
     What:   Draws the base map and, when there is data, the grid's layers on top of it.
     Input:  as listed in the header
@@ -132,7 +142,7 @@ export default function GridMap({ mapData, theme, colorBy, showGenerators, selec
     // the flowgate; both layers then redraw everything, lines first, so the dots stay on top.
     let gridLayers = null;
     if (mapData !== null) {
-        const redrawKey = `${colorBy} ${selectedFlowgate}`;
+        const redrawKey = `${colorBy} ${selectedFlowgate} ${selectedOutage}`;
 
         // Generators are hidden while the map is colored by area: their colors would mix with the areas'
         let generatorLayer = null;
@@ -145,12 +155,14 @@ export default function GridMap({ mapData, theme, colorBy, showGenerators, selec
         gridLayers = (
             <>
                 <CorridorLayer corridors={mapData.corridors} theme={theme} colorBy={colorBy}
-                               selectedFlowgate={selectedFlowgate} redrawKey={redrawKey} onOpenPopup={setPopup} />
+                               selectedFlowgate={selectedFlowgate} selectedOutage={selectedOutage}
+                               redrawKey={redrawKey} onOpenPopup={setPopup} />
                 <SubstationLayer substations={mapData.substations} theme={theme} colorBy={colorBy}
                                  redrawKey={redrawKey} onOpenPopup={setPopup} />
                 {generatorLayer}
                 <NameLabels substations={mapData.substations} />
                 <ZoomToFlowgate corridors={mapData.corridors} selectedFlowgate={selectedFlowgate} />
+                <ZoomToOutage corridors={mapData.corridors} selectedOutage={selectedOutage} />
             </>
         );
     }

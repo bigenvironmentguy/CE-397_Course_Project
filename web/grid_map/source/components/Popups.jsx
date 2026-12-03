@@ -119,6 +119,8 @@ export function SubstationPopup({ substation }) {
     return (
         <div className="popup">
             <h3 className="popup-title">{substation.name}</h3>
+            {substation.is_reference_hub ? <p className="popup-line popup-tie">Simulation reference hub</p> : null}
+            {substation.is_study_bus ? <p className="popup-line popup-tie">Study injection / data-center bus</p> : null}
             <p className="popup-line">Substation {substation.id} · {substation.area} area · {substation.zone} zone</p>
             <p className="popup-line">{formatKv(substation.voltages_kv)}</p>
             <PopupTable title={`Buses (${busRows.length})`} columns={["Bus", "Name", "kV"]} rows={busRows} />
@@ -143,15 +145,26 @@ export function CorridorPopup({ corridor }) {
 
     // Step 1: One row per circuit
     const circuitRows = [];
+    const simulationRows = [];
     for (const circuit of corridor.circuits) {
         circuitRows.push([circuit.branch_name, formatKv([circuit.voltage_kv]), circuit.branch_type,
                           formatNumber(circuit.rating_mw), formatNumber(circuit.reactance_pu, 5)]);
+        simulationRows.push([
+            circuit.branch_id,
+            formatNumber(circuit.baseline_flow_mw, 1),
+            `${formatNumber(circuit.baseline_loading_pct, 1)}%`,
+            `${formatNumber(100 * circuit.ptdf, 2)}%`,
+            circuit.screen_rank === null ? "—" : circuit.screen_rank,
+            circuit.predicted_max_loading_pct === null ? "—" : `${formatNumber(circuit.predicted_max_loading_pct, 1)}%`,
+        ]);
     }
 
     // Step 2: A line about the flowgate, only for the 126 ties
     let tieLine = null;
     if (corridor.is_tie) {
-        tieLine = <p className="popup-line popup-tie">Tie between two areas: part of flowgate {corridor.flowgate_name}</p>;
+        tieLine = corridor.flowgate_name
+            ? <p className="popup-line popup-tie">Tie between two areas: part of flowgate {corridor.flowgate_name}</p>
+            : <p className="popup-line popup-tie">Tie between two areas: no matching flowgate definition in the case</p>;
     }
 
     // Step 3: Singular or plural ("1 circuit", "3 circuits")
@@ -168,6 +181,7 @@ export function CorridorPopup({ corridor }) {
             </p>
             {tieLine}
             <PopupTable title="Circuits" columns={["Name", "kV", "Type", "Rating MW", "Reactance pu"]} rows={circuitRows} />
+            <PopupTable title="Peak-hour simulation" columns={["ID", "Flow MW", "Loading", "PTDF", "Outage rank", "Post-outage max"]} rows={simulationRows} />
         </div>
     );
 }

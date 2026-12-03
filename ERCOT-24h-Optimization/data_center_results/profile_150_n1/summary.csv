@@ -1,0 +1,2 @@
+scenario,daily_cost_usd,average_hourly_cost_usd,daily_energy_mwh,peak_load_mw,min_online,max_online,hours_solved,ipopt_status,max_nodal_balance_error_mw,max_branch_overload_mw,max_generator_limit_violation_mw
+data_center_profile_150_n1,24537341.538024303,1022389.2307510126,1367263.1830000002,67202.29055,430,430,24,optimal,1.2164491636212915e-11,0.0,0.0

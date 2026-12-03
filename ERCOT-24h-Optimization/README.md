@@ -11,8 +11,14 @@ A Python framework for evaluating economic dispatch on the synthetic Texas2k Ser
 ├── optimizer.py
 ├── engine.py
 ├── examples.py
+├── data_center_scenarios.py
+├── shift_factors.py
+├── line_contingency_scenarios.py
 ├── verify.py
 ├── requirements.txt
+├── data/
+│   ├── README.md
+│   └── frontier_2023-07-12_hourly.csv
 ├── .gitignore
 └── reference/
     ├── snapshot_dc_opf.py
@@ -103,6 +109,91 @@ upgrade = solve_24h(scenario="line_upgrade", output_dir="results_upgrade",
 ```
 
 Examples are illustrative, not guaranteed feasible.
+
+## Data-center scenarios
+
+`data_center_scenarios.py` adds a hypothetical data-center load to Dallas bus
+5385, a 161 kV North Central load bus at a substation that also contains a
+500 kV bus. The default profile is derived from measured Frontier HPC total
+facility power on July 12, 2023. Its six 10-minute readings per hour are
+averaged, normalized to the day's hourly peak, and scaled to the scenario's
+specified capacity. See `data/README.md` for provenance and CC BY 4.0
+attribution.
+
+Run one scenario or all four from this directory:
+
+```bash
+python data_center_scenarios.py profile_150
+python data_center_scenarios.py profile_300
+python data_center_scenarios.py peak_pickup_150
+python data_center_scenarios.py profile_150_n1
+python data_center_scenarios.py all
+```
+
+| Scenario | Modification |
+|---|---|
+| `profile_150` | Measured daily shape scaled to a 150 MW peak |
+| `profile_300` | Measured daily shape scaled to a 300 MW peak stress case |
+| `peak_pickup_150` | Facility is off through hour 16, connects at 150 MW in hour 17, and remains online |
+| `profile_150_n1` | 150 MW measured shape plus all-day outage of generator 379 |
+
+Use a different connection bus or output root without editing the script:
+
+```bash
+python data_center_scenarios.py profile_150 --bus-number 5385 \
+  --output-root data_center_results_new
+```
+
+Each scenario directory contains the standard optimization outputs plus
+`data_center_load_24h.csv` and `data_center_scenario.json`. The top-level
+`scenario_comparison.csv` is structured for later ingestion by the grid-map
+visualization.
+
+The pickup scenario is an hourly before/after approximation. It does not model
+the sub-hourly ramp, UPS, voltage, frequency, or protection behavior of a real
+data-center connection event.
+
+## Reference hub, shift factors and line contingencies
+
+`shift_factors.py` uses the simulation CSV package's BUS_TYPE 3 bus as the
+reference hub. In the current package this is bus 7389, WILLIS 1 0, at 500 kV.
+The default study transfer injects 1 MW at the Dallas data-center bus 5385 and
+withdraws 1 MW at the reference hub. Every active branch receives a signed
+PTDF for that transfer.
+
+At normal peak hour 17, the script also computes line-outage distribution
+factors (LODFs). The screen ranks non-islanding line outages by predicted
+overloads and loading. LODF results are a fast fixed-injection screen; validate
+the selected lines with the optimizer before reporting a contingency result.
+
+From this directory, run:
+
+```bash
+python shift_factors.py
+python line_contingency_scenarios.py --count 3
+```
+
+If IPOPT is not found automatically, add `--solver-path /path/to/ipopt` to the
+second command. The first command writes `reference_hub_results/`:
+
+| File | Contents |
+|---|---|
+| `reference_hub.json` | Hub, study transfer and numerical validation metadata |
+| `line_shift_factors.csv` | Complete 3,220-branch topology, peak-hour flow, PTDF and outage metrics |
+| `outage_ranking.csv` | LODF line-outage ranking and predicted consequences |
+
+The contingency runner writes one standard scenario directory per selected
+outage plus `line_contingency_results/contingency_comparison.csv`. A failed
+scenario is retained in the comparison as failed; it is never labeled optimal.
+The current OPF has no load shedding or emergency-limit relaxation, so a
+severe outage can be infeasible even when it does not electrically island the
+intact topology.
+
+For the canonical experiment, keep the normal run and every contingency in
+separate output folders with the same 24-hour load profile. This gives a clean
+hour-by-hour counterfactual. A presentation may replay normal, event and
+reoptimized outputs as one story, but that replay is not a dynamic time-series
+simulation: the optimizer still solves independent hourly snapshots.
 
 ## Custom scenarios
 

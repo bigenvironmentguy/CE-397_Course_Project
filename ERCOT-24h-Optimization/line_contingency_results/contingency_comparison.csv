@@ -1,0 +1,4 @@
+screen_rank,branch_id,branch_name,status,daily_cost_usd,daily_cost_change_usd,daily_cost_change_pct,predicted_max_loading_pct,predicted_total_overload_mw,error
+1,611,4044-4119 ckt 1,failed,,,,198.53691275167833,368.8113566398349,"Scenario line_outage_611, hour 1: Hour 1: IPOPT infeasible; feasibility not established"
+2,2768,7227-7422 ckt 1,optimal,24190810.511013076,5636.778440356255,0.02330675190793663,105.6184044069678,47.686624974664625,
+3,467,6156-3104 ckt 1,failed,,,,211.53061224489807,159.1172833812273,"Scenario line_outage_467, hour 1: Hour 1: IPOPT infeasible; feasibility not established"

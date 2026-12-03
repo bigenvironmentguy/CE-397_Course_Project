@@ -59,6 +59,8 @@ GRID_MODEL_FOLDER = Path(__file__).resolve().parents[1]
 INPUT_FOLDER = GRID_MODEL_FOLDER / "data" / "processed"
 OUTPUT_FOLDER = GRID_MODEL_FOLDER / "output"
 PAGE_FOLDER = GRID_MODEL_FOLDER / "web" / "grid_map"
+REFERENCE_HUB_FOLDER = GRID_MODEL_FOLDER / "ERCOT-24h-Optimization" / "reference_hub_results"
+CONTINGENCY_RESULTS_FOLDER = GRID_MODEL_FOLDER / "ERCOT-24h-Optimization" / "line_contingency_results"
 
 
 
@@ -91,6 +93,48 @@ def read_tables(input_folder):
           {"substations": 1250, "buses": 2000, "branches": 3206, "generators": 544, "interfaces": 16})
 
     return tables
+
+
+def read_reference_hub(reference_folder, contingency_folder, buses):
+    """Read map-ready PTDF/LODF results and the complete simulation branch table."""
+    branch_path = reference_folder / "line_shift_factors.csv"
+    ranking_path = reference_folder / "outage_ranking.csv"
+    metadata_path = reference_folder / "reference_hub.json"
+    if not (branch_path.exists() and ranking_path.exists() and metadata_path.exists()):
+        return None
+
+    branches = pd.read_csv(branch_path)
+    ranking = pd.read_csv(ranking_path)
+    metadata = json.loads(metadata_path.read_text())
+    comparison_path = contingency_folder / "contingency_comparison.csv"
+    if comparison_path.exists():
+        comparison = pd.read_csv(comparison_path)
+        result_columns = ["branch_id", "status", "daily_cost_change_usd", "daily_cost_change_pct", "error"]
+        ranking = ranking.merge(comparison[result_columns], on="branch_id", how="left")
+
+    top = ranking.loc[ranking["screen_rank"].notna()].nsmallest(10, "screen_rank")
+    top_columns = [
+        "screen_rank", "branch_id", "branch_name", "predicted_max_loading_pct",
+        "predicted_total_overload_mw", "overloaded_branch_count",
+        "worst_monitored_branch_id", "worst_monitored_branch_name",
+    ]
+    for optional in ["status", "daily_cost_change_usd", "daily_cost_change_pct", "error"]:
+        if optional in top.columns:
+            top_columns.append(optional)
+    metadata["top_outages"] = json.loads(top[top_columns].to_json(orient="records"))
+
+    bus_lookup = buses.set_index("bus_number")
+    for key in ["reference_hub", "study_injection"]:
+        bus_number = metadata[key]["bus_number"]
+        row = bus_lookup.loc[bus_number]
+        metadata[key].update(
+            substation_id=int(row["substation_id"]),
+            latitude=float(row["latitude"]),
+            longitude=float(row["longitude"]),
+            area=str(row["area"]),
+        )
+
+    return {"branches": branches, "metadata": metadata}
 
 
 
@@ -141,14 +185,15 @@ def place_branches(branches, buses):
     check("branches inside one substation, per type", internal_per_type.to_dict(), {"transformer": 860})
 
     between_per_type = between_branches["branch_type"].value_counts()
-    check("branches between substations, per type", between_per_type.to_dict(),
-          {"line": 2345, "transformer": 1})
+    expected_between = {"line": 2359, "transformer": 1} if len(placed_branches) == 3220 else {"line": 2345, "transformer": 1}
+    check("branches between substations, per type", between_per_type.to_dict(), expected_between)
 
     between_transformers = between_branches[between_branches["branch_type"] == "transformer"]
     check("transformers between substations (drawn as lines)",
           between_transformers["branch_name"].tolist(), ["7161-7292 ckt 1"])
 
-    check("ties (the two ends in different areas)", placed_branches["is_tie"].sum(), 131)
+    expected_ties = 137 if len(placed_branches) == 3220 else 131
+    check("ties (the two ends in different areas)", placed_branches["is_tie"].sum(), expected_ties)
 
     return placed_branches
 
@@ -327,6 +372,7 @@ def build_corridors(placed_branches, substations, interfaces):
             second_area_id = int(max(first_circuit["from_area_id"], first_circuit["to_area_id"]))
             flowgate_name = flowgate_lookup.get((first_area_id, second_area_id))
 
+        max_abs_ptdf_index = circuits["abs_ptdf"].idxmax() if "abs_ptdf" in circuits else None
         corridor = {
             "from_substation": first_substation,
             "to_substation": second_substation,
@@ -339,19 +385,30 @@ def build_corridors(placed_branches, substations, interfaces):
             "total_rating_mw": round(float(circuits["rating_mw"].sum()), 2),
             "is_tie": is_tie,
             "flowgate_name": flowgate_name,
-            "circuits": circuits[["branch_name", "voltage_kv", "branch_type", "rating_mw",
-                                  "reactance_pu"]].to_dict("records"),
+            "ptdf": float(circuits.loc[max_abs_ptdf_index, "ptdf"]) if max_abs_ptdf_index is not None else None,
+            "max_abs_ptdf": float(circuits["abs_ptdf"].max()) if "abs_ptdf" in circuits else None,
+            "best_outage_rank": int(circuits["screen_rank"].min()) if "screen_rank" in circuits and circuits["screen_rank"].notna().any() else None,
+            "predicted_max_loading_pct": float(circuits["predicted_max_loading_pct"].max()) if "predicted_max_loading_pct" in circuits and circuits["predicted_max_loading_pct"].notna().any() else None,
+            "circuits": json.loads(circuits[[
+                "branch_id", "branch_name", "voltage_kv", "branch_type", "rating_mw", "reactance_pu",
+                "baseline_flow_mw", "baseline_loading_pct", "ptdf", "screen_rank", "islanding",
+                "predicted_max_loading_pct", "predicted_total_overload_mw",
+            ]].to_json(orient="records")) if "ptdf" in circuits else circuits[[
+                "branch_name", "voltage_kv", "branch_type", "rating_mw", "reactance_pu"
+            ]].to_dict("records"),
         }
         corridors.append(corridor)
 
     # Step 6: Check against PLAN.md 6.2 (a table of the corridors makes counting easy)
     corridor_table = pd.DataFrame(corridors)
-    check("corridors", len(corridor_table), 1890)
+    complete_case = len(placed_branches) == 3220
+    check("corridors", len(corridor_table), 1899 if complete_case else 1890)
 
     corridors_per_circuit_count = corridor_table["circuit_count"].value_counts()
-    check("corridors per number of circuits", corridors_per_circuit_count.to_dict(),
-          {1: 1535, 2: 291, 3: 42, 4: 15, 5: 4, 6: 1, 8: 1, 9: 1})
-    check("circuits in all corridors", corridor_table["circuit_count"].sum(), 2346)
+    expected_counts = ({1: 1540, 2: 294, 3: 43, 4: 15, 5: 4, 6: 1, 8: 1, 9: 1}
+                       if complete_case else {1: 1535, 2: 291, 3: 42, 4: 15, 5: 4, 6: 1, 8: 1, 9: 1})
+    check("corridors per number of circuits", corridors_per_circuit_count.to_dict(), expected_counts)
+    check("circuits in all corridors", corridor_table["circuit_count"].sum(), 2360 if complete_case else 2346)
 
     # Step 7: Check the mixed-voltage corridors, labelled lowest voltage first, e.g. "115+230"
     mix_labels = []
@@ -362,12 +419,13 @@ def build_corridors(placed_branches, substations, interfaces):
                 voltage_texts.append(f"{voltage:g}")
             mix_labels.append("+".join(voltage_texts))
 
-    check("corridors mixing voltages", len(mix_labels), 27)
+    check("corridors mixing voltages", len(mix_labels), 29 if complete_case else 27)
     corridors_per_mix = pd.Series(mix_labels).value_counts()
-    check("corridors per voltage mix", corridors_per_mix.to_dict(),
-          {"115+230": 11, "230+500": 9, "115+500": 4, "161+230": 1, "161+500": 1, "115+161": 1})
+    expected_mixes = ({"115+230": 11, "230+500": 11, "115+500": 4, "161+230": 1, "161+500": 1, "115+161": 1}
+                      if complete_case else {"115+230": 11, "230+500": 9, "115+500": 4, "161+230": 1, "161+500": 1, "115+161": 1})
+    check("corridors per voltage mix", corridors_per_mix.to_dict(), expected_mixes)
 
-    check("corridors that cross an area border (ties)", corridor_table["is_tie"].sum(), 126)
+    check("corridors that cross an area border (ties)", corridor_table["is_tie"].sum(), 130 if complete_case else 126)
 
     # Step 8: Check the names for the page: every end named; every tie corridor under its flowgate
     # (fewer than the 131 ties per flowgate in Section 8 where parallel circuits share one corridor)
@@ -375,12 +433,20 @@ def build_corridors(placed_branches, substations, interfaces):
     check("corridor ends without a name", ends_without_name, 0)
 
     tie_corridors_per_flowgate = corridor_table["flowgate_name"].value_counts()
-    check("tie corridors per flowgate", tie_corridors_per_flowgate.to_dict(),
-          {"Far West-North": 3, "Far West-West": 13, "North-West": 4, "North-North Central": 22,
-           "South-West": 4, "South-South Central": 15, "North Central-West": 8,
-           "North Central-South Central": 6, "South Central-West": 9, "Coast-South": 4,
-           "Coast-South Central": 11, "Coast-East": 7, "East-North": 1, "East-North Central": 13,
-           "East-South Central": 6})
+    expected_flowgate_corridors = (
+        {"Far West-North": 3, "Far West-West": 13, "North-West": 4, "North-North Central": 23,
+         "South-West": 4, "South-South Central": 15, "North Central-West": 8,
+         "North Central-South Central": 6, "South Central-West": 10, "Coast-South": 4,
+         "Coast-South Central": 11, "Coast-East": 8, "East-North": 1, "East-North Central": 13,
+         "East-South Central": 6}
+        if complete_case else
+        {"Far West-North": 3, "Far West-West": 13, "North-West": 4, "North-North Central": 22,
+         "South-West": 4, "South-South Central": 15, "North Central-West": 8,
+         "North Central-South Central": 6, "South Central-West": 9, "Coast-South": 4,
+         "Coast-South Central": 11, "Coast-East": 7, "East-North": 1, "East-North Central": 13,
+         "East-South Central": 6}
+    )
+    check("tie corridors per flowgate", tie_corridors_per_flowgate.to_dict(), expected_flowgate_corridors)
 
     return corridors
 
@@ -481,13 +547,22 @@ def find_area_ties(placed_branches, interfaces):
     # Step 4: Check against PLAN.md 8.2 (every tie lands in exactly one flowgate)
     flowgate_table = pd.DataFrame(flowgates)
     ties_per_flowgate = flowgate_table.set_index("interface_name")["tie_count"]
-    check("ties per flowgate", ties_per_flowgate.to_dict(),
-          {"Far West-North": 3, "Far West-West": 14, "North-West": 4, "North-North Central": 22,
-           "South-West": 4, "South-South Central": 15, "North Central-West": 10,
-           "North Central-South": 0, "North Central-South Central": 6, "South Central-West": 9,
-           "Coast-South": 6, "Coast-South Central": 11, "Coast-East": 7, "East-North": 1,
-           "East-North Central": 13, "East-South Central": 6})
-    check("ties assigned to a flowgate", ties_assigned, 131)
+    complete_case = len(placed_branches) == 3220
+    expected_ties = (
+        {"Far West-North": 3, "Far West-West": 14, "North-West": 4, "North-North Central": 23,
+         "South-West": 4, "South-South Central": 15, "North Central-West": 11,
+         "North Central-South": 0, "North Central-South Central": 6, "South Central-West": 10,
+         "Coast-South": 6, "Coast-South Central": 12, "Coast-East": 8, "East-North": 1,
+         "East-North Central": 13, "East-South Central": 6}
+        if complete_case else
+        {"Far West-North": 3, "Far West-West": 14, "North-West": 4, "North-North Central": 22,
+         "South-West": 4, "South-South Central": 15, "North Central-West": 10,
+         "North Central-South": 0, "North Central-South Central": 6, "South Central-West": 9,
+         "Coast-South": 6, "Coast-South Central": 11, "Coast-East": 7, "East-North": 1,
+         "East-North Central": 13, "East-South Central": 6}
+    )
+    check("ties per flowgate", ties_per_flowgate.to_dict(), expected_ties)
+    check("ties assigned to a flowgate", ties_assigned, 136 if complete_case else 131)
 
     return flowgates
 
@@ -590,8 +665,9 @@ def write_map_data(map_data, output_folder):
     items_per_list = {}
     for name in ["substations", "corridors", "generator_groups", "interfaces"]:
         items_per_list[name] = len(map_data_read_back[name])
+    expected_corridors = 1899 if "reference_hub" in map_data_read_back else 1890
     check("items per list in the file", items_per_list,
-          {"substations": 1250, "corridors": 1890, "generator_groups": 188, "interfaces": 16})
+          {"substations": 1250, "corridors": expected_corridors, "generator_groups": 188, "interfaces": 16})
 
     summary_unchanged = map_data_read_back["summary"] == map_data["summary"]
     check("summary read back unchanged", summary_unchanged, True)
@@ -668,7 +744,8 @@ def write_page(page_text, output_folder):
 
 
 # SECTION 13 - RUNNING THE WHOLE MAP STEP ------------------------------------------------
-def main(input_folder=INPUT_FOLDER, output_folder=OUTPUT_FOLDER, page_folder=PAGE_FOLDER):
+def main(input_folder=INPUT_FOLDER, output_folder=OUTPUT_FOLDER, page_folder=PAGE_FOLDER,
+         reference_folder=REFERENCE_HUB_FOLDER, contingency_folder=CONTINGENCY_RESULTS_FOLDER):
     """
     What:   Reads the five tables, builds every piece of the map, checks them, writes
             grid_map.json, then puts it into the page and writes grid_map.html, each only if
@@ -685,6 +762,10 @@ def main(input_folder=INPUT_FOLDER, output_folder=OUTPUT_FOLDER, page_folder=PAG
     # Step 1: Read the five tables
     print("Step 1 of 5: reading the five tables")
     tables = read_tables(input_folder)
+    reference_hub = read_reference_hub(reference_folder, contingency_folder, tables["buses"])
+    if reference_hub is not None:
+        tables["branches"] = reference_hub["branches"]
+        print(f"  using complete simulation topology with {len(tables['branches'])} branches")
 
     # Step 2: Place every branch and generating unit
     print("Step 2 of 5: placing branches and generators")
@@ -698,6 +779,12 @@ def main(input_folder=INPUT_FOLDER, output_folder=OUTPUT_FOLDER, page_folder=PAG
     print("Substation markers")
     substation_markers = build_substation_markers(tables["substations"], tables["buses"],
                                                   placed_branches, placed_generators)
+    if reference_hub is not None:
+        reference_substation = reference_hub["metadata"]["reference_hub"]["substation_id"]
+        study_substation = reference_hub["metadata"]["study_injection"]["substation_id"]
+        for marker in substation_markers:
+            marker["is_reference_hub"] = marker["id"] == reference_substation
+            marker["is_study_bus"] = marker["id"] == study_substation
     print("Corridors")
     corridors = build_corridors(placed_branches, tables["substations"], tables["interfaces"])
     print("Generator markers")
@@ -717,6 +804,8 @@ def main(input_folder=INPUT_FOLDER, output_folder=OUTPUT_FOLDER, page_folder=PAG
         "generator_groups": generator_groups,
         "interfaces": flowgates,
     }
+    if reference_hub is not None:
+        map_data["reference_hub"] = reference_hub["metadata"]
     write_map_data(map_data, output_folder)
     stop_if_any_failed()
 

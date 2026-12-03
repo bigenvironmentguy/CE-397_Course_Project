@@ -1,0 +1,282 @@
+{
+  "scenario": "data_center_profile_150_n1",
+  "profile": [
+    0.73,
+    0.7,
+    0.68,
+    0.67,
+    0.68,
+    0.71,
+    0.76,
+    0.81,
+    0.85,
+    0.88,
+    0.9,
+    0.92,
+    0.94,
+    0.96,
+    0.98,
+    0.99,
+    1.0,
+    0.99,
+    0.97,
+    0.94,
+    0.89,
+    0.84,
+    0.79,
+    0.75
+  ],
+  "demand_multiplier": 1.0,
+  "changes": [
+    {
+      "kind": "generator_status",
+      "id": 379,
+      "value": false
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 325.53715,
+      "hours": [
+        1
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 305.88805,
+      "hours": [
+        2
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 288.8903,
+      "hours": [
+        3
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 255.2932,
+      "hours": [
+        4
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 254.96314999999998,
+      "hours": [
+        5
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 298.01885,
+      "hours": [
+        6
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 319.16245000000004,
+      "hours": [
+        7
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 336.9891,
+      "hours": [
+        8
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 343.6198,
+      "hours": [
+        9
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 362.05359999999996,
+      "hours": [
+        10
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 343.49775,
+      "hours": [
+        11
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 358.8629,
+      "hours": [
+        12
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 371.2432,
+      "hours": [
+        13
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 367.75995,
+      "hours": [
+        14
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 373.92665,
+      "hours": [
+        15
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 364.6341,
+      "hours": [
+        16
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 334.05055,
+      "hours": [
+        17
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 340.33335,
+      "hours": [
+        18
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 333.84535,
+      "hours": [
+        19
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 343.16155000000003,
+      "hours": [
+        20
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 314.9135,
+      "hours": [
+        21
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 303.9342,
+      "hours": [
+        22
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 292.7938,
+      "hours": [
+        23
+      ]
+    },
+    {
+      "kind": "bus_load",
+      "id": 5385,
+      "value": 298.4913,
+      "hours": [
+        24
+      ]
+    }
+  ],
+  "wind_availability": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "solar_availability": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "renewable_zero_min": true
+}

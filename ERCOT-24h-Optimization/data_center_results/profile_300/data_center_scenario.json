@@ -1,0 +1,54 @@
+{
+  "scenario": "profile_300",
+  "description": "Frontier daily shape scaled to a 300 MW peak stress case",
+  "model_resolution": "24 independent hourly lossless DC-OPF snapshots",
+  "dynamic_simulation": false,
+  "connection_bus": {
+    "bus_number": 5385,
+    "bus_name": "DALLAS 3 1",
+    "base_voltage_kv": 161.0,
+    "area": "North Centra",
+    "latitude": 32.710306,
+    "longitude": -96.678549,
+    "unscaled_base_load_mw": 240.97
+  },
+  "data_center": {
+    "mode": "profile",
+    "capacity_mw": 300.0,
+    "pickup_hour": null,
+    "hourly_load_mw": [
+      299.2581,
+      274.4181,
+      250.0614,
+      187.6866,
+      182.2071,
+      253.8603,
+      272.0505,
+      283.60679999999996,
+      277.5906,
+      300.0,
+      253.2495,
+      274.341,
+      289.46279999999996,
+      272.8575,
+      275.5521,
+      252.1476,
+      186.1611,
+      203.5461,
+      200.2089,
+      233.29950000000002,
+      200.90040000000002,
+      203.03879999999998,
+      204.855,
+      235.5276
+    ]
+  },
+  "generator_outages": [],
+  "profile_source": {
+    "dataset": "Frontier HPC & Facility Data",
+    "source_day": "2023-07-12",
+    "aggregation": "mean of six measured 10-minute total-facility-power readings per hour",
+    "doi": "https://doi.org/10.6084/m9.figshare.24391240.v4",
+    "license": "CC BY 4.0"
+  }
+}

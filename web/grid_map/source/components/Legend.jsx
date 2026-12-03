@@ -23,7 +23,7 @@ Legend(...)                           Section 3: drawn by SidePanel.jsx
 └── FuelSymbol({ fuel, theme })       Section 2
 */
 
-import { VOLTAGE_CLASSES, VOLTAGE_COLORS, AREA_COLORS, FUELS, FUEL_FAMILY_COLORS, MAP_COLORS } from "../colors.js";
+import { VOLTAGE_CLASSES, VOLTAGE_COLORS, AREA_COLORS, FUELS, FUEL_FAMILY_COLORS, MAP_COLORS, SHIFT_COLORS, OUTAGE_COLORS } from "../colors.js";
 import { SHAPE_PATHS, OUTLINE_WIDTH_PX } from "../shapes.js";
 import { lineWidth } from "../sizes.js";
 import { formatNumber } from "../format.js";
@@ -139,6 +139,33 @@ export default function Legend({ theme, colorBy, showGenerators, largestRatingMw
         );
     }
 
+    if (colorBy === "shift") {
+        const entries = [
+            [SHIFT_COLORS[theme].strongNegative, "PTDF ≤ −5%"],
+            [SHIFT_COLORS[theme].negative, "PTDF −5% to −1%"],
+            [SHIFT_COLORS[theme].neutral, "PTDF between −1% and +1%"],
+            [SHIFT_COLORS[theme].positive, "PTDF +1% to +5%"],
+            [SHIFT_COLORS[theme].strongPositive, "PTDF ≥ +5%"],
+        ];
+        for (const [color, label] of entries) {
+            colorRows.push(<LegendRow key={label} label={label} symbol={<span className="legend-line" style={{ background: color, height: "4px" }} />} />);
+        }
+        colorRows.push(<LegendRow key="hub" label="Purple: simulation reference hub" symbol={<span className="legend-dot" style={{ background: "#7b3294" }} />} />);
+        colorRows.push(<LegendRow key="study" label="Green: study injection / data-center bus" symbol={<span className="legend-dot" style={{ background: "#008837" }} />} />);
+    }
+
+    if (colorBy === "outage") {
+        const entries = [
+            [OUTAGE_COLORS[theme].top10, "LODF screen rank 1–10"],
+            [OUTAGE_COLORS[theme].top50, "Rank 11–50"],
+            [OUTAGE_COLORS[theme].top200, "Rank 51–200"],
+            [OUTAGE_COLORS[theme].other, "Rank below 200 or not screened"],
+        ];
+        for (const [color, label] of entries) {
+            colorRows.push(<LegendRow key={label} label={label} symbol={<span className="legend-line" style={{ background: color, height: "4px" }} />} />);
+        }
+    }
+
     // Step 3: Generators (only drawn with voltage coloring)
     let generatorPart = null;
     if (showGenerators && colorBy === "voltage") {
@@ -166,6 +193,8 @@ export default function Legend({ theme, colorBy, showGenerators, largestRatingMw
     if (colorBy === "area") {
         colorTitle = "Substations by area";
     }
+    if (colorBy === "shift") colorTitle = "Line shift factors (PTDF)";
+    if (colorBy === "outage") colorTitle = "Line-outage consequence screen";
 
     return (
         <>
