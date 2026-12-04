@@ -1,9 +1,16 @@
 {
   "allowed_emails": [
+    "rannata2005@gmail.com",
     "ri3583@utexas.edu",
-    "rannata2005@gmail.com"
+    "rit7070@gmail.com"
   ],
   "repo": "bigenvironmentguy/CE-397_Course_Project",
   "demo_url": "https://lucasruda.works/ce397-demo/",
-  "claim_url": "https://lucasruda.works/ce397-invite/"
+  "claim_url": "https://lucasruda.works/ce397-invite/",
+  "claims": [
+    {
+      "email": "rannata2005@gmail.com",
+      "username": "natalierandazzo"
+    }
+  ]
 }
